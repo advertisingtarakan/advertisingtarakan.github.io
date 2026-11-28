@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Harga Neon Box & Signage UMKM</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { color-scheme: light; }
+        /* Custom scrollbar & smooth UI touches */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .tooltip-icon { cursor: help; color: #64748b; }
+        .tooltip-icon:hover { color: #2563eb; }
+    </style>
+<meta name="robots" content="noindex,nofollow"><script src="/tools/kalkulator/prices.js"></script><style>.source-note{display:block;color:#475569;font-size:11px;margin-top:4px;line-height:1.4}.source-note.warn{color:#a16207}#purchaseList td,#purchaseList th{padding:6px;text-align:left;vertical-align:top;border-bottom:1px solid #e2e8f0}</style></head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen pb-24 md:pb-12">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="bg-blue-600 text-white p-2.5 rounded-xl shadow-md">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900 leading-tight">Kalkulator Harga Neon Box & Signage</h1>
+                    <p class="text-xs text-slate-500">Alat Estimasi & HPP Profesional untuk Usaha Advertising UMKM</p>
+                </div>
+            </div>
+            <!-- Top Actions -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="handleReset()" class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition">Reset</button>
+                <button onclick="openSaveModal()" class="px-3 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg transition">Simpan</button>
+                <button onclick="openLoadModal()" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">Muat</button>
+                <button onclick="exportDataJSON()" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">Ekspor</button>
+                <label class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition cursor-pointer">
+                    Impor <input type="file" id="importFile" accept=".json" onchange="importDataJSON(event)" class="hidden">
+                </label>
+            </div>
+        </div>
+    </header><nav class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap gap-4 text-sm font-semibold text-blue-700"><a href="/">Beranda</a><a href="/tools/">Tools</a><a href="/tools/garansi/">Garansi</a><a href="/tools/garansi/cari/">Arsip garansi</a></nav>
+<section class="max-w-7xl mx-auto px-4"><div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2"><div class="flex flex-wrap items-center gap-3"><strong>Database modal pembelian STARGROUP</strong><select id="pricePolicy" class="border rounded-lg p-2 text-sm" onchange="applyPurchaseDefaults()"><option value="high">Harga tertinggi (aman untuk estimasi)</option><option value="latest">Pembelian terbaru (tanggal pesan)</option></select><button class="rounded-lg bg-blue-50 text-blue-700 px-3 py-2 text-xs font-semibold" onclick="applyPurchaseDefaults()">Terapkan ulang harga database</button></div><p class="text-xs text-slate-600">Modal = kolom TOTAL (harga + ongkir). Spesifikasi dan satuan dipisah. Harga tertinggi dapat berasal dari pembelian lama; tanggal kosong ditandai. Harga jasa, cetak, overhead, ukuran batang dan daya LED yang tidak tercatat tetap input/estimasi manual, bukan data pembelian. Harga internal terlihat publik di GitHub Pages.</p><details><summary class="cursor-pointer text-blue-700 text-sm font-semibold">Lihat katalog harga &amp; sumber baris Excel</summary><div class="mt-3"><input id="purchaseSearch" class="border rounded-lg px-3 py-2 w-full text-sm" placeholder="Cari material, spesifikasi, atau satuan" oninput="renderPurchaseList()"><div class="overflow-auto max-h-80 mt-2"><table id="purchaseList" class="w-full text-xs"><thead><tr><th>Material</th><th>Modal satuan</th><th>Terbaru</th><th>Tertinggi</th><th>Sumber terpilih</th><th>Aksi</th></tr></thead><tbody></tbody></table></div></div></details><div id="priceWarning" class="bg-amber-50 text-amber-900 rounded-lg p-2 text-xs" role="status"></div></div></section>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Left 2 Columns: Form Sections -->
+        <div class="lg:col-span-2 space-y-6">
+
+            <!-- 1. DETAIL ORDER -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="flex justify-between items-center cursor-pointer mb-4" onclick="toggleSection('sec-detail')">
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold">1</span>
+                        Detail Order
+                    </h2>
+                    <svg id="icon-sec-detail" class="w-5 h-5 text-slate-400 transform rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div id="content-sec-detail" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Nama Order / Customer</label>
+                        <input type="text" id="orderName" placeholder="Contoh: Neon Box Toko Berkah" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none" oninput="calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Lokasi Pemasangan</label>
+                        <input type="text" id="orderLocation" placeholder="Contoh: Jl. Sudirman No. 12, Bandung" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none" oninput="calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Target Selesai (Hari)</label>
+                        <input type="number" id="orderDays" value="7" min="1" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none" oninput="calculateAll()">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. JENIS PRODUK & UKURAN -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="flex justify-between items-center cursor-pointer mb-4" onclick="toggleSection('sec-product')">
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold">2</span>
+                        Jenis Produk & Ukuran
+                    </h2>
+                    <svg id="icon-sec-product" class="w-5 h-5 text-slate-400 transform rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div id="content-sec-product" class="space-y-4">
+                    <!-- Product Tabs -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button type="button" onclick="setProductType('neonbox')" id="btn-neonbox" class="py-2.5 px-3 text-xs font-semibold rounded-xl border transition shadow-sm bg-blue-600 text-white border-blue-600">Neon Box</button>
+                        <button type="button" onclick="setProductType('huruf')" id="btn-huruf" class="py-2.5 px-3 text-xs font-semibold rounded-xl border transition shadow-sm bg-white text-slate-700 border-slate-300 hover:bg-slate-50">Huruf Timbul</button>
+                        <button type="button" onclick="setProductType('papan')" id="btn-papan" class="py-2.5 px-3 text-xs font-semibold rounded-xl border transition shadow-sm bg-white text-slate-700 border-slate-300 hover:bg-slate-50">Papan Nama / ACP</button>
+                        <button type="button" onclick="setProductType('billboard')" id="btn-billboard" class="py-2.5 px-3 text-xs font-semibold rounded-xl border transition shadow-sm bg-white text-slate-700 border-slate-300 hover:bg-slate-50">Billboard / Baliho</button>
+                    </div>
+
+                    <!-- Dynamic Product Inputs Container -->
+                    <div id="product-inputs-container" class="pt-2">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. MATERIAL PERMUKAAN -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="flex justify-between items-center cursor-pointer mb-4" onclick="toggleSection('sec-material')">
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold">3</span>
+                        Material Permukaan
+                    </h2>
+                    <svg id="icon-sec-material" class="w-5 h-5 text-slate-400 transform rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div id="content-sec-material" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Jenis Material</label>
+                        <select id="matType" onchange="handleDropdownCustom('matType', 'matTypeCustom'); calculateAll();" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="Akrilik Susu 3mm">Akrilik Susu 3mm</option>
+                            <option value="Akrilik Susu 2mm">Akrilik Susu 2mm</option>
+                            <option value="Akrilik Susu 5mm">Akrilik Susu 5mm</option>
+                            <option value="Akrilik Bening 3mm">Akrilik Bening 3mm</option>
+                            <option value="Flexi Backlit">Flexi Backlit</option>
+                            <option value="Flexi Frontlit">Flexi Frontlit</option>
+                            <option value="ACP Seven">ACP Seven</option>
+                            <option value="ACP Alucobond">ACP Alucobond</option>
+                            <option value="Vinyl Sticker Oracal">Vinyl Sticker Oracal</option>
+                            <option value="Plat Galvanis 0.8mm">Plat Galvanis 0.8mm</option>
+                            <option value="Plat Stainless 1mm">Plat Stainless 1mm</option>
+                            <option value="Tulis Sendiri">Tulis Sendiri</option>
+                        </select>
+                        <input type="text" id="matTypeCustom" placeholder="Ketik jenis material..." class="w-full mt-2 px-3 py-2 text-sm border border-slate-300 rounded-xl hidden" oninput="calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Ukuran Lembar / Roll</label>
+                        <select id="matSizePreset" onchange="handleMatSizePreset(); refreshPurchaseNotes(); calculateAll();" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="122x244">Akrilik / ACP (122 × 244 cm)</option>
+                            <option value="roll320">Flexi Roll (Lebar 320 cm)</option>
+                            <option value="custom">Tulis Sendiri</option>
+                        </select>
+                    </div>
+                    <div id="matSizeCustomWrap" class="grid grid-cols-2 gap-2 hidden md:col-span-2">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Panjang Lembar/Roll (cm)</label>
+                            <input type="number" id="matLength" value="244" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="refreshPurchaseNotes(); calculateAll()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Lebar Lembar/Roll (cm)</label>
+                            <input type="number" id="matWidth" value="122" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="refreshPurchaseNotes(); calculateAll()">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Satuan Beli</label>
+                        <select id="matUnit" onchange="refreshPurchaseNotes(); calculateAll()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="lembar">Per Lembar</option>
+                            <option value="m2">Per m²</option>
+                            <option value="meter">Per Meter Lari (Roll)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Harga per Satuan (Rp)</label>
+                        <input type="text" id="matPrice" value="850.000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="formatRupiahInput(this); calculateAll()">
+                    </div>
+                    <div class="md:col-span-2">
+                        <div class="flex items-center gap-1 mb-1">
+                            <label class="block text-xs font-medium text-slate-700">Waste Potong (%)</label>
+                            <span class="tooltip-icon" title="Sisa potongan yang tidak terpakai. Untuk huruf timbul bisa sampai 30-40% karena bentuknya tidak kotak.">ⓘ</span>
+                        </div>
+                        <input type="number" id="matWaste" value="15" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. RANGKA -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="flex justify-between items-center cursor-pointer mb-4" onclick="toggleSection('sec-frame')">
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold">4</span>
+                        Rangka & Las
+                    </h2>
+                    <svg id="icon-sec-frame" class="w-5 h-5 text-slate-400 transform rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div id="content-sec-frame" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Jenis Rangka</label>
+                        <select id="frameType" onchange="handleDropdownCustom('frameType', 'frameTypeCustom'); calculateAll();" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="Hollow Besi 4x4 cm">Hollow Besi 4×4 cm</option>
+                            <option value="Hollow Besi 2x2 cm">Hollow Besi 2×2 cm</option>
+                            <option value="Hollow Galvanis 2x4 cm">Hollow Galvanis 2×4 cm</option>
+                            <option value="Aluminium Profil">Aluminium Profil</option>
+                            <option value="Besi Siku">Besi Siku</option>
+                            <option value="Tulis Sendiri">Tulis Sendiri</option>
+                        </select>
+                        <input type="text" id="frameTypeCustom" placeholder="Ketik jenis rangka..." class="w-full mt-2 px-3 py-2 text-sm border border-slate-300 rounded-xl hidden" oninput="calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Panjang per Batang (Meter)</label>
+                        <input type="number" id="frameBarLength" value="6" step="0.5" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Harga per Batang (Rp)</label>
+                        <input type="text" id="framePrice" value="95.000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="formatRupiahInput(this); calculateAll()">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1 mb-1">
+                            <label class="block text-xs font-medium text-slate-700">Jarak Antar Rangka (cm)</label>
+                            <span class="tooltip-icon" title="Makin rapat, makin kuat tapi makin mahal. Untuk box besar atau di luar ruangan, jangan lebih dari 50 cm.">ⓘ</span>
+                        </div>
+                        <input type="number" id="frameSpacing" value="40" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Waste Potong Rangka (%)</label>
+                        <input type="number" id="frameWaste" value="10" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                    </div>
+                    <div id="manualFrameWrap" class="hidden">
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Perkiraan Total Rangka (Meter)</label>
+                        <input type="number" id="manualFrameMeters" value="10" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Biaya Las & Pengelasan (Rp)</label>
+                        <input type="text" id="frameWelding" value="300.000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="formatRupiahInput(this); calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Cat Dasar / Anti Karat (Rp)</label>
+                        <input type="text" id="framePaint" value="150.000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="formatRupiahInput(this); calculateAll()">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. LED & KELISTRIKAN -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 border-l-4 border-l-amber-500">
+                <div class="flex justify-between items-center cursor-pointer mb-4" onclick="toggleSection('sec-elec')">
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-xs font-bold">5</span>
+                        LED & Kelistrikan (Paling Sering Salah Hitung)
+                    </h2>
+                    <svg id="icon-sec-elec" class="w-5 h-5 text-slate-400 transform rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div id="content-sec-elec" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Jenis LED</label>
+                            <select id="ledType" onchange="toggleLedInputs(); handleDropdownCustom('ledType', 'ledTypeCustom'); calculateAll();" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <option value="LED Modul 3 Mata">LED Modul 3 Mata</option>
+                                <option value="LED Modul 4 Mata">LED Modul 4 Mata</option>
+                                <option value="LED Modul 6 Mata">LED Modul 6 Mata</option>
+                                <option value="LED Strip 5050">LED Strip 5050</option>
+                                <option value="LED Strip COB">LED Strip COB</option>
+                                <option value="Tidak Pakai LED">Tidak Pakai LED</option>
+                                <option value="Tulis Sendiri">Tulis Sendiri</option>
+                            </select>
+                            <input type="text" id="ledTypeCustom" placeholder="Ketik jenis LED..." class="w-full mt-2 px-3 py-2 text-sm border border-slate-300 rounded-xl hidden" oninput="calculateAll()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Kapasitas Trafo (W)</label>
+                            <select id="trafoCapacity" onchange="handleDropdownCustom('trafoCapacity', 'trafoCapacityCustom'); calculateAll();" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <option value="100">100W</option>
+                                <option value="60">60W</option>
+                                <option value="150">150W</option>
+                                <option value="200">200W</option>
+                                <option value="300">300W</option>
+                                <option value="Tulis Sendiri">Tulis Sendiri</option>
+                            </select>
+                            <input type="number" id="trafoCapacityCustom" placeholder="Kapasitas watt..." class="w-full mt-2 px-3 py-2 text-sm border border-slate-300 rounded-xl hidden" oninput="calculateAll()">
+                        </div>
+                    </div>
+
+                    <!-- Modul Specific Inputs -->
+                    <div id="ledModulGroup" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                        <div>
+                            <div class="flex items-center gap-1 mb-1">
+                                <label class="block text-xs font-medium text-slate-700">Kepadatan Modul/m²</label>
+                                <span class="tooltip-icon" title="Jumlah modul per meter persegi. Box tipis butuh lebih rapat supaya tidak belang. Umumnya 40-60 modul per m².">ⓘ</span>
+                            </div>
+                            <input type="number" id="ledDensity" value="50" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Harga per Modul (Rp)</label>
+                            <input type="text" id="ledPrice" value="4.500" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="formatRupiahInput(this); calculateAll()">
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1 mb-1">
+                                <label class="block text-xs font-medium text-slate-700">Watt per Modul</label>
+                                <span class="tooltip-icon" title="Modul 3 mata biasanya 0.72W, 4 mata 0.96W, 6 mata 1.44W. Cek spesifikasi dari supplier Anda.">ⓘ</span>
+                            </div>
+                            <input type="number" id="ledWatt" value="0.72" step="0.01" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                    </div>
+
+                    <!-- Strip Specific Inputs (Hidden by default) -->
+                    <div id="ledStripGroup" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 hidden">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Kebutuhan Strip per m² (meter)</label>
+                            <input type="number" id="stripDensity" value="8" step="0.5" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Harga per Meter Strip (Rp)</label>
+                            <input type="text" id="stripPrice" value="15.000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="formatRupiahInput(this); calculateAll()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Watt per Meter Strip</label>
+                            <input type="number" id="stripWatt" value="14.4" step="0.1" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Harga per Trafo (Rp)</label>
+                            <input type="text" id="trafoPrice" value="185.000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="formatRupiahInput(this); calculateAll()">
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1 mb-1">
+                                <label class="block text-xs font-medium text-slate-700">Cadangan Daya Trafo (%)</label>
+                                <span class="tooltip-icon" title="Trafo tidak boleh dipakai 100%. Sisakan cadangan minimal 20% supaya tidak cepat panas dan LED awet.">ⓘ</span>
+                            </div>
+                            <input type="number" id="trafoBackup" value="25" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Kabel, Terminal & MCB (Rp)</label>
+                            <input type="text" id="elecCable" value="250.000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="formatRupiahInput(this); calculateAll()">
+                        </div>
+                    </div>
+
+                    <!-- Electrical Summary Box -->
+                    <div id="electricalSummaryBox" class="bg-amber-50 border border-amber-200 rounded-xl p-4 mt-3">
+                        <h4 class="text-xs font-bold text-amber-800 uppercase tracking-wide mb-1">Ringkasan Kelistrikan & Trafo</h4>
+                        <p id="elecSummaryText" class="text-sm font-medium text-amber-900">Menghitung...</p>
+                        <div id="elecWarningBox" class="mt-2 hidden text-xs font-bold text-red-700 bg-red-100 p-2 rounded-lg border border-red-200">
+                            ⚠️ Beban trafo terlalu tinggi (>80%). Tambah satu trafo lagi supaya LED tidak cepat mati.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. CETAK & STICKER -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="flex justify-between items-center cursor-pointer mb-4" onclick="toggleSection('sec-print')">
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold">6</span>
+                        Cetak & Sticker
+                    </h2>
+                    <svg id="icon-sec-print" class="w-5 h-5 text-slate-400 transform rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div id="content-sec-print" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Jenis Cetak</label>
+                        <select id="printType" onchange="handleDropdownCustom('printType', 'printTypeCustom'); calculateAll();" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="Print Backlit Film">Print Backlit Film</option>
+                            <option value="Cutting Sticker">Cutting Sticker</option>
+                            <option value="Print Sticker Oracal">Print Sticker Oracal</option>
+                            <option value="Print Flexi">Print Flexi</option>
+                            <option value="Tidak Ada">Tidak Ada</option>
+                            <option value="Tulis Sendiri">Tulis Sendiri</option>
+                        </select>
+                        <input type="text" id="printTypeCustom" placeholder="Ketik jenis cetak..." class="w-full mt-2 px-3 py-2 text-sm border border-slate-300 rounded-xl hidden" oninput="calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Satuan Cetak</label>
+                        <select id="printUnit" onchange="calculateAll()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="m2">Per m²</option>
+                            <option value="order">Per Order</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Harga per Satuan (Rp)</label>
+                        <input type="text" id="printPrice" value="180.000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="formatRupiahInput(this); calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Luas Cetak (m²)</label>
+                        <input type="number" id="printArea" value="2" step="0.01" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Biaya Desain & Artwork (Rp)</label>
+                        <input type="text" id="printDesign" value="200.000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="formatRupiahInput(this); calculateAll()">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. ITEM TAMBAHAN -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="flex justify-between items-center cursor-pointer mb-4" onclick="toggleSection('sec-extras')">
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold">7</span>
+                        Item Tambahan
+                    </h2>
+                    <svg id="icon-sec-extras" class="w-5 h-5 text-slate-400 transform rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div id="content-sec-extras" class="space-y-3">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-slate-500">
+                                    <th class="pb-2 font-semibold">Nama Item</th>
+                                    <th class="pb-2 font-semibold w-20">Jumlah</th>
+                                    <th class="pb-2 font-semibold w-32">Harga Satuan (Rp)</th>
+                                    <th class="pb-2 font-semibold w-28">Subtotal</th>
+                                    <th class="pb-2 font-semibold w-12 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="extraItemsTableBody">
+                                <!-- Filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <button type="button" onclick="addExtraItemRow()" class="mt-2 px-3 py-1.5 text-xs font-semibold text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-xl transition flex items-center gap-1">
+                        + Tambah Baris Item
+                    </button>
+                </div>
+            </section>
+
+            <!-- 8. INSTALASI & PENGIRIMAN -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="flex justify-between items-center cursor-pointer mb-4" onclick="toggleSection('sec-inst')">
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold">8</span>
+                        Instalasi & Pengiriman
+                    </h2>
+                    <svg id="icon-sec-inst" class="w-5 h-5 text-slate-400 transform rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div id="content-sec-inst" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Ongkos Kirim (Rp)</label>
+                        <input type="text" id="instShipping" value="300.000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="formatRupiahInput(this); calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Jumlah Tukang Pasang</label>
+                        <input type="number" id="instWorkers" value="2" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Upah Tukang / Orang / Hari (Rp)</label>
+                        <input type="text" id="instWage" value="200.000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="formatRupiahInput(this); calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Jumlah Hari Pemasangan</label>
+                        <input type="number" id="instDays" value="1" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Sewa Alat</label>
+                        <select id="instToolType" onchange="handleDropdownCustom('instToolType', 'instToolTypeCustom'); calculateAll();" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="Tangga/Steger">Tangga / Steger</option>
+                            <option value="Tidak Perlu">Tidak Perlu</option>
+                            <option value="Skylift">Skylift</option>
+                            <option value="Crane">Crane</option>
+                            <option value="Tulis Sendiri">Tulis Sendiri</option>
+                        </select>
+                        <input type="text" id="instToolTypeCustom" placeholder="Ketik jenis alat..." class="w-full mt-2 px-3 py-2 text-sm border border-slate-300 rounded-xl hidden" oninput="calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Biaya Sewa Alat / Hari (Rp)</label>
+                        <input type="text" id="instToolCost" value="150.000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="formatRupiahInput(this); calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Jumlah Hari Sewa Alat</label>
+                        <input type="number" id="instToolDays" value="1" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                    </div>
+                    <div class="md:col-span-2">
+                        <div class="flex items-center gap-1 mb-1">
+                            <label class="block text-xs font-medium text-slate-700">Biaya Izin / Retribusi Reklame (Rp)</label>
+                            <span class="tooltip-icon" title="Beberapa daerah mengenakan pajak reklame. Tanyakan ke customer siapa yang menanggung, dan tulis jelas di penawaran.">ⓘ</span>
+                        </div>
+                        <input type="text" id="instPermit" value="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="formatRupiahInput(this); calculateAll()">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. OVERHEAD BULANAN -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="flex justify-between items-center cursor-pointer mb-4" onclick="toggleSection('sec-overhead')">
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold">9</span>
+                        Overhead Bulanan
+                    </h2>
+                    <svg id="icon-sec-overhead" class="w-5 h-5 text-slate-400 transform rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div id="content-sec-overhead" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Total Overhead per Bulan (Rp)</label>
+                        <input type="text" id="ohMonthly" value="18.000.000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="formatRupiahInput(this); calculateAll()">
+                        <p class="text-[11px] text-slate-500 mt-1">Sewa workshop, listrik, gaji tetap, perawatan alat</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Kapasitas Order per Bulan</label>
+                        <input type="number" id="ohCapacity" value="25" min="1" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        <p id="ohPerOrderText" class="text-[11px] text-blue-600 font-medium mt-1">Overhead per order: Rp 720.000</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. GARANSI, RISIKO & MARGIN -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="flex justify-between items-center cursor-pointer mb-4" onclick="toggleSection('sec-margin')">
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold">10</span>
+                        Garansi, Risiko & Margin
+                    </h2>
+                    <svg id="icon-sec-margin" class="w-5 h-5 text-slate-400 transform rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div id="content-sec-margin" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <div class="flex items-center gap-1 mb-1">
+                                <label class="block text-xs font-medium text-slate-700">Cadangan Garansi (%)</label>
+                                <span class="tooltip-icon" title="Neon box biasanya bergaransi 6-12 bulan. LED mati atau trafo rusak di masa garansi jadi tanggungan Anda. Sisihkan dari awal.">ⓘ</span>
+                            </div>
+                            <input type="number" id="marginWarranty" value="3" step="0.5" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1 mb-1">
+                                <label class="block text-xs font-medium text-slate-700">Persentase Reject / Kerja Ulang (%)</label>
+                                <span class="tooltip-icon" title="Risiko salah potong atau cacat produksi saat pengerjaan.">ⓘ</span>
+                            </div>
+                            <input type="number" id="marginReject" value="4" step="0.5" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <div class="flex items-center gap-1">
+                                <label class="text-xs font-medium text-slate-700">Margin Keuntungan yang Diinginkan (%)</label>
+                                <span class="tooltip-icon" title="Margin dihitung dari harga jual, bukan dari HPP. Margin 35% artinya 35% dari harga jual adalah untung.">ⓘ</span>
+                            </div>
+                            <span id="marginSliderVal" class="text-sm font-bold text-blue-600">35%</span>
+                        </div>
+                        <input type="range" id="marginProfit" min="10" max="95" value="35" class="w-full accent-blue-600" oninput="document.getElementById('marginSliderVal').innerText = this.value + '%'; calculateAll()">
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Right Column / Sticky Sidebar (Panel Hasil) -->
+        <div class="lg:col-span-1">
+            <div class="bg-white rounded-2xl shadow-lg border border-blue-100 p-5 sticky top-20 space-y-5">
+                <div class="border-b border-slate-100 pb-3">
+                    <h3 class="text-base font-bold text-slate-900 flex items-center justify-between">
+                        <span>Panel Hasil</span>
+                        <span class="text-xs font-normal bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">Realtime</span>
+                    </h3>
+                </div>
+
+                <!-- Key Totals -->
+                <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="text-slate-600">Total Luas Muka & Samping:</span>
+                        <span id="resTotalArea" class="font-bold text-slate-900">0.00 m²</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="text-slate-600">Kebutuhan LED / Strip:</span>
+                        <span id="resTotalLed" class="font-bold text-slate-900">0 modul</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="text-slate-600">Total Daya & Trafo:</span>
+                        <span id="resTotalPower" class="font-bold text-slate-900">0 W (0 Trafo)</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="text-slate-600">HPP Total (Modal):</span>
+                        <span id="resHppTotal" class="font-bold text-slate-700">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- Big Price Display -->
+                <div class="bg-gradient-to-br from-blue-600 to-blue-700 text-white p-4 rounded-xl shadow-md text-center">
+                    <span class="text-xs font-medium uppercase tracking-wider text-blue-100">Harga Jual Total</span>
+                    <div id="resSellingPrice" class="text-2xl font-extrabold mt-1">Rp 0</div>
+                    <div class="mt-2 pt-2 border-t border-blue-500/50 flex justify-between text-xs text-blue-100">
+                        <span>Laba: <strong id="resProfit" class="text-white">Rp 0</strong></span>
+                        <span>Margin Riil: <strong id="resRealMargin" class="text-white">0%</strong></span>
+                    </div>
+                </div>
+
+                <!-- Cek Harga per m2 -->
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1">
+                    <div class="font-bold text-slate-800 mb-1 flex justify-between">
+                        <span>Cek Harga per m²</span>
+                        <span id="resPricePerM2" class="text-blue-600 font-bold">Rp 0 /m²</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500">HPP per m²: <span id="resHppPerM2" class="font-semibold">Rp 0</span></p>
+                </div>
+
+                <!-- Shopping List -->
+                <div class="border border-slate-200 rounded-xl p-3">
+                    <h4 class="text-xs font-bold text-slate-800 mb-2 flex justify-between items-center">
+                        <span>Daftar Belanja Material</span>
+                        <button onclick="copyShoppingList()" class="text-[10px] text-blue-600 hover:underline">Salin</button>
+                    </h4>
+                    <ul id="shoppingListUl" class="text-xs text-slate-600 space-y-1 list-disc pl-4 max-h-36 overflow-y-auto">
+                        <li>Belum ada data</li>
+                    </ul>
+                    <div class="mt-2 pt-2 border-t border-slate-100 text-xs font-bold text-slate-800 flex justify-between">
+                        <span>Total Belanja:</span>
+                        <span id="resShoppingCost">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- Cost Breakdown & Horizontal Stacked Bar -->
+                <div>
+                    <h4 class="text-xs font-bold text-slate-800 mb-1.5">Breakdown Komponen HPP</h4>
+                    <div id="costBreakdownBar" class="w-full h-3 bg-slate-200 rounded-full overflow-hidden flex mb-2">
+                        <!-- Stacked segments -->
+                    </div>
+                    <div id="costBreakdownList" class="text-[11px] text-slate-600 space-y-1 max-h-40 overflow-y-auto">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div id="largestCostHighlight" class="mt-2 text-[11px] bg-blue-50 text-blue-800 p-2 rounded-lg font-medium border border-blue-100">
+                        Komponen terbesar: -
+                    </div>
+                </div>
+
+                <!-- Kalkulator Termin -->
+                <div class="border border-slate-200 rounded-xl p-3 space-y-2">
+                    <h4 class="text-xs font-bold text-slate-800">Kalkulator Termin Pembayaran</h4>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[10px] text-slate-600">DP Awal (%)</label>
+                            <input type="number" id="termDpPct" value="50" class="w-full px-2 py-1 text-xs border border-slate-300 rounded-lg" oninput="calculateAll()">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-600">Pelunasan (%)</label>
+                            <input type="number" id="termFinalPct" value="50" class="w-full px-2 py-1 text-xs border border-slate-300 rounded-lg" oninput="calculateAll()">
+                        </div>
+                    </div>
+                    <div class="text-[11px] space-y-1 pt-1">
+                        <div class="flex justify-between"><span>Nominal DP:</span> <strong id="termDpNominal">Rp 0</strong></div>
+                        <div class="flex justify-between"><span>Pelunasan:</span> <strong id="termFinalNominal">Rp 0</strong></div>
+                    </div>
+                    <div id="termWarning" class="text-[10px] text-red-600 font-semibold hidden">⚠️ Total persentase harus tepat 100%!</div>
+                    <p class="text-[10px] text-slate-500 italic" id="termMaterialNote">💡 DP menutupi belanja material (Rp 0).</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="space-y-2 pt-2">
+                    <button onclick="copyWhatsappQuote()" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md transition flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                        Salin Penawaran ke WhatsApp
+                    </button>
+                    <button onclick="printInternalReport()" class="w-full py-2.5 px-4 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold shadow-md transition flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        Cetak Rincian Internal
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Save Modal -->
+    <div id="saveModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl p-6 max-w-sm w-full mx-4 space-y-4">
+            <h3 class="text-base font-bold text-slate-900">Simpan Perhitungan</h3>
+            <p class="text-xs text-slate-500">Simpan data order ini ke memori browser (maksimal 20 data).</p>
+            <input type="text" id="saveModalName" placeholder="Nama simpan (otomatis dari Nama Order)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+            <div class="flex gap-2 justify-end">
+                <button onclick="closeSaveModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-xl">Batal</button>
+                <button onclick="executeSave()" class="px-4 py-2 text-xs font-semibold text-white bg-blue-600 rounded-xl">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Modal -->
+    <div id="loadModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4 space-y-4">
+            <h3 class="text-base font-bold text-slate-900">Muat Perhitungan Tersimpan</h3>
+            <div id="loadModalList" class="space-y-2 max-h-60 overflow-y-auto">
+                <!-- Loaded by JS -->
+            </div>
+            <div class="flex justify-end pt-2">
+                <button onclick="closeLoadModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-xl">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-xl transform translate-y-20 opacity-0 transition duration-300 z-50 flex items-center gap-2">
+        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <span id="toastMsg">Berhasil!</span>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        let currentProductType = 'neonbox';
+        let extraItems = [
+            { name: 'Bracket Dinding', qty: 4, price: 45000 },
+            { name: 'Dynabolt', qty: 8, price: 12000 },
+            { name: 'Sekrup & Rivet', qty: 1, price: 75000 },
+            { name: 'Lem Silikon', qty: 3, price: 35000 }
+        ];
+
+        let hurufRows = [
+            { char: 'LOGO / UTAMA', height: 30, width: 30, qty: 1 }
+        ];
+
+        window.onload = function() {
+            renderProductInputs();
+            renderExtraItemsTable();
+            calculateAll();
+        };
+
+        // Accordion Toggle
+        function toggleSection(id) {
+            const content = document.getElementById('content-' + id);
+            const icon = document.getElementById('icon-' + id);
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Dropdown Custom Handler
+        function handleDropdownCustom(selectId, customInputId) {
+            const sel = document.getElementById(selectId);
+            const customInput = document.getElementById(customInputId);
+            if (!customInput) return;
+            if (sel.value === 'Tulis Sendiri') {
+                customInput.classList.remove('hidden');
+                customInput.focus();
+            } else {
+                customInput.classList.add('hidden');
+            }
+        }
+
+        // Rupiah formatting utilities
+        function formatRupiahInput(input) {
+            let val = input.value.replace(/[^,\d]/g, '').toString();
+            let split = val.split(',');
+            let sisa = split[0].length % 3;
+            let rupiah = split[0].substr(0, sisa);
+            let ribuan = split[0].substr(sisa).match(/\d{3}/gi);
+            if (ribuan) {
+                let separator = sisa ? '.' : '';
+                rupiah += separator + ribuan.join('.');
+            }
+            rupiah = split[1] !== undefined ? rupiah + ',' + split[1] : rupiah;
+            input.value = rupiah;
+        }
+
+        function parseRupiah(val) {
+            if (!val) return 0;
+            if (typeof val === 'number') return val;
+            let clean = val.toString().replace(/\./g, '').replace(/,/g, '.');
+            let num = parseFloat(clean);
+            return isNaN(num) ? 0 : num;
+        }
+
+        function formatRp(num) {
+            if (isNaN(num)) return 'Rp 0';
+            return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+        }
+
+        // Set Product Type
+        function setProductType(type) {
+            currentProductType = type;
+            ['neonbox', 'huruf', 'papan', 'billboard'].forEach(t => {
+                const btn = document.getElementById('btn-' + t);
+                if (t === type) {
+                    btn.className = 'py-2.5 px-3 text-xs font-semibold rounded-xl border transition shadow-sm bg-blue-600 text-white border-blue-600';
+                } else {
+                    btn.className = 'py-2.5 px-3 text-xs font-semibold rounded-xl border transition shadow-sm bg-white text-slate-700 border-slate-300 hover:bg-slate-50';
+                }
+            });
+            renderProductInputs();
+            calculateAll();
+        }
+
+        function renderProductInputs() {
+            const container = document.getElementById('product-inputs-container');
+            let html = '';
+            if (currentProductType === 'neonbox') {
+                html = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Panjang (cm)</label>
+                            <input type="number" id="nbLength" value="200" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Tinggi (cm)</label>
+                            <input type="number" id="nbHeight" value="100" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1 mb-1">
+                                <label class="block text-xs font-medium text-slate-700">Ketebalan Box (cm)</label>
+                                <span class="tooltip-icon" title="Makin tebal, makin merata cahayanya, tapi butuh rangka lebih banyak.">ⓘ</span>
+                            </div>
+                            <input type="number" id="nbThickness" value="15" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Jumlah Muka Menyala</label>
+                            <select id="nbFaces" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" onchange="calculateAll()">
+                                <option value="2">2 Muka</option>
+                                <option value="1">1 Muka</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Jumlah Unit (pcs)</label>
+                            <input type="number" id="nbUnits" value="1" min="1" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                    </div>
+                `;
+            } else if (currentProductType === 'huruf') {
+                html = `
+                    <div class="space-y-3">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-700 mb-1">Jenis Huruf</label>
+                                <select id="hurufType" onchange="handleDropdownCustom('hurufType', 'hurufTypeCustom'); calculateAll();" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                                    <option value="Akrilik Frontlit">Akrilik Frontlit</option>
+                                    <option value="Akrilik Backlit">Akrilik Backlit</option>
+                                    <option value="Stainless Hairline">Stainless Hairline</option>
+                                    <option value="Stainless Mirror">Stainless Mirror</option>
+                                    <option value="Galvanis Duco">Galvanis Duco</option>
+                                    <option value="Kuningan">Kuningan</option>
+                                    <option value="Tulis Sendiri">Tulis Sendiri</option>
+                                </select>
+                                <input type="text" id="hurufTypeCustom" placeholder="Ketik jenis huruf..." class="w-full mt-2 px-3 py-2 text-sm border border-slate-300 rounded-xl hidden" oninput="calculateAll()">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-700 mb-1">Kedalaman Huruf (cm)</label>
+                                <input type="number" id="hurufDepth" value="8" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-700 mb-1">Kondisi Menyala</label>
+                                <select id="hurufLit" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" onchange="calculateAll()">
+                                    <option value="menyala">Menyala LED</option>
+                                    <option value="tidak">Tidak Menyala</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto pt-2">
+                            <table class="w-full text-left text-xs">
+                               <thead>
+                                    <tr class="border-b border-slate-200 text-slate-500">
+                                        <th class="pb-2 font-semibold">Karakter / Baris</th>
+                                        <th class="pb-2 font-semibold w-24">Tinggi (cm)</th>
+                                        <th class="pb-2 font-semibold w-24">Lebar (cm)</th>
+                                        <th class="pb-2 font-semibold w-20">Jumlah</th>
+                                        <th class="pb-2 font-semibold w-24">Luas (m²)</th>
+                                        <th class="pb-2 font-semibold w-12 text-center">Aksi</th>
+                                    </tr>
+                               </thead>
+                               <tbody id="hurufRowsTableBody"></tbody>
+                            </table>
+                        </div>
+                        <button type="button" onclick="addHurufRow()" class="px-3 py-1.5 text-xs font-semibold text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-xl transition">+ Tambah Baris Huruf</button>
+                        <p class="text-[11px] text-slate-500 italic">💡 Keliling dipakai untuk menghitung kebutuhan plat samping. Huruf dengan lekuk banyak (S, O, G) butuh lebih panjang — naikkan waste kalau hurufnya rumit.</p>
+                    </div>
+                `;
+                renderHurufRows();
+            } else if (currentProductType === 'papan') {
+                html = `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Panjang (cm)</label>
+                            <input type="number" id="papanLength" value="300" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Tinggi (cm)</label>
+                            <input type="number" id="papanHeight" value="120" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Jumlah Unit (pcs)</label>
+                            <input type="number" id="papanUnits" value="1" min="1" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Menyala LED / Sorot</label>
+                            <select id="papanLit" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" onchange="calculateAll()">
+                                <option value="tidak">Tidak Menyala</option>
+                                <option value="menyala">Menyala (Lampu Sorot / Backlit)</option>
+                            </select>
+                        </div>
+                    </div>
+                `;
+            } else if (currentProductType === 'billboard') {
+                html = `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Panjang (cm)</label>
+                            <input type="number" id="bbLength" value="400" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Tinggi (cm)</label>
+                            <input type="number" id="bbHeight" value="200" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Jumlah Muka</label>
+                            <select id="bbFaces" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" onchange="calculateAll()">
+                                <option value="1">1 Muka</option>
+                                <option value="2">2 Muka</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Tinggi Tiang dari Tanah (meter)</label>
+                            <input type="number" id="bbPoleHeight" value="6" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Jumlah Unit (pcs)</label>
+                            <input type="number" id="bbUnits" value="1" min="1" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" oninput="calculateAll()">
+                        </div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+            document.getElementById("manualFrameWrap").classList.toggle("hidden",currentProductType==="neonbox");
+            if(currentProductType==="huruf") renderHurufRows();
+        }
+
+        // Huruf Rows Management
+        function renderHurufRows() {
+            const tbody = document.getElementById('hurufRowsTableBody');
+            if (!tbody) return;
+            let str = '';
+            hurufRows.forEach((row, idx) => {
+                let area = (row.height * row.width * row.qty) / 10000;
+                str += `
+                    <tr class="border-b border-slate-100">
+                        <td class="py-2 pr-2"><input type="text" value="${esc(row.char)}" oninput="hurufRows[${idx}].char = this.value" class="w-full px-2 py-1 text-xs border border-slate-300 rounded-lg"></td>
+                        <td class="py-2 pr-2"><input type="number" value="${row.height}" oninput="hurufRows[${idx}].height = parseFloat(this.value)||0; calculateAll();" class="w-full px-2 py-1 text-xs border border-slate-300 rounded-lg"></td>
+                        <td class="py-2 pr-2"><input type="number" value="${row.width}" oninput="hurufRows[${idx}].width = parseFloat(this.value)||0; calculateAll();" class="w-full px-2 py-1 text-xs border border-slate-300 rounded-lg"></td>
+                        <td class="py-2 pr-2"><input type="number" value="${row.qty}" oninput="hurufRows[${idx}].qty = parseInt(this.value)||0; calculateAll();" class="w-full px-2 py-1 text-xs border border-slate-300 rounded-lg"></td>
+                        <td class="py-2 pr-2 font-semibold text-slate-700">${area.toFixed(2)} m²</td>
+                        <td class="py-2 text-center"><button type="button" onclick="removeHurufRow(${idx})" class="text-red-500 hover:text-red-700 font-bold">×</button></td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = str;
+        }
+        function addHurufRow() {
+            hurufRows.push({ char: 'Baru', height: 20, width: 20, qty: 1 });
+            renderHurufRows();
+            calculateAll();
+        }
+        function removeHurufRow(idx) {
+            if (hurufRows.length > 1) {
+                hurufRows.splice(idx, 1);
+                renderHurufRows();
+                calculateAll();
+            }
+        }
+
+        // Extra Items Table Management
+        function renderExtraItemsTable() {
+            const tbody = document.getElementById('extraItemsTableBody');
+            if (!tbody) return;
+            let str = '';
+            extraItems.forEach((item, idx) => {
+                let sub = item.qty * item.price;
+                str += `
+                    <tr class="border-b border-slate-100">
+                        <td class="py-2 pr-2">
+                            <select id="extraName_${idx}" onchange="handleExtraNameChange(${idx})" class="w-full px-2 py-1 text-xs border border-slate-300 rounded-lg">
+                                <option value="Bracket Dinding" ${item.name==='Bracket Dinding'?'selected':''}>Bracket Dinding</option>
+                                <option value="Tiang Pipa Galvanis" ${item.name==='Tiang Pipa Galvanis'?'selected':''}>Tiang Pipa Galvanis</option>
+                                <option value="Dynabolt" ${item.name==='Dynabolt'?'selected':''}>Dynabolt</option>
+                                <option value="Engsel Pintu Servis" ${item.name==='Engsel Pintu Servis'?'selected':''}>Engsel Pintu Servis</option>
+                                <option value="Kunci Pintu Servis" ${item.name==='Kunci Pintu Servis'?'selected':''}>Kunci Pintu Servis</option>
+                                <option value="Karet Seal" ${item.name==='Karet Seal'?'selected':''}>Karet Seal</option>
+                                <option value="Sekrup & Rivet" ${item.name==='Sekrup & Rivet'?'selected':''}>Sekrup & Rivet</option>
+                                <option value="Lem Akrilik" ${item.name==='Lem Akrilik'?'selected':''}>Lem Akrilik</option>
+                                <option value="Lem Silikon" ${item.name==='Lem Silikon'?'selected':''}>Lem Silikon</option>
+                                <option value="Talang Air" ${item.name==='Talang Air'?'selected':''}>Talang Air</option>
+                                <option value="Penutup Sudut" ${item.name==='Penutup Sudut'?'selected':''}>Penutup Sudut</option>
+                                <option value="Tulis Sendiri" ${!['Bracket Dinding','Tiang Pipa Galvanis','Dynabolt','Engsel Pintu Servis','Kunci Pintu Servis','Karet Seal','Sekrup & Rivet','Lem Akrilik','Lem Silikon','Talang Air','Penutup Sudut'].includes(item.name)?'selected':''}>Tulis Sendiri</option>
+                            </select>
+                            <input type="text" id="extraCustom_${idx}" value="${!['Bracket Dinding','Tiang Pipa Galvanis','Dynabolt','Engsel Pintu Servis','Kunci Pintu Servis','Karet Seal','Sekrup & Rivet','Lem Akrilik','Lem Silikon','Talang Air','Penutup Sudut'].includes(item.name)?esc(item.name):''}" placeholder="Nama item..." class="w-full mt-1 px-2 py-1 text-xs border border-slate-300 rounded-lg ${!['Bracket Dinding','Tiang Pipa Galvanis','Dynabolt','Engsel Pintu Servis','Kunci Pintu Servis','Karet Seal','Sekrup & Rivet','Lem Akrilik','Lem Silikon','Talang Air','Penutup Sudut'].includes(item.name)?'':'hidden'}" oninput="extraItems[${idx}].name = this.value; calculateAll();">
+                        </td>
+                        <td class="py-2 pr-2"><input type="number" value="${item.qty}" oninput="extraItems[${idx}].qty = parseFloat(this.value)||0; calculateAll();" class="w-full px-2 py-1 text-xs border border-slate-300 rounded-lg"></td>
+                        <td class="py-2 pr-2"><input type="text" value="${item.price.toLocaleString('id-ID')}" oninput="formatRupiahInput(this); extraItems[${idx}].price = parseRupiah(this.value); calculateAll();" class="w-full px-2 py-1 text-xs border border-slate-300 rounded-lg"></td>
+                        <td class="py-2 pr-2 font-semibold text-slate-700">${formatRp(sub)}</td>
+                        <td class="py-2 text-center flex items-center justify-center gap-1">
+                            <button type="button" onclick="duplicateExtraItem(${idx})" class="text-blue-500 hover:text-blue-700 text-xs" title="Duplikat">📋</button>
+                            <button type="button" onclick="removeExtraItem(${idx})" class="text-red-500 hover:text-red-700 font-bold">×</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = str;
+        }
+
+        function handleExtraNameChange(idx) {
+            const sel = document.getElementById(`extraName_${idx}`);
+            const customInput = document.getElementById(`extraCustom_${idx}`);
+            if (sel.value === 'Tulis Sendiri') {
+                customInput.classList.remove('hidden');
+                extraItems[idx].name = customInput.value;
+            } else {
+                customInput.classList.add('hidden');
+                extraItems[idx].name = sel.value;
+            }
+            calculateAll();
+        }
+
+        function addExtraItemRow() {
+            extraItems.push({ name: 'Item Baru', qty: 1, price: 50000 });
+            renderExtraItemsTable();
+            calculateAll();
+        }
+
+        function duplicateExtraItem(idx) {
+            const item = extraItems[idx];
+            extraItems.push({...item});
+            renderExtraItemsTable();
+            calculateAll();
+        }
+
+        function removeExtraItem(idx) {
+            extraItems.splice(idx, 1);
+            renderExtraItemsTable();
+            calculateAll();
+        }
+
+        // Material Preset Size Handler
+        function handleMatSizePreset() {
+            const preset = document.getElementById('matSizePreset').value;
+            const wrap = document.getElementById('matSizeCustomWrap');
+            if (preset === '122x244') {
+                wrap.classList.add('hidden');
+                document.getElementById('matLength').value = 244;
+                document.getElementById('matWidth').value = 122;
+            } else if (preset === 'roll320') {
+                wrap.classList.add('hidden');
+                document.getElementById('matLength').value = 100; // per meter
+                document.getElementById('matWidth').value = 320;
+            } else {
+                wrap.classList.remove('hidden');
+            }
+        }
+
+        // Toggle LED Inputs based on type
+        function toggleLedInputs() {
+            const ledType = document.getElementById('ledType').value;
+            const modulGroup = document.getElementById('ledModulGroup');
+            const stripGroup = document.getElementById('ledStripGroup');
+            if (ledType.includes('Strip')) {
+                modulGroup.classList.add('hidden');
+                stripGroup.classList.remove('hidden');
+            } else {
+                modulGroup.classList.remove('hidden');
+                stripGroup.classList.add('hidden');
+            }
+        }
+
+        function calculateAll() {
+            // 1. Product dimensions & areas
+            let totalLuasMuka = 0;
+            let totalLuasSamping = 0;
+            let kelilingM = 0;
+            let panjangCm = 0, tinggiCm = 0;
+            let isLit = true;
+
+            if (currentProductType === 'neonbox') {
+                let p = parseFloat(document.getElementById('nbLength')?.value) || 0;
+                let t = parseFloat(document.getElementById('nbHeight')?.value) || 0;
+                let thick = parseFloat(document.getElementById('nbThickness')?.value) || 0;
+                let faces = parseInt(document.getElementById('nbFaces')?.value) || 2;
+                let units = parseInt(document.getElementById('nbUnits')?.value) || 1;
+
+                panjangCm = p; tinggiCm = t;
+                let luasMukaM2 = (p * t) / 10000;
+                totalLuasMuka = luasMukaM2 * faces * units;
+                kelilingM = (2 * (p + t)) / 100;
+                totalLuasSamping = (kelilingM * (thick / 100)) * units;
+            } else if (currentProductType === 'huruf') {
+                let depth = parseFloat(document.getElementById('hurufDepth')?.value) || 0;
+                isLit = document.getElementById('hurufLit')?.value === 'menyala';
+                let sumLuas = 0;
+                let sumKeliling = 0;
+                hurufRows.forEach(r => {
+                    sumLuas += (r.height * r.width * r.qty) / 10000;
+                    sumKeliling += (2 * (r.height + r.width) * r.qty) / 100;
+                });
+                totalLuasMuka = sumLuas;
+                kelilingM = sumKeliling;
+                totalLuasSamping = (kelilingM * (depth / 100));
+                panjangCm = 100; tinggiCm = 100; // nominal for frame if needed
+            } else if (currentProductType === 'papan') {
+                let p = parseFloat(document.getElementById('papanLength')?.value) || 0;
+                let t = parseFloat(document.getElementById('papanHeight')?.value) || 0;
+                let units = parseInt(document.getElementById('papanUnits')?.value) || 1;
+                isLit = document.getElementById('papanLit')?.value === 'menyala';
+                panjangCm = p; tinggiCm = t;
+                totalLuasMuka = ((p * t) / 10000) * units;
+                kelilingM = (2 * (p + t) / 100) * units;
+                totalLuasSamping = 0;
+            } else if (currentProductType === 'billboard') {
+                let p = parseFloat(document.getElementById('bbLength')?.value) || 0;
+                let t = parseFloat(document.getElementById('bbHeight')?.value) || 0;
+                let faces = parseInt(document.getElementById('bbFaces')?.value) || 1;
+                let units = parseInt(document.getElementById('bbUnits')?.value) || 1;
+                isLit = true;
+                panjangCm = p; tinggiCm = t;
+                totalLuasMuka = ((p * t) / 10000) * faces * units;
+                kelilingM = (2 * (p + t) / 100) * units;
+                totalLuasSamping = 0;
+            }
+
+            let totalLuasPermukaan = totalLuasMuka + totalLuasSamping;
+            document.getElementById('resTotalArea').innerText = totalLuasPermukaan.toFixed(2) + ' m²';
+
+            // 2. Material Permukaan Cost
+            let matUnit = document.getElementById('matUnit').value;
+            let matPrice = parseRupiah(document.getElementById('matPrice').value);
+            let matWaste = (parseFloat(document.getElementById('matWaste').value) || 0) / 100;
+            let luasDibutuhkanMat = totalLuasPermukaan * (1 + matWaste);
+            let biayaMaterial = 0;
+
+            if (matUnit === 'lembar') {
+                let lLen = parseFloat(document.getElementById('matLength').value) || 244;
+                let lWid = parseFloat(document.getElementById('matWidth').value) || 122;
+                let luasLembarM2 = (lLen * lWid) / 10000;
+                let lembarDibutuhkan = luasLembarM2 > 0 ? Math.ceil(luasDibutuhkanMat / luasLembarM2) : 1;
+                biayaMaterial = lembarDibutuhkan * matPrice;
+            } else if (matUnit === 'm2') {
+                biayaMaterial = luasDibutuhkanMat * matPrice;
+            } else if (matUnit === 'meter') {
+                let rollWidthM = (parseFloat(document.getElementById('matWidth').value) || 320) / 100;
+                biayaMaterial = (rollWidthM > 0 ? (luasDibutuhkanMat / rollWidthM) : luasDibutuhkanMat) * matPrice;
+            }
+
+            // 3. Rangka & Las Cost
+            let framePrice = parseRupiah(document.getElementById('framePrice').value);
+            let frameWelding = parseRupiah(document.getElementById('frameWelding').value);
+            let framePaint = parseRupiah(document.getElementById('framePaint').value);
+            let biayaRangka = 0;
+            let totalBatangRangka = 0;
+            let totalMeterRangka = 0;
+
+            if (currentProductType === 'neonbox') {
+                let units = parseInt(document.getElementById('nbUnits')?.value) || 1;
+                let jarakRangkaCm = parseFloat(document.getElementById('frameSpacing')?.value) || 40;
+                let panjangBatang = parseFloat(document.getElementById('frameBarLength')?.value) || 6;
+                let frameWaste = (parseFloat(document.getElementById('frameWaste')?.value) || 0) / 100;
+
+                let rangkaKeliling = kelilingM * units;
+                let jmlSekatH = Math.floor(tinggiCm / jarakRangkaCm);
+                let jmlSekatV = Math.floor(panjangCm / jarakRangkaCm);
+                let rangkaSekat = ((jmlSekatH * (panjangCm / 100)) + (jmlSekatV * (tinggiCm / 100))) * units;
+                totalMeterRangka = (rangkaKeliling + rangkaSekat) * (1 + frameWaste);
+                totalBatangRangka = panjangBatang > 0 ? Math.ceil(totalMeterRangka / panjangBatang) : 1;
+                biayaRangka = (totalBatangRangka * framePrice) + frameWelding + framePaint;
+            } else {
+                let manualMeters = parseFloat(document.getElementById('manualFrameMeters')?.value) || 10;
+                let panjangBatang = parseFloat(document.getElementById('frameBarLength')?.value) || 6;
+                totalBatangRangka = Math.ceil(manualMeters / panjangBatang);
+                biayaRangka = (totalBatangRangka * framePrice) + frameWelding + framePaint;
+            }
+
+            // 4. LED & Kelistrikan Cost
+            let ledType = document.getElementById('ledType').value;
+            let biayaLed = 0;
+            let totalWatt = 0;
+            let jumlahModulAtauStrip = 0;
+            let jumlahTrafo = 0;
+            let trafoLoadPct = 0;
+
+            if (ledType !== 'Tidak Pakai LED' && isLit) {
+                let trafoCapacity = (document.getElementById('trafoCapacity').value==='Tulis Sendiri'?parseFloat(document.getElementById('trafoCapacityCustom').value):parseFloat(document.getElementById('trafoCapacity').value)) || 100;
+                let trafoPrice = parseRupiah(document.getElementById('trafoPrice').value);
+                let trafoBackup = (parseFloat(document.getElementById('trafoBackup').value) || 0) / 100;
+                let elecCable = parseRupiah(document.getElementById('elecCable').value);
+
+                if (ledType.includes('Strip')) {
+                    let stripDensity = parseFloat(document.getElementById('stripDensity').value) || 8;
+                    let stripPrice = parseRupiah(document.getElementById('stripPrice').value);
+                    let stripWatt = parseFloat(document.getElementById('stripWatt').value) || 14.4;
+                    jumlahModulAtauStrip = Math.ceil(totalLuasMuka * stripDensity);
+                    totalWatt = jumlahModulAtauStrip * stripWatt;
+                    biayaLed = jumlahModulAtauStrip * stripPrice;
+                } else {
+                    let ledDensity = parseFloat(document.getElementById('ledDensity').value) || 50;
+                    let ledPrice = parseRupiah(document.getElementById('ledPrice').value);
+                    let ledWatt = parseFloat(document.getElementById('ledWatt').value) || 0.72;
+                    jumlahModulAtauStrip = Math.ceil(totalLuasMuka * ledDensity);
+                    totalWatt = jumlahModulAtauStrip * ledWatt;
+                    biayaLed = jumlahModulAtauStrip * ledPrice;
+                }
+
+                let wattDibutuhkan = totalWatt / (1 - Math.min(0.95, Math.max(0,trafoBackup)));
+                jumlahTrafo = trafoCapacity > 0 ? Math.ceil(wattDibutuhkan / trafoCapacity) : 1;
+                let totalKapasitasTrafo = jumlahTrafo * trafoCapacity;
+                trafoLoadPct = totalKapasitasTrafo > 0 ? (totalWatt / totalKapasitasTrafo) * 100 : 0;
+
+                let biayaTrafoTotal = jumlahTrafo * trafoPrice;
+                biayaLed += biayaTrafoTotal + elecCable;
+
+                // Electrical summary update
+                document.getElementById('elecSummaryText').innerText = `Total daya: ${totalWatt.toFixed(1)}W · Butuh ${jumlahTrafo} trafo ${trafoCapacity}W · Beban tiap trafo: ${trafoLoadPct.toFixed(1)}%`;
+                const warnBox = document.getElementById('elecWarningBox');
+                if (trafoLoadPct > 80) {
+                    warnBox.classList.remove('hidden');
+                } else {
+                    warnBox.classList.add('hidden');
+                }
+                document.getElementById('resTotalLed').innerText = jumlahModulAtauStrip + (ledType.includes('Strip') ? ' meter' : ' modul');
+                document.getElementById('resTotalPower').innerText = `${totalWatt.toFixed(1)} W (${jumlahTrafo} Trafo)`;
+            } else {
+                document.getElementById('elecSummaryText').innerText = 'Tidak menggunakan sistem kelistrikan LED.';
+                document.getElementById('elecWarningBox').classList.add('hidden');
+                document.getElementById('resTotalLed').innerText = '0';
+                document.getElementById('resTotalPower').innerText = '0 W';
+            }
+
+            // 5. Cetak & Sticker Cost
+            let printPrice = parseRupiah(document.getElementById('printPrice').value);
+            let printArea = parseFloat(document.getElementById('printArea').value) || totalLuasMuka;
+            let printUnit = document.getElementById('printUnit').value;
+            let printDesign = parseRupiah(document.getElementById('printDesign').value);
+            let biayaCetak = (document.getElementById('printType').value==='Tidak Ada'?0:(printUnit === 'm2' ? printArea * printPrice : printPrice)) + printDesign;
+
+            // 6. Item Tambahan Cost
+            let biayaTambahan = 0;
+            extraItems.forEach(item => {
+                biayaTambahan += (item.qty * item.price);
+            });
+
+            // 7. Instalasi Cost
+            let instShipping = parseRupiah(document.getElementById('instShipping').value);
+            let instWorkers = parseInt(document.getElementById('instWorkers').value) || 0;
+            let instWage = parseRupiah(document.getElementById('instWage').value);
+            let instDays = parseInt(document.getElementById('instDays').value) || 0;
+            let instToolCost = parseRupiah(document.getElementById('instToolCost').value);
+            let instToolDays = parseInt(document.getElementById('instToolDays').value) || 0;
+            let instPermit = parseRupiah(document.getElementById('instPermit').value);
+
+            let biayaInstalasi = (instWorkers * instWage * instDays) + instShipping + (instToolCost * instToolDays) + instPermit;
+
+            // 8. Overhead
+            let ohMonthly = parseRupiah(document.getElementById('ohMonthly').value);
+            let ohCapacity = parseInt(document.getElementById('ohCapacity').value) || 1;
+            let overheadPerOrder = ohMonthly / ohCapacity;
+            document.getElementById('ohPerOrderText').innerText = `Overhead per order: ${formatRp(overheadPerOrder)}`;
+
+            // 9. Financial Formulas (HPP & Margin)
+            let hppDasar = biayaMaterial + biayaRangka + biayaLed + biayaCetak + biayaTambahan + biayaInstalasi + overheadPerOrder;
+            let marginWarranty = (parseFloat(document.getElementById('marginWarranty').value) || 0) / 100;
+            let marginReject = (parseFloat(document.getElementById('marginReject').value) || 0) / 100;
+            let marginProfit = (parseFloat(document.getElementById('marginProfit').value) || 35) / 100;
+
+            let hppGaransi = hppDasar * (1 + marginWarranty);
+            let hppFinal = marginReject < 1 ? hppGaransi / (1 - marginReject) : hppGaransi;
+            let hargaJual = marginProfit < 1 ? hppFinal / (1 - marginProfit) : hppFinal;
+
+            let laba = hargaJual - hppFinal;
+            let marginRiil = hargaJual > 0 ? (laba / hargaJual) * 100 : 0;
+
+            // Output to results panel
+            document.getElementById('resHppTotal').innerText = formatRp(hppFinal);
+            document.getElementById('resSellingPrice').innerText = formatRp(hargaJual);
+            document.getElementById('resProfit').innerText = formatRp(laba);
+            document.getElementById('resRealMargin').innerText = marginRiil.toFixed(1) + '%';
+
+            let pricePerM2 = totalLuasPermukaan > 0 ? hargaJual / totalLuasPermukaan : 0;
+            let hppPerM2 = totalLuasPermukaan > 0 ? hppFinal / totalLuasPermukaan : 0;
+            document.getElementById('resPricePerM2').innerText = formatRp(pricePerM2) + ' /m²';
+            document.getElementById('resHppPerM2').innerText = formatRp(hppPerM2);
+
+            // Shopping List
+            let matTypeName = document.getElementById('matType').value === 'Tulis Sendiri' ? document.getElementById('matTypeCustom').value : document.getElementById('matType').selectedOptions[0]?.textContent;
+            let frameTypeName = document.getElementById('frameType').value === 'Tulis Sendiri' ? document.getElementById('frameTypeCustom').value : document.getElementById('frameType').selectedOptions[0]?.textContent;
+            let ledTypeName = document.getElementById('ledType').value === 'Tulis Sendiri' ? document.getElementById('ledTypeCustom').value : document.getElementById('ledType').selectedOptions[0]?.textContent;
+            let trafoCapVal = document.getElementById('trafoCapacity').value === 'Tulis Sendiri' ? document.getElementById('trafoCapacityCustom').value : document.getElementById('trafoCapacity').value;
+
+            let shoppingHtml = `<li>${matUnit === 'lembar' ? Math.ceil(luasDibutuhkanMat / ((parseFloat(document.getElementById('matLength').value)*parseFloat(document.getElementById('matWidth').value))/10000)) + ' lembar' : matUnit==='meter'?(luasDibutuhkanMat/(parseFloat(document.getElementById('matWidth').value)/100||1)).toFixed(2)+' meter lari':luasDibutuhkanMat.toFixed(2) + ' m²'} ${esc(matTypeName)}</li>`;
+            shoppingHtml += `<li>${totalBatangRangka} batang ${esc(frameTypeName)} (panjang ${document.getElementById('frameBarLength').value}m)</li>`;
+            if (ledType !== 'Tidak Pakai LED' && isLit) {
+                shoppingHtml += `<li>${jumlahModulAtauStrip} ${ledType.includes('Strip') ? 'meter' : 'modul'} ${esc(ledTypeName)}</li>`;
+                shoppingHtml += `<li>${jumlahTrafo} unit Trafo ${esc(trafoCapVal)}W</li>`;
+            }
+            extraItems.forEach(item => {
+                shoppingHtml += `<li>${item.qty} ${esc(item.unit||"pcs")} ${esc(item.name)}</li>`;
+            });
+            document.getElementById('shoppingListUl').innerHTML = shoppingHtml;
+
+            let totalBelanjaMaterial = biayaMaterial + (totalBatangRangka * framePrice) + biayaLed + biayaTambahan;
+            document.getElementById('resShoppingCost').innerText = formatRp(totalBelanjaMaterial);
+
+            // Cost Breakdown & Horizontal Bar
+            let costs = [
+                { name: 'Material', val: biayaMaterial, color: 'bg-blue-500' },
+                { name: 'Rangka & Las', val: biayaRangka, color: 'bg-indigo-500' },
+                { name: 'LED & Listrik', val: biayaLed, color: 'bg-amber-500' },
+                { name: 'Cetak', val: biayaCetak, color: 'bg-emerald-500' },
+                { name: 'Tambahan', val: biayaTambahan, color: 'bg-purple-500' },
+                { name: 'Instalasi', val: biayaInstalasi, color: 'bg-rose-500' },
+                { name: 'Overhead', val: overheadPerOrder, color: 'bg-slate-500' }
+            ];
+
+            let totalCostSum = costs.reduce((acc, c) => acc + c.val, 0) || 1;
+            let barHtml = '';
+            let listHtml = '';
+            let maxCost = { name: '-', val: 0 };
+
+            costs.forEach(c => {
+                let pct = (c.val / totalCostSum) * 100;
+                if (c.val > maxCost.val) maxCost = { name: c.name, val: c.val, pct: pct };
+                barHtml += `<div style="width: ${pct}%" class="${c.color} h-full" title="${c.name}: ${pct.toFixed(1)}%"></div>`;
+                listHtml += `<div class="flex justify-between items-center"><span>${c.name}:</span> <span class="font-semibold">${formatRp(c.val)} (${pct.toFixed(1)}%)</span></div>`;
+            });
+
+            document.getElementById('costBreakdownBar').innerHTML = barHtml;
+            document.getElementById('costBreakdownList').innerHTML = listHtml;
+            document.getElementById('largestCostHighlight').innerHTML = `Komponen biaya terbesar: <strong>${maxCost.name}</strong> — ${maxCost.pct ? maxCost.pct.toFixed(1) : 0}%`;
+
+            // Termin Calculator
+            let dpPct = parseFloat(document.getElementById('termDpPct').value) || 0;
+            let finalPct = parseFloat(document.getElementById('termFinalPct').value) || 0;
+            let termSum = dpPct + finalPct;
+            let dpNominal = (hargaJual * dpPct) / 100;
+            let finalNominal = (hargaJual * finalPct) / 100;
+
+            document.getElementById('termDpNominal').innerText = formatRp(dpNominal);
+            document.getElementById('termFinalNominal').innerText = formatRp(finalNominal);
+
+            const termWarn = document.getElementById('termWarning');
+            if (termSum !== 100) {
+                termWarn.classList.remove('hidden');
+            } else {
+                termWarn.classList.add('hidden');
+            }
+
+            let matNote = document.getElementById('termMaterialNote');
+            if (dpNominal >= totalBelanjaMaterial) {
+                matNote.innerHTML = `💡 DP aman (${formatRp(dpNominal)}), menutupi belanja material (Rp ${Math.round(totalBelanjaMaterial).toLocaleString('id-ID')}).`;
+                matNote.className = 'text-[10px] text-emerald-600 font-medium';
+            } else {
+                matNote.innerHTML = `⚠️ DP kurang untuk belanja material (${formatRp(totalBelanjaMaterial)}). Anda berisiko nombok di awal!`;
+                matNote.className = 'text-[10px] text-red-600 font-medium';
+            }
+        }
+
+        // WhatsApp Quote Generator
+        function copyWhatsappQuote() {
+            let orderName = document.getElementById('orderName').value || 'Pesanan Signage';
+            let orderLoc = document.getElementById('orderLocation').value || 'Lokasi Pemasangan';
+            let days = document.getElementById('orderDays').value || '7';
+            let sellingPrice = document.getElementById('resSellingPrice').innerText;
+            let dpPct = document.getElementById('termDpPct').value;
+            let finalPct = document.getElementById('termFinalPct').value;
+            let permitVal = document.getElementById('instPermit').value;
+            let permitText = parseRupiah(permitVal) > 0 ? 'Biaya izin/retribusi reklame ditanggung oleh pihak Customer.' : 'Biaya izin/retribusi reklame tidak termasuk (ditanggung Customer / kondisional).';
+
+            let text = `Halo, berikut adalah penawaran resmi untuk *${orderName}*:\n\n`;
+            text += `📍 *Lokasi Pasang:* ${orderLoc}\n`;
+            text += `🛠️ *Produk:* ${currentProductType.toUpperCase()}\n`;
+            text += `⏱️ *Estimasi Pengerjaan:* ${days} Hari kerja\n\n`;
+            text += `💰 *Total Harga:* *${sellingPrice}*\n\n`;
+            text += `💳 *Termin Pembayaran:*\n`;
+            text += `- DP Awal (${dpPct}%): ${document.getElementById('termDpNominal').innerText}\n`;
+            text += `- Pelunasan (${finalPct}%): ${document.getElementById('termFinalNominal').innerText}\n\n`;
+            text += `📋 *Catatan Perizinan:* ${permitText}\n\n`;
+            text += `Terima kasih atas kepercayaan Anda!`;
+
+            copyTextToClipboard(text);
+            showToast('Penawaran WhatsApp berhasil disalin!');
+        }
+
+        function copyShoppingList() {
+            let items = [];
+            document.querySelectorAll('#shoppingListUl li').forEach(li => items.push('- ' + li.innerText));
+            let text = `DAFTAR BELANJA MATERIAL:\n` + items.join('\n');
+            copyTextToClipboard(text);
+            showToast('Daftar belanja berhasil disalin!');
+        }
+
+        function copyTextToClipboard(text) {
+            let textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                navigator.clipboard.writeText(text);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Print Internal Report via window.open (Prevents Canvas preview print block)
+        function printInternalReport() {
+            let win = window.open('', '_blank');
+            if (!win) {
+                alert('Popup diblokir browser. Klik ikon popup di address bar lalu izinkan, kemudian coba lagi.');
+                return;
+            }
+
+            let orderName = document.getElementById('orderName').value || 'Pesanan Signage';
+            let orderLoc = document.getElementById('orderLocation').value || 'Lokasi Pemasangan';
+            let sellingPrice = document.getElementById('resSellingPrice').innerText;
+            let hppTotal = document.getElementById('resHppTotal').innerText;
+            let profit = document.getElementById('resProfit').innerText;
+            let marginRiil = document.getElementById('resRealMargin').innerText;
+
+            let shoppingItems = [];
+            document.querySelectorAll('#shoppingListUl li').forEach(li => shoppingItems.push(`<li>${esc(li.innerText)}</li>`));
+
+            let htmlContent = `
+                <!DOCTYPE html>
+                <html lang="id">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Rincian Internal - ${esc(orderName)}</title>
+                    <style>
+                        @page { size: A4; margin: 15mm; }
+                        body { font-family: sans-serif; font-size: 12px; color: #1e293b; line-height: 1.4; }
+                        h1 { font-size: 18px; margin-bottom: 5px; }
+                        .header { border-bottom: 2px solid #334155; padding-bottom: 10px; margin-bottom: 15px; }
+                        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+                        .box { background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+                        th, td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; }
+                        th { background: #f1f5f9; }
+                        @media print { .no-print { display: none !important; } }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h1>LAPORAN RINCIAN INTERNAL HPP</h1>
+                        <p>Order: <strong>${esc(orderName)}</strong> | Lokasi: ${esc(orderLoc)}</p>
+                    </div>
+                    <div class="grid">
+                        <div class="box">
+                            <strong>Ringkasan Finansial:</strong>
+                            <p>HPP Total (Modal): <strong>${hppTotal}</strong></p>
+                            <p>Harga Jual Total: <strong>${sellingPrice}</strong></p>
+                            <p>Laba Bersih: <strong>${profit}</strong></p>
+                            <p>Margin Riil: <strong>${marginRiil}</strong></p>
+                        </div>
+                        <div class="box">
+                            <strong>Kelistrikan & Teknis:</strong>
+                            <p>${document.getElementById('elecSummaryText').innerText}</p>
+                            <p>Total Luas: ${document.getElementById('resTotalArea').innerText}</p>
+                        </div>
+                    </div>
+                    <h3>Daftar Belanja Material:</h3>
+                    <ul>${shoppingItems.join('')}</ul>
+                    <br>
+                    <button class="no-print" onclick="window.print()" style="padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer;">Cetak Dokumen</button>
+                    <script>
+                        window.onload = function() { setTimeout(() => window.print(), 500); }
+                    <\/script>
+                </body>
+                </html>
+            `;
+            win.document.write(htmlContent);
+            win.document.close();
+        }
+
+        // Local Storage Management
+        function openSaveModal() {
+            let name = document.getElementById('orderName').value || 'Order ' + new Date().toLocaleDateString();
+            document.getElementById('saveModalName').value = name;
+            document.getElementById('saveModal').classList.remove('hidden');
+        }
+        function closeSaveModal() {
+            document.getElementById('saveModal').classList.add('hidden');
+        }
+        function executeSave() {
+            let name = document.getElementById('saveModalName').value || 'Order Tanpa Nama';
+            try {
+                let saved = JSON.parse(localStorage.getItem('signage_calc_list') || '[]');
+                let dataToSave = {
+                    id: Date.now(),
+                    name: name,
+                    date: new Date().toLocaleDateString(),
+                    inputs: gatherAllInputs()
+                };
+                saved.unshift(dataToSave);
+                if (saved.length > 20) saved.pop();
+                localStorage.setItem('signage_calc_list', JSON.stringify(saved));
+                closeSaveModal();
+                showToast('Perhitungan berhasil disimpan!');
+            } catch (e) {
+                alert('Gagal menyimpan ke penyimpanan lokal browser.');
+            }
+        }
+
+        function openLoadModal() {
+            try {
+                let saved = JSON.parse(localStorage.getItem('signage_calc_list') || '[]');
+                let listDiv = document.getElementById('loadModalList');
+                if (saved.length === 0) {
+                    listDiv.innerHTML = '<p class="text-xs text-slate-500">Belum ada data tersimpan.</p>';
+                } else {
+                    let html = '';
+                    saved.forEach(item => {
+                        html += `
+                            <div class="flex justify-between items-center bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-800">${esc(item.name)}</h4>
+                                    <span class="text-[10px] text-slate-500">${esc(item.date)}</span>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="loadSavedItem(${Number(item.id)})" class="px-2.5 py-1 bg-blue-600 text-white text-xs font-semibold rounded-lg">Muat</button>
+                                    <button onclick="deleteSavedItem(${Number(item.id)})" class="px-2 py-1 bg-red-100 text-red-600 text-xs font-semibold rounded-lg">Hapus</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    listDiv.innerHTML = html;
+                }
+                document.getElementById('loadModal').classList.remove('hidden');
+            } catch (e) {
+                alert('Gagal memuat data dari browser.');
+            }
+        }
+        function closeLoadModal() {
+            document.getElementById('loadModal').classList.add('hidden');
+        }
+
+        function loadSavedItem(id) {
+            try {
+                let saved = JSON.parse(localStorage.getItem('signage_calc_list') || '[]');
+                let found = saved.find(i => i.id === id);
+                if (found) {
+                    restoreAllInputs(found.inputs);
+                    closeLoadModal();
+                    showToast('Data berhasil dimuat!');
+                }
+            } catch (e) {
+                alert('Gagal memuat data.');
+            }
+        }
+
+        function deleteSavedItem(id) {
+            try {
+                let saved = JSON.parse(localStorage.getItem('signage_calc_list') || '[]');
+                saved = saved.filter(i => i.id !== id);
+                localStorage.setItem('signage_calc_list', JSON.stringify(saved));
+                openLoadModal();
+                showToast('Data dihapus.');
+            } catch (e) {}
+        }
+
+        function gatherAllInputs() {
+            const fields={}; document.querySelectorAll('main input[id],main select[id],main textarea[id],#pricePolicy').forEach(x=>{if(x.type!=='file') fields[x.id]=x.value});
+            return {currentProductType,fields,extraItems:JSON.parse(JSON.stringify(extraItems)),hurufRows:JSON.parse(JSON.stringify(hurufRows))};
+        }
+        function restoreAllInputs(inputs) {
+            if(!inputs||typeof inputs!=='object') throw Error('Format tidak valid');
+            if(['neonbox','huruf','papan','billboard'].includes(inputs.currentProductType)) setProductType(inputs.currentProductType);
+            for(let [id,value] of Object.entries(inputs.fields||{orderName:inputs.orderName,orderLocation:inputs.orderLocation,orderDays:inputs.orderDays})) {let x=document.getElementById(id);if(x&&x.matches('input:not([type=file]),select,textarea')&&value!==undefined&&value!==null)x.value=String(value);}
+            if(Array.isArray(inputs.extraItems)) {extraItems=inputs.extraItems.map(x=>({name:String(x.name||''),qty:Math.max(0,Number(x.qty)||0),price:Math.max(0,Number(x.price)||0),unit:String(x.unit||'pcs'),pid:typeof x.pid==='string'?x.pid:null})); renderExtraItemsTable();}
+            if(Array.isArray(inputs.hurufRows)) {hurufRows=inputs.hurufRows.map(x=>({char:String(x.char||''),height:Math.max(0,Number(x.height)||0),width:Math.max(0,Number(x.width)||0),qty:Math.max(0,Number(x.qty)||0)})); renderHurufRows();}
+            ['matType','frameType','ledType','trafoCapacity','printType','instToolType','hurufType'].forEach(id=>{let x=document.getElementById(id),c=document.getElementById(id+'Custom');if(x&&c)c.classList.toggle('hidden',x.value!=='Tulis Sendiri')});
+            handleMatSizePreset();toggleLedInputs();document.getElementById('marginSliderVal').textContent=document.getElementById('marginProfit').value+'%';refreshPurchaseNotes();calculateAll();renderPurchaseList();
+        }
+
+        // Export / Import JSON
+        function exportDataJSON() {
+            let data = gatherAllInputs();
+            let blob = new Blob([JSON.stringify(data, null, 2)], { type: 'json' });
+            let url = URL.createObjectURL(blob);
+            let a = document.createElement('a');
+            a.href = url;
+            a.download = 'kalkulator-signage-data.json';
+            a.click();
+        }
+
+        function importDataJSON(event) {
+            let file = event.target.files[0];
+            if (!file) return;
+            let reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    let data = JSON.parse(e.target.result);
+                    restoreAllInputs(data);
+                    showToast('Data berhasil diimpor!');
+                } catch (err) {
+                    alert('Format file JSON tidak valid.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function handleReset() {
+            if (confirm('Kembalikan semua pengaturan ke awal?')) {
+                location.reload();
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const P=window.STARPRINT_PRICES||[], byId=id=>P.find(x=>x.id===id), policy=()=>document.getElementById('pricePolicy').value, chosen=x=>x[policy()], money=x=>Number(x).toLocaleString('id-ID',{maximumFractionDigits:2});
+        const $p=id=>document.getElementById(id);const sourceSelects={matType:'mat',frameType:'frame',ledType:'led',trafoCapacity:'trafo'};
+        function getSelection(id){let e=$p(id);return byId(e?.selectedOptions[0]?.dataset.pid)}
+        function addOption(sel,value,label,pid){let o=new Option(label,value);if(pid)o.dataset.pid=pid;sel.add(o);return o}
+        function initPurchase(){
+            const mat=$p('matType');mat.replaceChildren();P.filter(x=>x.cat==='mat').forEach(x=>addOption(mat,x.id,x.name+' · '+x.unit,x.id));addOption(mat,'Tulis Sendiri','Tulis sendiri / data belum tersedia');
+            const frame=$p('frameType');frame.replaceChildren();P.filter(x=>x.cat==='frame').forEach(x=>addOption(frame,x.id,x.name,x.id));addOption(frame,'Tulis Sendiri','Tulis sendiri / data belum tersedia');
+            const led=$p('ledType');led.replaceChildren();P.filter(x=>['led','strip'].includes(x.cat)).forEach(x=>addOption(led,(x.cat==='strip'?'Strip ':'Modul ')+x.id,x.name,x.id));addOption(led,'Tidak Pakai LED','Tidak Pakai LED');addOption(led,'Tulis Sendiri','Tulis sendiri (modul)');addOption(led,'LED Strip Manual','Tulis sendiri (strip)');
+            const trafo=$p('trafoCapacity');trafo.replaceChildren();P.filter(x=>x.cat==='trafo').sort((a,b)=>a.dims[0]-b.dims[0]).forEach(x=>addOption(trafo,String(x.dims[0]),x.name,x.id));addOption(trafo,'Tulis Sendiri','Tulis sendiri / data belum tersedia');
+            function selectMatch(id,regex){let x=Array.from($p(id).options).find(o=>regex.test(o.text));if(x)$p(id).value=x.value;}
+            selectMatch('matType',/^AKRILIK SUSU 122X244 TEBAL 3 MM/);selectMatch('frameType',/^HOLLOW GALVANIS 40X40 TEBAL 1 MM/);selectMatch('ledType',/SAMSUNG WARM WHITE/);selectMatch('trafoCapacity',/^POWER SUPPLY 120 WATT/);
+            ['matType','frameType','ledType','trafoCapacity'].forEach(id=>{$p(id).onchange=()=>{if(id==='ledType')toggleLedInputs();handleDropdownCustom(id,id+'Custom');applyPurchaseField(id);calculateAll()}});
+            ['matPrice','framePrice','ledPrice','stripPrice','trafoPrice','printPrice','frameWelding','framePaint','elecCable','printDesign','instShipping','instWage','instToolCost','ohMonthly'].forEach(id=>{let note=document.createElement('small');note.id=id+'Source';note.className='source-note';$p(id).after(note);$p(id).addEventListener('input',()=>{note.textContent='Harga input manual / estimasi';note.classList.add('warn');})});
+            ['printPrice','frameWelding','framePaint','elecCable','printDesign','instShipping','instWage','instToolCost','ohMonthly'].forEach(id=>{$p(id+'Source').textContent='Estimasi bawaan / isi sesuai biaya aktual (tidak tersedia di data pembelian).';$p(id+'Source').classList.add('warn')});
+            // exact purchase items for extra lines, original unit retained (no invented pack conversion)
+            extraItems=[{name:'Bracket Dinding (estimasi manual)',qty:4,price:45000,unit:'pcs'},...[/^DINABOLT 10X65$/, /^PAKU RIVET 4 MM X 12,7 MM .*@50 PCS/, /^LEM SILICONE JASON 300 ML PUTIH$/].map((regex,i)=>{let x=P.find(p=>p.cat==='extra'&&regex.test(p.name)&&(i!==0||p.unit==='pcs'));return x?{name:x.name,qty:[8,1,3][i],price:chosen(x).price,unit:x.unit,pid:x.id}:null}).filter(Boolean)];
+            applyPurchaseDefaults();renderExtraItemsTable();renderPurchaseList();
+        }
+        function sourceText(x){let r=chosen(x);return `${x.name} · Rp${money(r.price)}/${x.unit} · ${r.sheet} baris ${r.row} · ${r.date||'tanggal kosong'}${r.factor!==1?' · TOTAL Rp'+money(r.total)+' dikonversi per '+x.unit:''}`}
+        function applyPurchaseField(id){let x=getSelection(id);let fields={matType:'matPrice',frameType:'framePrice',ledType:$p('ledType').value.includes('Strip')?'stripPrice':'ledPrice',trafoCapacity:'trafoPrice'},field=fields[id];if(!x){$p(field).value='';let n=$p(field+'Source');n.textContent='Tidak ada data pembelian yang cocok. Isi harga manual.';n.classList.add('warn');return}let r=chosen(x);$p(field).value=money(r.price);let n=$p(field+'Source');n.textContent=sourceText(x);n.classList.remove('warn');
+          if(id==='matType'){let [width,length]=x.dims;$p('matSizePreset').value='custom';handleMatSizePreset();$p('matWidth').value=width;$p('matLength').value=length;$p('matUnit').value=x.unit;}
+          if(id==='ledType'){toggleLedInputs();let m=x.name.match(/\b([\d.]+) WATT\b/);if(m&&x.cat==='led')$p('ledWatt').value=m[1];}
+        }
+        function refreshPurchaseNotes(){for(let id of Object.keys(sourceSelects)){let x=getSelection(id),field={matType:'matPrice',frameType:'framePrice',ledType:$p('ledType').value.includes('Strip')?'stripPrice':'ledPrice',trafoCapacity:'trafoPrice'}[id],n=$p(field+'Source');if(!n)continue;let exact=x&&Math.abs(parseRupiah($p(field).value)-chosen(x).price)<.01&&(id!=='matType'||($p('matUnit').value===x.unit&&Number($p('matWidth').value)===x.dims[0]&&Number($p('matLength').value)===x.dims[1]));n.textContent=exact?sourceText(x):'Harga manual / harga tersimpan (periksa kembali satuan dan spesifikasi).';n.classList.toggle('warn',!exact);}}
+        function applyPurchaseDefaults(){for(let id of Object.keys(sourceSelects))applyPurchaseField(id);for(let e of extraItems){let x=byId(e.pid)||P.find(x=>x.name===e.name&&x.unit===e.unit);if(x){e.price=chosen(x).price;e.pid=x.id}}renderExtraItemsTable();renderPurchaseList();calculateAll();}
+        function renderPurchaseList(){let q=$p('purchaseSearch').value.toUpperCase(),body=$p('purchaseList').querySelector('tbody');body.replaceChildren();for(let x of P.filter(p=>(p.name+' '+p.unit).includes(q))){let tr=document.createElement('tr');let r=chosen(x);for(let t of [x.name,'Rp'+money(r.price)+'/'+x.unit,'Rp'+money(x.latest.price)+' · '+(x.latest.date||'tanpa tanggal'),'Rp'+money(x.high.price)+' · '+(x.high.date||'tanpa tanggal'),r.sheet+' #'+r.row]){let td=document.createElement('td');td.textContent=t;tr.append(td)}let td=document.createElement('td'),b=document.createElement('button');b.textContent='+ Item';b.className='text-blue-700 font-semibold';b.onclick=()=>{extraItems.push({name:x.name,qty:1,price:r.price,unit:x.unit,pid:x.id});renderExtraItemsTable();calculateAll()};td.append(b);tr.append(td);body.append(tr)}}
+        function refreshPriceWarning(){let missing=[];for(let id of ['matPrice','framePrice'])if(!$p(id).value.trim())missing.push(id==='matPrice'?'material':'rangka');let lit=currentProductType==='neonbox'||currentProductType==='billboard'||(currentProductType==='huruf'&&$p('hurufLit')?.value==='menyala')||(currentProductType==='papan'&&$p('papanLit')?.value==='menyala');if(lit&&$p('ledType').value!=='Tidak Pakai LED'){if(!$p($p('ledType').value.includes('Strip')?'stripPrice':'ledPrice').value.trim())missing.push('LED');if(!$p('trafoPrice').value.trim())missing.push('trafo')}let box=$p('priceWarning');if(box)box.textContent=missing.length?'PERHATIAN: harga belum diisi: '+missing.join(', ')+'. HPP belum lengkap.':'Harga jasa dan biaya operasional masih estimasi. Panjang batang (default 6 m), ukuran yang tidak tercatat, daya LED dan kecocokan voltase harus diverifikasi.';}
+        const oldCalc=calculateAll;calculateAll=function(){oldCalc();refreshPriceWarning();Array.from($p('extraItemsTableBody').rows).forEach((tr,i)=>{if(extraItems[i])tr.cells[3].textContent=formatRp(extraItems[i].qty*extraItems[i].price)});if(currentProductType==='huruf'){Array.from($p('hurufRowsTableBody')?.rows||[]).forEach((tr,i)=>{let x=hurufRows[i];if(x)tr.cells[4].textContent=(x.height*x.width*x.qty/10000).toFixed(2)+' m²'})}};
+        const oldRenderExtra=renderExtraItemsTable;renderExtraItemsTable=function(){oldRenderExtra();let tbody=$p('extraItemsTableBody');if(!tbody)return;Array.from(tbody.rows).forEach((tr,i)=>{let x=extraItems[i],first=tr.cells[0],sel=first.querySelector('select'),inp=first.querySelector('input');if(!sel)return;let o=new Option(x.name+' · '+(x.unit||'pcs'),x.name,true,true);if(!Array.from(sel.options).some(a=>a.value===x.name)){sel.prepend(o);sel.value=x.name;inp?.classList.add('hidden')}let unit=document.createElement('small');unit.className='source-note';unit.textContent='Satuan: '+(x.unit||'pcs')+(byId(x.pid)?' · '+sourceText(byId(x.pid)):' · manual');first.append(unit)});};
+        const oldExtraChange=handleExtraNameChange;handleExtraNameChange=function(i){oldExtraChange(i);extraItems[i].pid=null;extraItems[i].unit='pcs';if($p('extraName_'+i).value!=='Tulis Sendiri')renderExtraItemsTable();else $p('extraCustom_'+i).focus();calculateAll()};
+        window.onload=function(){renderProductInputs();initPurchase();calculateAll()};
+    </script>
+</body>
+</html>
