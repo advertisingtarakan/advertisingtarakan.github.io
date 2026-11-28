@@ -1,0 +1,20 @@
+STARPRINT — AKTIVASI DATABASE ONLINE SUPABASE
+=============================================
+Versi ini memerlukan koneksi Supabase. Tidak ada fallback simpan surat/settings di browser.
+1. Buat project di https://supabase.com/dashboard (milik perusahaan). Simpan password database secara privat.
+2. Buka SQL Editor, New query. Salin isi database/setup.sql, lalu Run.
+3. Buka Authentication > Users > Add user. Buat email dan password staf, konfirmasi email sesuai opsi dashboard. Nonaktifkan pendaftaran publik (Allow new users to sign up) di pengaturan Auth. Tidak ada halaman registrasi publik di website.
+4. Di SQL Editor, jalankan per akun yang boleh membuka garansi (ganti email dengan email akun yang baru dibuat):
+   insert into public.warranty_staff(user_id) select id from auth.users where email='staff@example.com' on conflict do nothing;
+   Pastikan akun ada dan barisnya masuk. Untuk mencabut akses:
+   delete from public.warranty_staff where user_id=(select id from auth.users where email='staff@example.com');
+5. Dari Connect / Settings > API Keys, ambil Project URL dan publishable key (sb_publishable_...). Edit tools/garansi/cloud-config.js, contoh:
+   window.STARPRINT_CLOUD = { url: 'https://PROJECT.supabase.co', publishableKey: 'sb_publishable_...' };
+   JANGAN memasukkan password database, secret key atau service_role key ke GitHub. Jangan pernah upload backup customer ke GitHub.
+6. Upload isi ZIP ke root repo GitHub Pages. Folder database berisi SQL setup, bukan data customer. Buka /tools/garansi/, login dengan akun staf. Login di perangkat lain menggunakan akun staf yang sudah diizinkan.
+7. Uji: simpan settings di perangkat A, buka settings di perangkat B (atau klik Muat ulang data). Buat surat di A, lalu cari kode nota di B. Pastikan nomor sama dan masa garansi benar. Uji akses anonim/akun tanpa izin: tidak boleh membaca data. SQL membatasi baca dan tulis dengan allowlist staf; semua staf yang diizinkan memiliki akses pengaturan dan arsip.
+8. Migrasi versi browser lama: setelah login di browser/origin yang sama, /tools/garansi/cari/ > Migrasi data browser lama. Bisa juga Restore JSON dari backup lama. Pilih apakah pengaturan lama akan menggantikan pengaturan cloud. Duplikat dilewati, nomor urut diselaraskan. Data lama tidak dihapus dari browser; setelah verifikasi cloud, boleh hapus data lama jika tidak dibutuhkan.
+9. Setiap penyimpanan final menggunakan transaksi database dan pemeriksaan revisi. Jika data berubah di perangkat lain, perubahan ditolak agar tidak saling menimpa. Klik Muat ulang data setelah mencatat input yang belum tersimpan, lalu ulangi. Perubahan terlihat setelah membuka/muat ulang halaman; bukan realtime otomatis. Koneksi internet diperlukan. Cache lokal hanya untuk sesi login Supabase, bukan sumber arsip/settings.
+10. Backup JSON secara berkala melalui arsip. Data tetap di server selama project aktif dan dipelihara; backup penting untuk risiko penghapusan, kehilangan akses atau kebijakan hosting. Snapshot surat final disimpan sebagai data terstruktur; PDF/HTML bisa dihasilkan ulang. PDF biner tidak otomatis diunggah.
+11. Desain database menggunakan satu dokumen JSON transaksi untuk volume arsip internal kecil-menengah. Jika arsip sangat besar, gunakan tabel terpisah per surat, pencarian server-side dan pagination. Kalkulator tetap seperti versi lama, termasuk harga modal yang dapat terlihat di website publik. Proteksi login di versi ini hanya modul garansi.
+12. Kode Supabase JS dimuat dari CDN. Pastikan internet tersedia. Kode dan SQL siap dipasang, namun belum diuji pada project Supabase nyata karena belum ada Project URL/publishable key/akun staf.
