@@ -1,0 +1,12 @@
+STARPRINT / REVISI UI
+
+Rujukan: https://github.com/nateherkai/scroll-craft
+Pendekatan diadaptasi: komposisi hero, progres scroll, variasi bagian, warna konsisten, layout mobile, reduced-motion. Bukan instalasi runtime Scroll Craft; menggunakan CSS dan JavaScript native agar cocok untuk situs statis GitHub Pages.
+
+Identitas: logo, warna, alamat, WhatsApp dan nama akun sosial diambil dari kop surat STARPRINT yang tertanam dalam generator garansi. Email advertising.tarakan@gmail.com berasal dari akun staf yang diberikan pengguna; konfirmasi sebelum memakai sebagai kontak publik. Tidak ada email tercetak pada kop.
+
+Konfigurasi Supabase, SQL, data galeri, katalog modal dan penyimpanan garansi dipertahankan dari ZIP sebelumnya. Tidak perlu menjalankan ulang SQL untuk pembaruan desain. Jangan hapus folder foto proyek yang sudah berada di repository: ZIP asal hanya membawa satu file foto lokal, sedangkan manifest merujuk media lainnya.
+
+Upload seluruh isi ZIP ke root repository, gabungkan dengan file foto existing, commit. Periksa beranda, galeri, laporan, uploader, tools, login garansi, pengaturan, pencarian dan kalkulator. Cek login dan sinkronisasi antarperangkat menggunakan akun staf yang telah dibuat.
+
+Validasi: JavaScript lolos node --check. Layout statis 1440 dan 390 px diperiksa di Chromium (beranda, tools, login garansi, galeri, laporan, uploader dan arsip; resource eksternal tidak dimuat). Pengujian navigasi server lokal diblokir lingkungan; pengujian Supabase, layanan eksternal, Tailwind CDN kalkulator dan cetak langsung belum dilakukan. Foto hero menggunakan URL repository yang sudah ada, dengan fallback logo bila gagal dimuat.
