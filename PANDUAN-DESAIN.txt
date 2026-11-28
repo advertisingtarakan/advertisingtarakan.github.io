@@ -10,3 +10,12 @@ Konfigurasi Supabase, SQL, data galeri, katalog modal dan penyimpanan garansi di
 Upload seluruh isi ZIP ke root repository, gabungkan dengan file foto existing, commit. Periksa beranda, galeri, laporan, uploader, tools, login garansi, pengaturan, pencarian dan kalkulator. Cek login dan sinkronisasi antarperangkat menggunakan akun staf yang telah dibuat.
 
 Validasi: JavaScript lolos node --check. Layout statis 1440 dan 390 px diperiksa di Chromium (beranda, tools, login garansi, galeri, laporan, uploader dan arsip; resource eksternal tidak dimuat). Pengujian navigasi server lokal diblokir lingkungan; pengujian Supabase, layanan eksternal, Tailwind CDN kalkulator dan cetak langsung belum dilakukan. Foto hero menggunakan URL repository yang sudah ada, dengan fallback logo bila gagal dimuat.
+
+=== REVISI UI 28 Nov 2026 (ramah pengguna + tema terang/gelap) ===
+- Beranda (index.html) & Galeri (gallery.html) ditulis ulang: font Plus Jakarta Sans, sudut membulat, tombol WhatsApp jelas.
+- Tema: /assets/theme.js — tombol bulat di navbar berganti Otomatis (ikut HP/laptop) → Terang → Gelap. Pilihan disimpan di browser.
+- Gaya beranda & galeri: /assets/home.css (variabel warna di bagian atas file; tema gelap di blok html[data-theme="dark"]).
+- Logo transparan: /assets/starprint-logo-clear.png (dipakai di navbar & footer).
+- Galeri: filter kategori berupa chip, label kategori mudah dibaca, foto dimuat bertahap 24 per halaman, link #kategori & ?q= tetap berfungsi. Fitur hapus (klik kanan tombol Download) tidak diubah.
+- Halaman staf (tools, laporan, upload) tetap tema terang; hanya menu atasnya dibuat bisa digeser di HP.
+- Bug yang diperbaiki: error JS "year" null yang menghentikan animasi, tag <div> galeri tidak tertutup, CSS ganda yang saling bertabrakan, menu HP tidak bisa ditutup dengan Esc, form wajib isi email, klik latar gelap di galeri tidak menutup foto.

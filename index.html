@@ -1,1992 +1,844 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STARPRINT Tarakan — Advertising & Signage</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STARPRINT Tarakan — Neonbox, Huruf Timbul & Advertising</title>
+<meta name="description" content="STARPRINT Tarakan: jasa neonbox, huruf timbul, plang, sticker, cutting akrilik, digital printing dan pemasangan advertising di Tarakan, Kalimantan Utara.">
+<meta name="theme-color" content="#f6f8fb">
+<meta property="og:title" content="STARPRINT Tarakan — Advertising & Signage">
+<meta property="og:description" content="Neonbox, huruf timbul, plang, sticker dan media promosi. Lihat hasil kerja kami dan konsultasi gratis via WhatsApp.">
+<meta property="og:image" content="/assets/starprint-logo.png">
+<link rel="icon" href="/assets/starprint-mark.png">
+<script src="/assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/home.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
 
-<style>
-:root{
-  --bg:#06080f;
-  --panel:#0c1120;
-  --text:#eef2ff;
-  --muted:#9aa4c7;
-  --line:rgba(255,255,255,.10);
-  --line2:rgba(255,255,255,.16);
-  --shadow: 0 16px 60px rgba(0,0,0,.45);
-}
+<!-- Ikon SVG (dipakai ulang lewat <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.2 4L19 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></g></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></g></symbol>
+    <!-- ikon layanan -->
+    <symbol id="s-neon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M7 9h10M7 12h6M8 20h8M12 16v4"/></g></symbol>
+    <symbol id="s-letter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 9 5l5 14M5.8 14h6.4"/><path d="M15 19V9h3a2.5 2.5 0 0 1 0 5h-3m0 0h3.5a2.5 2.5 0 0 1 0 5H15"/></g></symbol>
+    <symbol id="s-plang" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="10" rx="2"/><path d="M7 14v7M17 14v7M7 8h10"/></g></symbol>
+    <symbol id="s-sticker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6"/><path d="M20 12a8 8 0 0 0-8 8l8-8Z"/></g></symbol>
+    <symbol id="s-cut" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 19M8.5 15.5 20 5"/></g></symbol>
+    <symbol id="s-board" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="12" rx="2"/><path d="M12 15v6M8 21h8M6 7h5M6 10h8"/></g></symbol>
+    <symbol id="s-stand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="15" rx="1.5"/><path d="M9 21l3-4 3 4M10 6h4M10 9h4"/></g></symbol>
+    <symbol id="s-print" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></g></symbol>
+  </defs>
+</svg>
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
-  background:
-    radial-gradient(1200px 600px at 20% 0%, rgba(109,169,255,.18), transparent 60%),
-    radial-gradient(900px 500px at 80% 20%, rgba(87,255,193,.12), transparent 60%),
-    var(--bg);
-  color:var(--text);
-  overflow-x:hidden;
-}
+<a class="skip" href="#main">Lewati ke konten</a>
 
-a{color:inherit;text-decoration:none}
-.container{max-width:1200px;margin:auto;padding:0 20px}
-
-/* ===== NAVBAR ===== */
-.navbar{
-  position:fixed;
-  top:12px;
-  left:0; right:0;
-  z-index:1000;
-}
-.navbar .wrap{
-  max-width:1200px;
-  margin:auto;
-  padding:10px 14px;
-  border:1px solid var(--line);
-  background:rgba(6,8,15,.72);
-  backdrop-filter: blur(10px);
-  border-radius:18px;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  box-shadow: var(--shadow);
-}
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:6px 10px;
-  border-radius:14px;
-  border:1px solid transparent;
-}
-.brand:hover{border-color:var(--line)}
-.logo{
-  width:34px;height:34px;border-radius:12px;
-  background:
-    radial-gradient(10px 10px at 30% 35%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
-    linear-gradient(135deg, rgba(109,169,255,1), rgba(87,255,193,1));
-  box-shadow: 0 10px 30px rgba(109,169,255,.20);
-}
-.brand b{letter-spacing:.4px}
-.navlinks{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-.navlinks a{
-  padding:9px 12px;
-  border-radius:14px;
-  border:1px solid transparent;
-  color:var(--muted);
-  font-size:13px;
-}
-.navlinks a:hover{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
-.navcta{
-  padding:9px 12px;border-radius:14px;
-  border:1px solid var(--line2);
-  background:linear-gradient(135deg, rgba(109,169,255,.18), rgba(87,255,193,.12));
-  color:var(--text);
-  font-weight:700;
-  font-size:13px;
-}
-.navcta:hover{border-color:rgba(109,169,255,.45)}
-.hamburger{display:none;margin-left:auto}
-.hamburger button{
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.03);
-  color:var(--text);
-  border-radius:14px;
-  padding:10px 12px;
-  cursor:pointer;
-}
-@media (max-width: 860px){
-  .navlinks{display:none}
-  .hamburger{display:block}
-}
-
-/* Mobile drawer */
-.drawer{
-  position:fixed;
-  top:0; right:-320px;
-  width:320px;
-  height:100vh;
-  background:rgba(6,8,15,.92);
-  border-left:1px solid var(--line);
-  backdrop-filter: blur(10px);
-  z-index:1001;
-  transition:right .25s ease;
-  padding:18px;
-}
-.drawer.open{right:0}
-.drawer .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.drawer .head b{font-size:14px}
-.drawer .close{
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.03);
-  color:var(--text);
-  border-radius:12px;
-  padding:8px 10px;
-  cursor:pointer;
-}
-.drawer a{
-  display:block;
-  padding:12px 12px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  margin:10px 0;
-  color:var(--text);
-  background:rgba(255,255,255,.02);
-}
-.drawer a:hover{border-color:rgba(109,169,255,.45)}
-.scrim{
-  position:fixed; inset:0;
-  background:rgba(0,0,0,.55);
-  display:none;
-  z-index:1000;
-}
-.scrim.show{display:block}
-
-/* ===== SECTION GENERIC ===== */
-section{padding:88px 0}
-.section-title{
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-between;
-  gap:14px;
-  margin-bottom:18px;
-}
-.section-title h2{
-  margin:0;
-  font-size:clamp(22px,2.4vw,34px);
-  letter-spacing:.2px;
-}
-.section-title p{
-  margin:0;
-  color:var(--muted);
-  max-width:560px;
-  line-height:1.6;
-  font-size:14px;
-}
-.kicker{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  color:rgba(255,255,255,.72);
-  font-size:12px;
-  letter-spacing:2.4px;
-  text-transform:uppercase;
-  margin-bottom:10px;
-}
-.anchor{scroll-margin-top:110px}
-
-/* ===== HERO ===== */
- .preview .heroimg{
-  height:240px;        /* tinggi box */
-  overflow:hidden;     /* POTONG ke rounded */
-  border-radius:18px;
-  position:relative;
-}
-
-.preview .heroimg img{
-  width:100%;
-  height:100%;
-  object-fit:cover;    /* isi box, nggak gepeng */
-  display:block;       /* hilangin gap bawah img */
-}
-
-  .preview .box{
-  opacity:0;
-  transform:translateY(20px);
-  transition: opacity .6s ease, transform .6s ease;
-  will-change: opacity, transform;
-}
-
-.preview .box.in{
-  opacity:1;
-  transform:translateY(0);
-}
-
-
-.hero{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  padding-top:120px;
-}
-.hero-grid{
-  display:grid;
-  grid-template-columns: 1.2fr .8fr;
-  gap:26px;
-  align-items:center;
-}
-@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:18px}}
-.hero h1{
-  font-size:clamp(36px,5.2vw,68px);
-  line-height:1.02;
-  margin:0 0 16px;
-}
-.hero p{
-  max-width:780px;
-  font-size:clamp(15px,2vw,19px);
-  color:var(--muted);
-  line-height:1.75;
-  margin:0 0 22px;
-}
-.hero-cta{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:10px;
-}
-.btn{
-  padding:12px 14px;
-  border-radius:14px;
-  border:1px solid var(--line2);
-  background:rgba(255,255,255,.03);
-  color:var(--text);
-  font-weight:700;
-  font-size:14px;
-  cursor:pointer;
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-}
-.btn:hover{border-color:rgba(109,169,255,.45)}
-.btn.primary{
-  background:linear-gradient(135deg, rgba(109,169,255,.22), rgba(87,255,193,.14));
-  border-color:rgba(109,169,255,.35);
-}
-.mini{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-top:16px;
-  color:rgba(255,255,255,.65);
-  font-size:12px;
-  letter-spacing:3px;
-  opacity:.85;
-}
-.pill{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:7px 10px;
-  border:1px solid var(--line);
-  border-radius:999px;
-  background:rgba(0,0,0,.25);
-  color:var(--muted);
-  font-size:12px;
-}
-.preview{
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.02);
-  border-radius:22px;
-  padding:18px;
-  box-shadow: var(--shadow);
-}
-.preview .card{
-  border-radius:18px;
-  border:1px solid var(--line);
-  background:rgba(0,0,0,.35);
-  overflow:hidden;
-}
-.preview .top{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:12px 12px 10px;
-  border-bottom:1px solid var(--line);
-}
-.dots{display:flex;gap:6px}
-.dot{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.10)}
-.dot:nth-child(1){background:rgba(255,95,123,.75)}
-.dot:nth-child(2){background:rgba(255,204,102,.75)}
-.dot:nth-child(3){background:rgba(87,255,193,.75)}
-.preview .heroimg{
-  height:240px;
-  background:
-    radial-gradient(320px 180px at 30% 35%, rgba(109,169,255,.35), transparent 60%),
-    radial-gradient(260px 160px at 70% 55%, rgba(87,255,193,.22), transparent 60%),
-    linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.10));
-  position:relative;
-}
-.preview .heroimg::after{
-  content:"";
-  position:absolute; inset:18px;
-  border-radius:18px;
-  border:1px dashed rgba(255,255,255,.14);
-}
-.preview .rows{padding:12px;display:grid;gap:10px}
-.row{
-  display:grid;
-  grid-template-columns: 1fr 1fr;
-  gap:10px;
-}
-@media(max-width:980px){.row{grid-template-columns:1fr}}
-.box{
-  border:1px solid var(--line);
-  border-radius:16px;
-  background:rgba(0,0,0,.25);
-  padding:12px;
-}
-.box b{display:block;margin-bottom:6px}
-.box span{color:var(--muted);font-size:13px;line-height:1.6}
-
-/* ===== STATS ===== */
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:16px;
-  margin-top:16px;
-}
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:420px){.stats{grid-template-columns:1fr}}
-.stat{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:22px;
-  text-align:left;
-  position:relative;
-  overflow:hidden;
-}
-.stat::before{
-  content:"";
-  position:absolute;
-  width:240px;height:240px;
-  right:-120px;top:-140px;
-  background:radial-gradient(circle at 30% 30%, rgba(109,169,255,.35), rgba(109,169,255,0) 60%);
-  transform:rotate(12deg);
-}
-.stat .n{
-  display:flex;
-  align-items:flex-end;
-  gap:8px;
-  margin-bottom:8px;
-}
-.stat .n b{
-  font-size:40px;
-  letter-spacing:-.8px;
-}
-.stat .n small{
-  font-size:12px;
-  color:rgba(255,255,255,.55);
-  padding-bottom:6px;
-}
-.stat span{
-  font-size:13px;
-  color:var(--muted);
-}
-
-/* ===== SERVICES ===== */
-.services{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:14px;
-}
-@media(max-width:1000px){.services{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:640px){.services{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:420px){.services{grid-template-columns:1fr}}
-.service{
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:18px;
-  background:rgba(0,0,0,.35);
-  transition:transform .2s ease, border-color .2s ease;
-}
-.service:hover{transform:translateY(-4px);border-color:rgba(109,169,255,.45)}
-.service .ic{
-  width:42px;height:42px;border-radius:14px;
-  border:1px solid var(--line);
-  display:grid;place-items:center;
-  background:linear-gradient(135deg, rgba(109,169,255,.12), rgba(87,255,193,.08));
-  margin-bottom:10px;
-}
-.service h4{margin:0 0 7px;font-size:15px}
-.service p{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
-
-/* ===== TIMELINE WRAP ===== */
-.timeline{
-  position:relative;
-  border:1px solid var(--line);
-  background:rgba(0,0,0,.22);
-  border-radius:22px;
-  padding:22px 18px;
-}
-.twrap{
-  display:grid;
-  grid-template-columns: 1fr 1fr;
-  gap:18px;
-}
-@media(max-width:900px){.twrap{grid-template-columns:1fr}}
-
-/* ===== TIMELINE PROGRESS BAR (for #alur) ===== */
-.tline{
-  position:relative;
-  padding-left:42px;
-}
-
-/* container bar */
-.vbar{
-  position:absolute;
-  left:12px;
-  top:10px;
-  bottom:10px;
-  width:4px;
-  border-radius:999px;
-  background:rgba(255,255,255,.08);
-  overflow:hidden;
-  border:1px solid rgba(255,255,255,.10);
-}
-
-/* animated fill (JS controls height) */
-.vfill{
-  width:100%;
-  height:0%;
-  background:linear-gradient(180deg, #6da9ff, #57ffc1);
-  border-radius:999px;
-  transition:height .6s ease;
-}
-
-/* timeline items */
-.titem{
-  position:relative;
-  padding:14px 12px 14px 0;
-  border-bottom:1px solid rgba(255,255,255,.06);
-
-  opacity:0;
-  transform:translateY(14px);
-  transition:opacity .6s ease, transform .6s ease;
-}
-.titem:last-child{border-bottom:none}
-.titem.in{opacity:1;transform:none}
-
-/* dots */
-.titem::before{
-  content:"";
-  position:absolute;
-  left:-30px;
-  top:22px;
-  width:16px;height:16px;border-radius:50%;
-  background:linear-gradient(135deg,#6da9ff,#57ffc1);
-  border:2px solid rgba(6,8,15,.85);
-  box-shadow:0 10px 30px rgba(109,169,255,.18);
-
-  opacity:0;
-  transform:scale(.4);
-  transition:opacity .5s ease, transform .5s ease;
-}
-.titem.in::before{opacity:1;transform:scale(1)}
-.titem h4{margin:0 0 6px;font-size:15px}
-.titem p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
-
-/* side panel in timeline */
-.progress{
-  border:1px solid rgba(255,255,255,.10);
-  border-radius:18px;
-  background:rgba(255,255,255,.03);
-  padding:14px;
-}
-.pbar{
-  height:12px;
-  border-radius:999px;
-  background:rgba(255,255,255,.08);
-  overflow:hidden;
-  border:1px solid rgba(255,255,255,.10);
-}
-.pfill{
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg, rgba(109,169,255,1), rgba(87,255,193,1));
-  border-radius:999px;
-  transition:width 1.1s ease;
-}
-.ps{
-  display:flex;justify-content:space-between;gap:10px;
-  margin-top:10px;color:var(--muted);font-size:12px;line-height:1.5;
-}
-.badges{
-  display:flex;flex-wrap:wrap;gap:8px;margin-top:12px
-}
-.badge{
-  font-size:11px;
-  padding:4px 10px;
-  border-radius:999px;
-  border:1px solid var(--line);
-  background:rgba(0,0,0,.22);
-  color:rgba(255,255,255,.75);
-}
-
-/* ===== GALLERY ===== */
-.controls{
-  display:grid;
-  grid-template-columns:220px 1fr auto;
-  gap:10px;
-  margin:14px 0 16px;
-}
-@media(max-width:800px){.controls{grid-template-columns:1fr}}
-select,input,textarea{
-  width:100%;
-  padding:11px 12px;
-  border-radius:12px;
-  border:1px solid var(--line);
-  background:rgba(0,0,0,.35);
-  color:var(--text);
-  outline:none;
-}
-select:focus,input:focus,textarea:focus{border-color:rgba(109,169,255,.55)}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:14px;
-}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:450px){.grid{grid-template-columns:1fr}}
-
-.gcard{
-  border:1px solid var(--line);
-  border-radius:16px;
-  overflow:hidden;
-  background:rgba(0,0,0,.35);
-  cursor:pointer;
-  transition:transform .2s ease, border-color .2s ease;
-}
-.gcard:hover{transform:translateY(-4px);border-color:rgba(109,169,255,.45)}
-.gcard img{
-  width:100%;
-  height:190px;
-  object-fit:contain;
-  background:#080b12;
-}
-.meta{padding:10px}
-.meta .badge{margin-right:6px}
-.title{
-  margin-top:6px;
-  font-size:13px;
-  font-weight:800;
-}
-
-/* ===== MODAL GALERI: FIT PENUH + ZOOM + PAN + DOWNLOAD ===== */
-body.modal-open{overflow:hidden}
-.modal{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.94);
-  display:none;
-  z-index:2000;
-}
-.modal.open{display:block}
-.modal-inner{
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  padding:76px 82px 88px;
-  touch-action:none;
-}
-.zoom-layer{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  max-width:100%;
-  max-height:100%;
-  transform:translate3d(0,0,0) scale(1);
-  transform-origin:center center;
-  will-change:transform;
-}
-.modal img{
-  display:block;
-  width:auto;
-  height:auto;
-  max-width:100%;
-  max-height:100%;
-  object-fit:contain;
-  user-select:none;
-  -webkit-user-drag:none;
-  cursor:zoom-in;
-}
-.modal.zoomed .modal img{cursor:grab}
-.modal.dragging .modal img{cursor:grabbing}
-.modal-control,
-.zoom-toolbar button{
-  display:grid;
-  place-items:center;
-  border:1px solid rgba(255,255,255,.25);
-  background:rgba(0,0,0,.58);
-  color:#fff;
-  cursor:pointer;
-  backdrop-filter:blur(8px);
-}
-.modal-control{position:absolute;z-index:4}
-.modal-close{
-  top:16px;
-  right:16px;
-  width:44px;
-  height:44px;
-  border-radius:12px;
-  font-size:20px;
-}
-.zoom-toolbar{
-  position:absolute;
-  top:16px;
-  left:50%;
-  z-index:4;
-  transform:translateX(-50%);
-  display:flex;
-  align-items:center;
-  gap:6px;
-  padding:5px;
-  border:1px solid rgba(255,255,255,.16);
-  border-radius:14px;
-  background:rgba(0,0,0,.48);
-  backdrop-filter:blur(8px);
-}
-.zoom-toolbar button{
-  position:static;
-  min-width:38px;
-  height:38px;
-  padding:0 11px;
-  border-radius:10px;
-  font:inherit;
-  font-weight:800;
-}
-.zoom-toolbar button:hover,
-.modal-control:hover{background:rgba(255,255,255,.14)}
-.zoom-toolbar button:disabled{opacity:.35;cursor:default}
-.zoom-value{min-width:54px;text-align:center;font-size:12px;font-weight:800}
-.zoom-toolbar .download-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-  min-width:112px;
-  padding:0 13px;
-  line-height:1;
-  white-space:nowrap;
-}
-.download-icon{
-  width:17px;
-  height:17px;
-  flex:0 0 17px;
-  display:block;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:2;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-.download-text{display:block;line-height:1}
-.modal-nav{
-  top:50%;
-  transform:translateY(-50%);
-  width:52px;
-  height:64px;
-  border-radius:14px;
-  font-size:34px;
-}
-.modal-prev{left:16px}
-.modal-next{right:16px}
-.modal-nav:disabled{opacity:.25;cursor:default}
-.modal-caption{
-  position:absolute;
-  left:50%;
-  bottom:16px;
-  z-index:4;
-  transform:translateX(-50%);
-  max-width:min(720px,calc(100vw - 40px));
-  padding:9px 14px;
-  border-radius:12px;
-  border:1px solid rgba(255,255,255,.16);
-  background:rgba(0,0,0,.6);
-  color:rgba(255,255,255,.9);
-  text-align:center;
-  font-size:13px;
-  backdrop-filter:blur(8px);
-}
-@media(max-width:760px){
-  .modal-inner{padding:72px 10px 88px}
-  .zoom-toolbar{left:10px;right:62px;transform:none;justify-content:center;gap:4px}
-  .zoom-toolbar button{min-width:34px;height:36px;padding:0 9px}
-  .zoom-toolbar .download-btn{min-width:38px;width:38px;padding:0;gap:0}
-  .download-btn .download-text{display:none}
-  .modal-nav{
-    top:auto;
-    bottom:17px;
-    transform:none;
-    width:46px;
-    height:46px;
-    border-radius:50%;
-    font-size:28px;
-  }
-  .modal-prev{left:14px}
-  .modal-next{right:14px}
-  .modal-caption{bottom:20px;max-width:calc(100vw - 132px)}
-}
-
-/* ===== FAQ (animated accordion) ===== */
-/* Biar antar FAQ nggak mepet */
-.faq{
-  display:grid;
-  gap:16px;              /* naikkan kalau mau lebih renggang: 18/20 */
-}
-
-/* Card */
-.qa{
-  border:1px solid var(--line);
-  border-radius:18px;
-  background:rgba(0,0,0,.25);
-  overflow:hidden;
-}
-
-/* Header button */
-.qa button{
-  width:100%;
-  text-align:left;
-  padding:16px 16px;     /* sedikit lebih lega */
-  background:transparent;
-  border:none;
-  color:var(--text);
-  cursor:pointer;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:14px;
-  font-weight:800;
-}
-
-.qa button span{color:rgba(255,255,255,.90)}
-
-/* Icon */
-.chev{
-  width:36px;height:36px;border-radius:14px;
-  border:1px solid var(--line);
-  display:grid;place-items:center;
-  color:rgba(255,255,255,.75);
-
-  transition: transform 500ms cubic-bezier(.2,.8,.2,1);
-  will-change: transform;
-}
-.chev svg{width:18px;height:18px;opacity:.95}
-.qa.open .chev{transform:rotate(180deg)}
-
-/* Body: kita animasi HEIGHT pakai JS */
-.qa .a{
-  height:0;              /* default tutup */
-  overflow:hidden;
-  opacity:0;
-
-  padding:0 16px;        /* padding samping tetap */
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-
-  transition:
-    height 520ms cubic-bezier(.2,.8,.2,1),
-    opacity 280ms ease;
-  will-change: height, opacity;
-}
-
-/* Saat open: padding bawah muncul (lebih rapi) */
-.qa.open .a{
-  opacity:1;
-  padding-bottom:16px;
-}
-
-
-.chev{
-  width:34px;height:34px;border-radius:14px;
-  border:1px solid var(--line);
-  display:grid;place-items:center;
-  color:rgba(255,255,255,.75);
-}
-.chev svg{width:18px;height:18px;opacity:.95}
-.qa.open .chev{transform:rotate(180deg)}
-
-
-/* ===== CONTACT (Form Only) ===== */
-.contact{
-  display:grid;
-  grid-template-columns: 1fr;
-  gap:18px;
-}
-.panel{
-  border:1px solid var(--line);
-  border-radius:22px;
-  background:rgba(0,0,0,.22);
-  padding:18px;
-}
-.form label{font-size:12px;color:rgba(255,255,255,.72);display:block;margin:10px 0 6px}
-textarea{min-height:120px;resize:vertical}
-.form .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:10px}
-
-/* ===== FOOTER ===== */
-footer{
-  padding:34px 0;
-  border-top:1px solid rgba(255,255,255,.08);
-  background:rgba(0,0,0,.10);
-}
-.fwrap{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  flex-wrap:wrap;
-}
-.fleft{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-size:13px}
-
-/* footer contact block (kalau dipakai) */
-.footer-grid{
-  display:grid;
-  grid-template-columns: 1fr 1.2fr auto;
-  gap:18px;
-  align-items:start;
-  width:100%;
-}
-@media(max-width:900px){
-  .footer-grid{grid-template-columns:1fr}
-  .social{justify-content:flex-start}
-}
-.more-wrap{
-  margin:16px 0 0;
-  display:flex;
-  justify-content:center; /* tengah */
-}
-.footer-contact{
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:18px;
-  background:rgba(255,255,255,.02);
-  padding:14px;
-}
-.ft-title{font-weight:900;margin-bottom:6px}
-.ft-desc{color:rgba(255,255,255,.65);font-size:13px;line-height:1.6;margin-bottom:10px}
-.ft-row{
-  display:flex;
-  gap:12px;
-  align-items:flex-start;
-  padding:10px;
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:16px;
-  background:rgba(0,0,0,.18);
-  margin-bottom:10px;
-}
-.ft-row:hover{border-color:rgba(109,169,255,.45)}
-.ft-muted{color:rgba(255,255,255,.65);font-size:13px}
-.ft-ic{
-  width:44px;height:44px;min-width:44px;
-  border-radius:16px;
-  border:1px solid rgba(255,255,255,.10);
-  background:linear-gradient(135deg, rgba(109,169,255,.14), rgba(87,255,193,.10));
-  display:grid;place-items:center;
-}
-.ft-ic svg{width:20px;height:20px;opacity:.95}
-.ft-note{color:rgba(255,255,255,.65);font-size:12px;line-height:1.6;margin-top:6px}
-
-.social{display:flex;gap:10px}
-.iconbtn{
-  width:42px;height:42px;border-radius:16px;
-  border:1px solid var(--line);
-  display:grid;place-items:center;
-  background:rgba(255,255,255,.03);
-}
-.iconbtn:hover{border-color:rgba(109,169,255,.45)}
-.iconbtn svg{width:20px;height:20px;opacity:.9}
-
-/* ===== REVEAL ON SCROLL (fade in from bottom) ===== */
-.reveal{
-  opacity:0;
-  transform: translateY(14px);
-  transition: opacity .7s ease, transform .7s ease;
-  will-change: opacity, transform;
-}
-.reveal.in{
-  opacity:1;
-  transform: translateY(0);
-}
-  .box{
-  opacity:0;
-  transform:translateY(20px);
-  transition:
-    opacity .6s ease,
-    transform .6s ease;
-}
-
-.box.in{
-  opacity:1;
-  transform:translateY(0);
-}
-
-</style>
-
-<link rel="stylesheet" href="/assets/starprint.css"></head>
-
-<body class="sp-home">
-
-<!-- NAV -->
-<div class="navbar" aria-label="Navigasi">
-  <div class="wrap">
-    <a class="brand" href="#top">
-      
-      <div>
-        <img src="/assets/starprint-logo.png" class="sp-logo" alt="STARPRINT"><span class="sp-brand-sub">ADVERTISING · TARAKAN</span>
-      </div>
+<!-- ========== NAVBAR ========== -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="STARPRINT — kembali ke atas">
+      <img class="logo" src="/assets/starprint-logo-clear.png" alt="STARPRINT" width="146" height="26">
     </a>
 
-    <nav class="navlinks" aria-label="Menu">
-      <a href="#tentang">Tentang</a>
-      <a href="#stat">Statistik</a>
+    <nav class="nav-links" aria-label="Menu utama">
       <a href="#layanan">Layanan</a>
-      <a href="#alur">Alur</a>
       <a href="#galeri">Galeri</a>
+      <a href="#alur">Cara Order</a>
+      <a href="#tentang">Tentang</a>
       <a href="#faq">FAQ</a>
-      <a href="/tools/">Tools</a>
-<a href="/laporans.html">Laporan</a>
-      <a class="navcta" href="#kontak">Hubungi</a>
+      <a href="#kontak">Kontak</a>
     </nav>
 
-    <div class="hamburger">
-      <button id="btnMenu" aria-label="Buka menu">☰</button>
+    <div class="nav-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Ganti tema">
+        <svg class="theme-ico ti-auto"><use href="#i-auto"/></svg>
+        <svg class="theme-ico ti-sun"><use href="#i-sun"/></svg>
+        <svg class="theme-ico ti-moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn-wa btn-sm nav-cta" href="https://wa.me/6281240428118?text=Halo%20STARPRINT%2C%20saya%20mau%20konsultasi." target="_blank" rel="noopener">
+        <svg><use href="#i-wa"/></svg> Chat WhatsApp
+      </a>
+      <button class="icon-btn menu-btn" id="btnMenu" type="button" aria-label="Buka menu" aria-controls="drawer" aria-expanded="false">
+        <svg><use href="#i-menu"/></svg>
+      </button>
     </div>
   </div>
-</div>
+</header>
 
-<div id="scrim" class="scrim"></div>
-<aside id="drawer" class="drawer" aria-label="Menu mobile">
-  <div class="head">
+<div class="drawer-scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-head">
     <b>Menu</b>
-    <button class="close" id="btnClose" aria-label="Tutup menu">✕</button>
+    <button class="icon-btn" id="btnClose" type="button" aria-label="Tutup menu"><svg><use href="#i-x"/></svg></button>
   </div>
-  <a href="#tentang" class="dlink">Tentang</a>
-  <a href="#stat" class="dlink">Statistik</a>
-  <a href="#layanan" class="dlink">Layanan</a>
-  <a href="#alur" class="dlink">Alur</a>
-  <a href="#galeri" class="dlink">Galeri</a>
-  <a href="#faq" class="dlink">FAQ</a>
-  <a href="/tools/" class="dlink">Tools</a><a href="/laporans.html" class="dlink">Laporan</a><a href="/updoc.html" class="dlink">Upload dokumentasi</a>
-  <a href="#kontak" class="dlink">Hubungi</a>
+  <a class="dlink" href="#layanan">Layanan</a>
+  <a class="dlink" href="#galeri">Galeri</a>
+  <a class="dlink" href="#alur">Cara Order</a>
+  <a class="dlink" href="#tentang">Tentang</a>
+  <a class="dlink" href="#faq">FAQ</a>
+  <a class="dlink" href="#kontak">Kontak</a>
+  <hr>
+  <p class="small">Untuk staf</p>
+  <a class="dlink" href="/gallery.html">Semua dokumentasi</a>
+  <a class="dlink" href="/laporans.html">Laporan</a>
+  <a class="dlink" href="/updoc.html">Upload dokumentasi</a>
+  <a class="dlink" href="/tools/">Tools</a>
+  <a class="btn btn-wa" href="https://wa.me/6281240428118?text=Halo%20STARPRINT%2C%20saya%20mau%20konsultasi." target="_blank" rel="noopener">
+    <svg><use href="#i-wa"/></svg> Chat WhatsApp
+  </a>
 </aside>
 
-<!-- HERO -->
-<section id="top" class="hero anchor">
-  <div class="container hero-grid">
-    <div>
-      <div class="kicker"><span class="pill">STARPRINT / ADVERTISING TARAKAN</span></div>
-      <h1>Identitas bisnis.<br><em>Dibuat untuk terlihat.</em></h1>
-      <p>
-        Dari neonbox dan huruf timbul hingga media promosi, jelajahi dokumentasi pekerjaan STARPRINT dan layanan produksi advertising di Tarakan.
-      </p>
+<main id="main">
 
-      <div class="hero-cta">
-        <a class="btn primary" href="#galeri">Lihat Galeri</a>
-        <a class="btn" href="#kontak">Kontak</a>
-        <a class="btn" href="https://wa.me/6281240428118">WhatsApp ↗</a>
+<!-- ========== HERO ========== -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="hello"><span class="dot"></span>Advertising &amp; signage di Tarakan</span>
+        <h1>Bikin usaha Anda <span class="hl">lebih mudah dilihat</span> pelanggan.</h1>
+        <p class="lead">Neonbox, huruf timbul, plang, sticker sampai media promosi — kami bantu dari desain, produksi, hingga terpasang rapi di lokasi Anda.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" href="https://wa.me/6281240428118?text=Halo%20STARPRINT%2C%20saya%20mau%20konsultasi." target="_blank" rel="noopener">
+            <svg><use href="#i-wa"/></svg> Konsultasi Gratis
+          </a>
+          <a class="btn" href="#galeri">Lihat Hasil Kerja <svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <ul class="trust">
+          <li><svg><use href="#i-check"/></svg>Desain dibantu</li>
+          <li><svg><use href="#i-check"/></svg>Produksi sendiri</li>
+          <li><svg><use href="#i-check"/></svg>Tim pasang ke lokasi</li>
+        </ul>
       </div>
 
-      <div class="mini">JELAJAHI PORTOFOLIO ↓</div>
-      <div class="badges">
-        <span class="badge">Digital Printing</span><span class="badge">Percetakan Offset</span><span class="badge">Advertising</span><span class="badge">Laser & CNC Cutting</span>
+      <div class="hero-visual">
+        <div class="hero-photo" id="heroPhoto">
+          <img src="/neonbox/2026-01-28__sumber-jaya-sakti__1769583158367.png"
+               alt="Neonbox Sumber Jaya Sakti hasil pekerjaan STARPRINT" fetchpriority="high"
+               onerror="this.parentElement.classList.add('broken')">
+          <div class="fallback"><div><img src="/assets/starprint-logo-clear.png" alt="">Foto proyek belum dapat dimuat.</div></div>
+          <span class="photo-tag">Neonbox · Sumber Jaya Sakti</span>
+        </div>
+        <div class="float-card fc-1">
+          <span class="ic"><svg><use href="#i-photo"/></svg></span>
+          <div><b id="fcCount">—</b>dokumentasi proyek</div>
+        </div>
+        <div class="float-card fc-2">
+          <span class="ic"><svg><use href="#i-wa"/></svg></span>
+          <div><b>Gratis</b>konsultasi &amp; desain</div>
+        </div>
       </div>
     </div>
 
-    <div class="preview">
-      <div class="card">
-        <div class="top">
-          <span class="sp-eyebrow">PORTOFOLIO / NEONBOX</span><span class="pill">Sumber Jaya Sakti</span>
-        </div>
-<div class="heroimg">
-  <img 
-    src="https://raw.githubusercontent.com/advertisingtarakan/advertisingtarakan.github.io/refs/heads/main/neonbox/2026-01-28__sumber-jaya-sakti__1769583158367.png"
-    alt="Dokumentasi neonbox Sumber Jaya Sakti" onerror="this.hidden=true; this.parentElement.classList.add('sp-photo-unavailable')"
-  >
-<div class="sp-photo-fallback"><img src="/assets/starprint-logo.png" alt="STARPRINT"><span>Dokumentasi proyek belum dapat dimuat.</span><a href="/gallery.html">Buka galeri →</a></div></div>
-        <div class="rows">
-          <div class="row">
-            <div class="box"><b>Dokumentasi</b><span>Arsip visual untuk laporan & presentasi.</span></div>
-            <div class="box"><b>Tim Lapangan</b><span>Eksekusi pemasangan sesuai standar.</span></div>
+    <div class="stats" aria-label="Ringkasan portofolio">
+      <div class="stat"><b id="stMedia">—</b><span>Dokumentasi proyek</span></div>
+      <div class="stat"><b id="stCats">—</b><span>Jenis pekerjaan</span></div>
+      <div class="stat"><b id="stLatest">—</b><span>Update terakhir</span></div>
+      <div class="stat"><b>Tarakan</b><span>Kalimantan Utara</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LAYANAN ========== -->
+<section class="section-alt" id="layanan">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Layanan kami</span>
+      <h2>Apa yang bisa kami buatkan?</h2>
+      <p>Klik salah satu layanan untuk melihat contoh hasil pekerjaannya.</p>
+    </div>
+    <div class="services" id="services">
+      <a class="service reveal" href="/gallery.html#neonbox" data-cat="neonbox">
+        <span class="count"></span><span class="ic"><svg><use href="#s-neon"/></svg></span>
+        <h3>Neonbox</h3><p>Papan nama menyala yang tetap terlihat jelas siang maupun malam.</p>
+        <span class="more">Lihat contoh →</span>
+      </a>
+      <a class="service reveal" href="/gallery.html#huruf-timbul" data-cat="huruf-timbul">
+        <span class="count"></span><span class="ic"><svg><use href="#s-letter"/></svg></span>
+        <h3>Huruf Timbul</h3><p>Huruf 3D akrilik, stainless atau galvanis untuk fasad dan lobby.</p>
+        <span class="more">Lihat contoh →</span>
+      </a>
+      <a class="service reveal" href="/gallery.html#plang" data-cat="plang">
+        <span class="count"></span><span class="ic"><svg><use href="#s-plang"/></svg></span>
+        <h3>Plang &amp; Papan Nama</h3><p>Plang usaha, kantor dan instansi dengan rangka kokoh.</p>
+        <span class="more">Lihat contoh →</span>
+      </a>
+      <a class="service reveal" href="/gallery.html#jasa-pasang-sticker" data-cat="jasa-pasang-sticker">
+        <span class="count"></span><span class="ic"><svg><use href="#s-sticker"/></svg></span>
+        <h3>Sticker &amp; Pemasangan</h3><p>Sticker kaca, dinding, kendaraan — dipasang rapi oleh tim kami.</p>
+        <span class="more">Lihat contoh →</span>
+      </a>
+      <a class="service reveal" href="/gallery.html#cutting-akrilik" data-cat="cutting-akrilik,cnc-cutting,cutting-sticker">
+        <span class="count"></span><span class="ic"><svg><use href="#s-cut"/></svg></span>
+        <h3>Laser &amp; CNC Cutting</h3><p>Potong akrilik, MDF dan sticker presisi sesuai desain.</p>
+        <span class="more">Lihat contoh →</span>
+      </a>
+      <a class="service reveal" href="/gallery.html#billboard" data-cat="billboard,backdrop">
+        <span class="count"></span><span class="ic"><svg><use href="#s-board"/></svg></span>
+        <h3>Billboard &amp; Backdrop</h3><p>Media besar untuk promosi luar ruang dan acara.</p>
+        <span class="more">Lihat contoh →</span>
+      </a>
+      <a class="service reveal" href="/gallery.html#display" data-cat="display,papan-standing">
+        <span class="count"></span><span class="ic"><svg><use href="#s-stand"/></svg></span>
+        <h3>Display &amp; Standing</h3><p>Papan standing, display produk dan penunjuk arah.</p>
+        <span class="more">Lihat contoh →</span>
+      </a>
+      <a class="service reveal" href="#kontak" data-cat="">
+        <span class="ic"><svg><use href="#s-print"/></svg></span>
+        <h3>Digital &amp; Offset Printing</h3><p>Spanduk, brosur, kartu nama dan kebutuhan cetak lainnya.</p>
+        <span class="more">Tanya harga →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALERI ========== -->
+<section id="galeri">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Galeri</span>
+      <h2>Hasil kerja terbaru</h2>
+      <p>Foto asli dari pekerjaan yang sudah kami pasang. Ketuk foto untuk memperbesar.</p>
+    </div>
+
+    <div class="gallery-tools">
+      <label class="search">
+        <span class="sr-only">Cari dokumentasi</span>
+        <svg><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="Cari nama usaha atau proyek…" autocomplete="off">
+      </label>
+      <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+      <div class="result-info" id="count" aria-live="polite">Memuat galeri…</div>
+    </div>
+
+    <div class="grid" id="grid">
+      <div class="gcard skeleton" aria-hidden="true"><div class="gthumb"></div><div class="gmeta"><span></span><span></span></div></div>
+      <div class="gcard skeleton" aria-hidden="true"><div class="gthumb"></div><div class="gmeta"><span></span><span></span></div></div>
+      <div class="gcard skeleton" aria-hidden="true"><div class="gthumb"></div><div class="gmeta"><span></span><span></span></div></div>
+      <div class="gcard skeleton" aria-hidden="true"><div class="gthumb"></div><div class="gmeta"><span></span><span></span></div></div>
+    </div>
+
+    <div class="more-wrap">
+      <a id="btnMoreItems" class="btn btn-primary" href="/gallery.html">Lihat semua dokumentasi <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ALUR ========== -->
+<section class="section-alt" id="alur">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Cara order</span>
+      <h2>Mudah, cuma 4 langkah</h2>
+      <p>Dari ngobrol santai sampai papan nama Anda menyala di lokasi.</p>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><h3>Konsultasi</h3><p>Ceritakan kebutuhan lewat WhatsApp atau datang ke workshop. Kirim foto lokasi bila ada.</p></li>
+      <li class="step reveal"><h3>Desain &amp; Penawaran</h3><p>Kami bantu desain, ukur lokasi, dan kirim penawaran harga yang jelas.</p></li>
+      <li class="step reveal"><h3>Produksi</h3><p>Dikerjakan di workshop sendiri dengan material sesuai spesifikasi.</p></li>
+      <li class="step reveal"><h3>Pemasangan</h3><p>Tim lapangan memasang dengan aman dan rapi, lalu didokumentasikan.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== TENTANG ========== -->
+<section id="tentang">
+  <div class="container about">
+    <div class="reveal">
+      <div class="section-head" style="margin-bottom:16px">
+        <span class="eyebrow">Tentang kami</span>
+        <h2>Workshop advertising lokal di Tarakan</h2>
+      </div>
+      <p>STARPRINT melayani digital printing, percetakan offset, advertising, serta laser &amp; CNC cutting. Semua dikerjakan oleh tim sendiri — dari desain, produksi di workshop, sampai pemasangan di lokasi.</p>
+      <p>Setiap pekerjaan kami dokumentasikan, jadi Anda bisa melihat langsung contoh hasil sebelum memesan.</p>
+      <a class="btn" href="#kontak">Kunjungi workshop <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="about-card reveal">
+      <img class="mark" src="/assets/starprint-mark.png" alt="Logo STARPRINT" width="64" height="64">
+      <b style="font-size:18px">Kenapa pilih STARPRINT?</b>
+      <ul>
+        <li><svg><use href="#i-check"/></svg>Konsultasi &amp; bantuan desain tanpa biaya</li>
+        <li><svg><use href="#i-check"/></svg>Produksi di workshop sendiri, mudah dipantau</li>
+        <li><svg><use href="#i-check"/></svg>Tim pemasangan berpengalaman</li>
+        <li><svg><use href="#i-check"/></svg>Surat garansi untuk pekerjaan tertentu</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="section-alt" id="faq">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal">
+        <summary>Bagaimana cara minta penawaran harga?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
+        <div class="answer">Paling cepat lewat <a href="https://wa.me/6281240428118" target="_blank" rel="noopener">WhatsApp 0812-4042-8118</a>. Kirim jenis pekerjaan, perkiraan ukuran, dan foto lokasi bila ada. Anda juga bisa isi form di bagian <a href="#kontak">Kontak</a>.</div>
+      </details>
+      <details class="reveal">
+        <summary>Apakah bisa dibantu desainnya?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
+        <div class="answer">Bisa. Cukup kirim logo atau referensi yang Anda suka, tim kami bantu buatkan desain sebelum produksi.</div>
+      </details>
+      <details class="reveal">
+        <summary>Apakah termasuk pemasangan?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
+        <div class="answer">Ya, kami punya tim lapangan untuk pemasangan di lokasi Anda. Detail biaya pasang disampaikan dalam penawaran.</div>
+      </details>
+      <details class="reveal">
+        <summary>Di mana lokasi workshop STARPRINT?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
+        <div class="answer">Jl. Yos Sudarso No. 11 RT. 4 (samping Toko Seiko), Tarakan. <a href="https://www.google.com/maps/search/?api=1&query=STARPRINT+Jl+Yos+Sudarso+No+11+Tarakan" target="_blank" rel="noopener">Buka di Google Maps</a>.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ========== KONTAK ========== -->
+<section id="kontak">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Kontak</span>
+      <h2>Yuk, ngobrol dulu</h2>
+      <p>Konsultasi gratis. Biasanya kami balas di jam kerja pada hari yang sama.</p>
+    </div>
+
+    <div class="contact">
+      <div class="contact-card reveal">
+        <h3>STARPRINT Tarakan</h3>
+        <p>Datang langsung ke workshop atau hubungi kami.</p>
+        <ul class="clist">
+          <li><a href="https://wa.me/6281240428118" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-wa"/></svg></span><div><small>WhatsApp</small><span>0812-4042-8118</span></div></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=STARPRINT+Jl+Yos+Sudarso+No+11+Tarakan" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-pin"/></svg></span><div><small>Alamat</small><span>Jl. Yos Sudarso No. 11 RT. 4 (samping Toko Seiko), Tarakan</span></div></a></li>
+          <li><a href="mailto:advertising.tarakan@gmail.com"><span class="ic"><svg><use href="#i-mail"/></svg></span><div><small>Email</small><span>advertising.tarakan@gmail.com</span></div></a></li>
+          <li><a href="https://www.instagram.com/starprint.tarakan/" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-ig"/></svg></span><div><small>Instagram &amp; Facebook</small><span>STARPRINT.TARAKAN</span></div></a></li>
+        </ul>
+        <a class="btn btn-wa" href="https://wa.me/6281240428118?text=Halo%20STARPRINT%2C%20saya%20mau%20konsultasi." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Chat WhatsApp sekarang</a>
+      </div>
+
+      <div class="form-card reveal">
+        <h3>Kirim pesan</h3>
+        <p>Isi singkat saja, pesan akan dibuka di WhatsApp agar langsung terkirim ke kami.</p>
+        <form class="form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="nama">Nama</label>
+            <input id="nama" name="nama" autocomplete="name" placeholder="Nama Anda" required>
           </div>
-          <div class="row">
-            <div class="box"><b>Audit Cepat</b><span>Cari & filter berdasarkan kategori.</span></div>
-            <div class="box"><b>Jejak Proses</b><span>Timeline progres dari awal sampai akhir.</span></div>
+          <div class="field">
+            <label for="layanan">Kebutuhan</label>
+            <select id="layanan" name="layanan">
+              <option>Neonbox</option>
+              <option>Huruf Timbul</option>
+              <option>Plang / Papan Nama</option>
+              <option>Sticker &amp; Pemasangan</option>
+              <option>Laser / CNC Cutting</option>
+              <option>Billboard / Backdrop</option>
+              <option>Display / Papan Standing</option>
+              <option>Digital / Offset Printing</option>
+              <option>Lainnya</option>
+            </select>
           </div>
-        </div>
+          <div class="field full">
+            <label for="lokasi">Lokasi pemasangan <span class="opt">(opsional)</span></label>
+            <input id="lokasi" name="lokasi" placeholder="Contoh: Jl. Mulawarman, Tarakan">
+          </div>
+          <div class="field full">
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" name="pesan" placeholder="Contoh: Mau buat neonbox 2 x 1 meter untuk toko, dua sisi." required></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-wa" type="submit"><svg><use href="#i-wa"/></svg> Kirim lewat WhatsApp</button>
+            <button class="btn btn-ghost" type="reset">Kosongkan</button>
+          </div>
+          <p class="form-note" id="formNote" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TENTANG -->
-<section id="tentang" class="anchor">
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
   <div class="container">
-    <div class="section-title">
+    <div class="footer-grid">
       <div>
-        <div class="kicker">Tentang</div>
-        <h2>Tentang STARPRINT</h2>
+        <img src="/assets/starprint-logo-clear.png" alt="STARPRINT" width="156" height="28">
+        <p>Digital Printing · Percetakan Offset<br>Advertising · Laser &amp; CNC Cutting</p>
+      </div>
+      <div>
+        <strong>Kontak</strong>
+        <p>Jl. Yos Sudarso No. 11 RT. 4<br>(Samping Toko Seiko), Tarakan</p>
+        <a href="https://wa.me/6281240428118" target="_blank" rel="noopener">WhatsApp 0812-4042-8118</a>
+        <a href="mailto:advertising.tarakan@gmail.com">advertising.tarakan@gmail.com</a>
+      </div>
+      <div>
+        <strong>Jelajahi</strong>
+        <a href="/gallery.html">Galeri proyek</a>
+        <a href="https://www.instagram.com/starprint.tarakan/" target="_blank" rel="noopener">Instagram</a>
+        <a href="/laporans.html">Laporan (staf)</a>
+        <a href="/tools/">Tools (staf)</a>
       </div>
     </div>
-
-    <div class="sp-about"><div><span class="sp-eyebrow">PRODUKSI & INSTALASI</span><h3>Media visual, dari workshop hingga lokasi.</h3><p>STARPRINT melayani digital printing, percetakan offset, advertising, serta laser & CNC cutting. Dokumentasi proyek membantu menelusuri pekerjaan dan hasil pemasangan.</p></div><div class="sp-about-aside"><img src="/assets/starprint-mark.png" alt="Logo STARPRINT"><p>Berbasis di Tarakan<br>Kalimantan Utara</p><a class="btn" href="#kontak">Hubungi tim kami →</a></div></div>
+    <div class="copy"><span>© <span id="year">2026</span> STARPRINT · Tarakan, Kalimantan Utara</span><a href="#top" style="display:inline">Kembali ke atas ↑</a></div>
   </div>
-</section>
+</footer>
 
-<!-- STATS (count up on scroll) -->
-<section id="stat" class="anchor">
-  <div class="container">
-    <div class="section-title">
-      <div>
-        <div class="kicker">Statistik</div>
-        <h2>Portofolio dalam angka</h2>
-      </div>    
-    </div>
+<a class="wa-float" id="waFloat" href="https://wa.me/6281240428118?text=Halo%20STARPRINT%2C%20saya%20mau%20konsultasi." target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg><use href="#i-wa"/></svg><span>Chat kami</span>
+</a>
 
-    <div class="stats" id="stats"><div class="stat"><div class="n"><b id="spMedia">—</b><small>item</small></div><span>Dokumentasi tercatat</span></div><div class="stat"><div class="n"><b id="spCategories">—</b><small>kategori</small></div><span>Kategori dengan dokumentasi</span></div><div class="stat"><div class="n"><b id="spLatest">—</b></div><span>Tanggal dokumentasi terbaru</span></div></div>
-    <p class="sp-stat-note">Berdasarkan data galeri, bukan jumlah proyek atau pelanggan unik.</p></div>
-</section>
-
-<!-- SERVICES -->
-<section id="layanan" class="anchor">
-  <div class="container">
-    <div class="section-title">
-      <div>
-        <div class="kicker">Layanan</div>
-        <h2>Solusi advertising</h2>
-      </div>  
-    </div>
-
-    <div class="services">
-      <div class="service">
-        <div class="ic">N</div>
-        <h4>Neonbox</h4>
-        <p>Instalasi media promosi visual dengan pencahayaan.</p>
-      </div>
-      <div class="service">
-        <div class="ic">P</div>
-        <h4>Plang</h4>
-        <p>Pemasangan papan informasi & branding.</p>
-      </div>
-      <div class="service">
-        <div class="ic">H</div>
-        <h4>Huruf Timbul</h4>
-        <p>Instalasi lettering 3D profesional.</p>
-      </div>
-      <div class="service">
-        <div class="ic">A</div>
-        <h4>Cutting Akrilik</h4>
-        <p>Produksi & pemasangan material akrilik.</p>
-      </div>
-      <div class="service">
-        <div class="ic">S</div>
-        <h4>Sticker</h4>
-        <p>Pemasangan sticker branding & informasi.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS (descending timeline) -->
-<section id="alur" class="anchor">
-  <div class="container">
-    <div class="section-title">
-      <div>
-        <div class="kicker">Alur Kerja</div>
-        <h2>Dari konsep hingga terpasang</h2>
-      </div>
-    
-    </div>
-
-    <div class="timeline">
-      <div class="twrap">
-        <!-- KIRI: TIMELINE -->
-        <div class="tline" id="alurLine">
-          <div class="vbar"><div class="vfill" id="vFill"></div></div>
-
-          <div class="titem">
-            <h4>Perencanaan</h4>
-            <p>Analisa lokasi & kebutuhan pemasangan.</p>
-          </div>
-
-          <div class="titem">
-            <h4>Produksi</h4>
-            <p>Pembuatan material sesuai spesifikasi.</p>
-          </div>
-
-          <div class="titem">
-            <h4>Pemasangan</h4>
-            <p>Eksekusi lapangan oleh tim teknis.</p>
-          </div>
-
-          <div class="titem">
-            <h4>Dokumentasi</h4>
-            <p>Pengambilan visual sebagai arsip & laporan.</p>
-          </div>
-        </div>
-
-        <!-- KANAN: PANEL -->
-        <div class="progress">
-          <b style="display:block;margin-bottom:10px">Fokus pekerjaan</b>
-          <div style="color:var(--muted);font-size:13px;line-height:1.7">
-            Perencanaan material, produksi, pemasangan dan dokumentasi hasil kerja.
-          </div>
-          <div class="badges" style="margin-top:14px">
-            <span class="badge">Safety first</span>
-            <span class="badge">Dokumentasi hasil</span>
-            <span class="badge">Material sesuai spek</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- GALLERY (keep same JSON + folder/file reading) -->
-<section id="galeri" class="anchor">
-  <div class="container">
-    <div class="section-title">
-      <div>
-        <div class="kicker">Galeri</div>
-        <h2>Dokumentasi visual</h2>
-      </div>     
-    </div>
-
-  <div class="controls">
-  <select id="cat"></select>
-  <input id="search" placeholder="Cari dokumentasi.">
-  <div id="count" style="align-self:center;font-size:12px;color:var(--muted)">0 item</div>
-</div>
-
-<div id="grid" class="grid"></div>
-
-<!-- tombol di bawah grid -->
-<div class="more-wrap">
-  <a id="btnMoreItems" class="btn" href="./gallery.html" style="display:none;">
-    Lihat selengkapnya
-  </a>
-</div>
-
-</section>
-
-<!-- MODAL -->
-<div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Preview gambar">
+<!-- ========== MODAL FOTO ========== -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Preview foto">
   <div id="modalInner" class="modal-inner">
     <div id="modalZoomLayer" class="zoom-layer">
       <img id="modalImg" alt="Preview dokumentasi" draggable="false">
     </div>
   </div>
   <div class="zoom-toolbar" role="toolbar" aria-label="Kontrol zoom">
-    <button id="modalZoomOut" type="button" aria-label="Perkecil" title="Perkecil">−</button>
+    <button id="modalZoomOut" class="mbtn" type="button" aria-label="Perkecil" title="Perkecil">−</button>
     <span id="modalZoomValue" class="zoom-value" aria-live="polite">100%</span>
-    <button id="modalZoomIn" type="button" aria-label="Perbesar" title="Perbesar">+</button>
-    <button id="modalZoomReset" type="button" aria-label="Kembalikan ukuran pas" title="Ukuran pas">Pas</button>
-    <button id="modalDownload" class="download-btn" type="button" aria-label="Download media" title="Download media"><svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg><span class="download-text">Download</span></button>
+    <button id="modalZoomIn" class="mbtn" type="button" aria-label="Perbesar" title="Perbesar">+</button>
+    <button id="modalZoomReset" class="mbtn" type="button" aria-label="Ukuran pas" title="Ukuran pas">Pas</button>
+    <button id="modalDownload" class="mbtn download-btn" type="button" aria-label="Download foto" title="Download foto"><svg><use href="#i-download"/></svg><span class="download-text">Download</span></button>
   </div>
-  <button id="modalClose" class="modal-control modal-close" type="button" aria-label="Tutup">✕</button>
-  <button id="modalPrev" class="modal-control modal-nav modal-prev" type="button" aria-label="Media sebelumnya">‹</button>
-  <button id="modalNext" class="modal-control modal-nav modal-next" type="button" aria-label="Media berikutnya">›</button>
+  <button id="modalClose" class="mbtn modal-close" type="button" aria-label="Tutup"><svg><use href="#i-x"/></svg></button>
+  <button id="modalPrev" class="mbtn modal-nav modal-prev" type="button" aria-label="Foto sebelumnya"><svg><use href="#i-left"/></svg></button>
+  <button id="modalNext" class="mbtn modal-nav modal-next" type="button" aria-label="Foto berikutnya"><svg><use href="#i-right"/></svg></button>
   <div id="modalCaption" class="modal-caption"></div>
 </div>
 
-<!-- FAQ -->
-<section id="faq" class="anchor">
-  <div class="container">
-    <div class="section-title">
-      <div>
-        <div class="kicker">FAQ</div>
-        <h2>Pertanyaan yang sering ditanyakan</h2>
-      </div> 
-    </div>
-
-    <div class="faq">
-      <div class="qa">
-        <button type="button">
-          <span>Apa yang tersedia di galeri?</span>
-          <div class="chev" aria-hidden="true">   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">     <path d="M6 9l6 6 6-6"></path>   </svg> </div>
-        </button>
-        <div class="a">Dokumentasi produk dan pemasangan yang dapat ditelusuri berdasarkan kategori atau kata kunci.</div>
-      </div>
-
-      <div class="qa">
-        <button type="button">
-          <span>Apakah galeri bisa dibuka melalui HP?</span>
-          <div class="chev" aria-hidden="true">   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">     <path d="M6 9l6 6 6-6"></path>   </svg> </div>
-        </button>
-        <div class="a">Ya. Grid, navbar, dan layout disesuaikan supaya nyaman di semua ukuran layar.</div>
-      </div>
-
-      <div class="qa">
-        <button type="button">
-          <span>Bagaimana menghubungi STARPRINT?</span>
-          <div class="chev" aria-hidden="true">   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">     <path d="M6 9l6 6 6-6"></path>   </svg> </div>
-        </button>
-        <div class="a">Hubungi WhatsApp 0812-4042-8118 atau datang ke Jl. Yos Sudarso No. 11 RT. 4, Tarakan.</div>
-      </div>
-
-      <div class="qa">
-        <button type="button">
-          <span>Bagaimana cara mengirim permintaan penawaran?</span>
-          <div class="chev" aria-hidden="true">   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">     <path d="M6 9l6 6 6-6"></path>   </svg> </div>
-        </button>
-        <div class="a">Form akan membuka WhatsApp (wa.me) dengan template teks berisi data yang sudah diisi.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="kontak" class="anchor">
-  <div class="container">
-    <div class="section-title">
-      <div>
-        <div class="kicker">Kontak</div>
-        <h2>Hubungi Kami</h2>
-      </div>  
-    </div>
-
-    <div class="contact"><div class="sp-contact-info"><span class="sp-eyebrow">KUNJUNGI WORKSHOP</span><h3>STARPRINT Tarakan</h3><p>Jl. Yos Sudarso No. 11 RT. 4 (Samping Toko Seiko), Tarakan</p><a class="btn primary" href="https://wa.me/6281240428118">WhatsApp 0812-4042-8118 ↗</a><p><a href="mailto:advertising.tarakan@gmail.com">advertising.tarakan@gmail.com</a></p><p>Facebook & Instagram: STARPRINT.TARAKAN</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=STARPRINT+Jl+Yos+Sudarso+No+11+Tarakan">Cari lokasi di Maps ↗</a></div>
-
-      <div class="panel form">
-        <h3 style="margin:0 0 6px">Kirim Pesan</h3>
-        <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.7">Isi data berikut, lalu klik kirim.</p>
-
-        <form id="contactForm">
-          <label for="nama">Nama Anda</label>
-          <input id="nama" name="nama" placeholder="Nama Anda" required>
-
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" placeholder="nama@email.com" required>
-
-          <label for="subjek">Subjek</label>
-          <input id="subjek" name="subjek" placeholder="Contoh: Penawaran neonbox" required>
-
-          <label for="pesan">Pesan</label>
-          <textarea id="pesan" name="pesan" placeholder="Tulis pesan Anda di sini..." required></textarea>
-
-          <div class="actions">
-            <button class="btn primary" type="submit">Kirim Pesan</button>
-            <button class="btn" type="button" id="btnReset">Reset</button>
-          </div>
-        </form>
-
-        <div class="note" id="formNote"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="sp-footer screenonly"><div class="sp-footer-inner"><div><img src="/assets/starprint-logo.png" alt="STARPRINT" width="176" height="23" class="sp-logo"><p>Digital Printing · Percetakan Offset<br>Advertising · Laser & CNC Cutting</p></div><div><strong>Kontak STARPRINT</strong><p>Jl. Yos Sudarso No. 11 RT. 4<br>(Samping Toko Seiko), Tarakan</p><a href="https://wa.me/6281240428118">WhatsApp 0812-4042-8118</a><a href="mailto:advertising.tarakan@gmail.com">advertising.tarakan@gmail.com</a></div><div><strong>Jelajahi</strong><a href="/gallery.html">Galeri proyek</a><a href="/tools/">Tools</a><a href="https://www.instagram.com/starprint.tarakan/">Instagram · STARPRINT.TARAKAN</a><span>Facebook · STARPRINT.TARAKAN</span></div></div><div class="sp-copyright">© 2026 STARPRINT · Tarakan, Kalimantan Utara</div></footer>
-
-
 <script>
-/* ===== MOBILE NAV ===== */
-const drawer = document.getElementById('drawer');
-const scrim = document.getElementById('scrim');
-document.getElementById('btnMenu').addEventListener('click', ()=>{
-  drawer.classList.add('open');
-  scrim.classList.add('show');
-});
-document.getElementById('btnClose').addEventListener('click', closeDrawer);
-scrim.addEventListener('click', closeDrawer);
-document.querySelectorAll('.dlink').forEach(a=>a.addEventListener('click', closeDrawer));
-function closeDrawer(){
-  drawer.classList.remove('open');
-  scrim.classList.remove('show');
+(() => {
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const WA_NUMBER = "6281240428118";
+
+/* ---------- Label kategori yang ramah dibaca ---------- */
+const CAT_LABEL = {
+  "neonbox":"Neonbox","huruf-timbul":"Huruf Timbul","plang":"Plang","neonflex":"Neonflex",
+  "sticker-reflektif":"Sticker Reflektif","cnc-cutting":"CNC Cutting","cnc-cutting-MDF":"CNC Cutting MDF",
+  "cutting-sticker":"Cutting Sticker","cutting-akrilik":"Cutting Akrilik","backdrop":"Backdrop",
+  "billboard":"Billboard","papan-standing":"Papan Standing","display":"Display","letter-sign":"Letter Sign",
+  "kaca-film":"Kaca Film","jasa-pasang-sticker":"Pasang Sticker","lainnya":"Lainnya"
+};
+const catLabel = c => CAT_LABEL[c] || String(c || "-").replace(/[-_]+/g, " ").replace(/\b\w/g, m => m.toUpperCase());
+const BULAN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const fmtDate = d => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || "");
+  return m ? `${Number(m[3])} ${BULAN[Number(m[2]) - 1]} ${m[1]}` : (d || "");
+};
+const escapeHtml = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+const mediaUrl = f => /^https?:\/\//.test(f || "") ? f : "/" + String(f || "").replace(/^\/+/, "");
+
+/* ---------- Navbar: bayangan saat scroll + menu aktif ---------- */
+const nav = $("#nav");
+const waFloat = $("#waFloat");
+const hero = $(".hero");
+let ticking = false;
+function onScroll(){
+  ticking = false;
+  nav.classList.toggle("scrolled", scrollY > 8);
+  if (hero) waFloat.classList.toggle("show", hero.getBoundingClientRect().bottom < 80);
+}
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive:true });
+onScroll();
+
+const navLinks = $$(".nav-links a");
+if ("IntersectionObserver" in window) {
+  const secObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+    });
+  }, { rootMargin:"-45% 0px -50% 0px" });
+  navLinks.forEach(a => { const s = $(a.getAttribute("href")); if (s) secObs.observe(s); });
 }
 
-/* ===== FAQ accordion ===== */
-(() => {
-  const items = Array.from(document.querySelectorAll(".qa"));
-  if (!items.length) return;
+/* ---------- Drawer mobile ---------- */
+const drawer = $("#drawer"), btnMenu = $("#btnMenu");
+function openDrawer(){
+  document.body.classList.add("drawer-open");
+  drawer.setAttribute("aria-hidden", "false");
+  btnMenu.setAttribute("aria-expanded", "true");
+  $("#btnClose").focus();
+}
+function closeDrawer(){
+  if (!document.body.classList.contains("drawer-open")) return;
+  document.body.classList.remove("drawer-open");
+  drawer.setAttribute("aria-hidden", "true");
+  btnMenu.setAttribute("aria-expanded", "false");
+}
+btnMenu.addEventListener("click", openDrawer);
+$("#btnClose").addEventListener("click", () => { closeDrawer(); btnMenu.focus(); });
+$("#scrim").addEventListener("click", closeDrawer);
+$$("#drawer a").forEach(a => a.addEventListener("click", closeDrawer));
+addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+matchMedia("(min-width:1081px)").addEventListener?.("change", e => { if (e.matches) closeDrawer(); });
 
-  function closeItem(item) {
-    const body = item.querySelector(".a");
-    if (!body) return;
+/* ---------- Animasi muncul saat scroll ---------- */
+const revealEls = $$(".reveal");
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } });
+  }, { threshold:.12, rootMargin:"0px 0px -6% 0px" });
+  revealEls.forEach(el => ro.observe(el));
+} else {
+  revealEls.forEach(el => el.classList.add("in"));
+}
 
-    // set height dari current -> 0 supaya transisinya halus
-    body.style.height = body.scrollHeight + "px";
-    body.offsetHeight; // force reflow
-    body.style.height = "0px";
-    item.classList.remove("open");
-  }
+/* FAQ: cukup satu yang terbuka */
+$$(".faq details").forEach(d => d.addEventListener("toggle", () => {
+  if (d.open) $$(".faq details").forEach(o => { if (o !== d) o.open = false; });
+}));
 
-  function openItem(item) {
-    const body = item.querySelector(".a");
-    if (!body) return;
-
-    item.classList.add("open");
-    // reset dulu biar dapat tinggi natural
-    body.style.height = "auto";
-    const target = body.scrollHeight;
-
-    // dari 0 -> target
-    body.style.height = "0px";
-    body.offsetHeight; // force reflow
-    body.style.height = target + "px";
-  }
-
-  // setelah selesai animasi open, kunci ke auto supaya kalau kontennya berubah tetap aman
-  items.forEach(item => {
-    const body = item.querySelector(".a");
-    if (!body) return;
-
-    body.addEventListener("transitionend", (e) => {
-      if (e.propertyName !== "height") return;
-      if (item.classList.contains("open")) {
-        body.style.height = "auto";
-      }
-    });
-  });
-
-  // Click handler (single open)
-  items.forEach(item => {
-    const btn = item.querySelector("button");
-    if (!btn) return;
-
-    btn.addEventListener("click", () => {
-      const isOpen = item.classList.contains("open");
-
-      // tutup semua dulu
-      items.forEach(other => {
-        if (other !== item && other.classList.contains("open")) closeItem(other);
-      });
-
-      // toggle item ini
-      if (isOpen) closeItem(item);
-      else openItem(item);
-    });
-  });
-
-  // Kalau resize, item yang sedang open disesuaikan tinggi-nya
-  window.addEventListener("resize", () => {
-    items.forEach(item => {
-      if (!item.classList.contains("open")) return;
-      const body = item.querySelector(".a");
-      if (!body) return;
-      body.style.height = "auto";
-      const target = body.scrollHeight;
-      body.style.height = target + "px";
-      // biar balik auto setelah transisi
-      setTimeout(() => {
-        if (item.classList.contains("open")) body.style.height = "auto";
-      }, 550);
-    });
-  });
-})();
-
-
-
-
-/* ===== GALLERY (config categories + limit display 8 items) ===== */
-const CONFIG_URL = "./gallery-config.json";
-const MANIFEST_URL = "./gallery-manifest.json";
+/* ---------- Galeri ---------- */
 const DISPLAY_LIMIT = 8;
-
-const catSel = document.getElementById("cat");
-const btnMoreItems = document.getElementById("btnMoreItems");
-
+const grid = $("#grid"), chipsEl = $("#chips"), searchEl = $("#search"), countEl = $("#count"), moreBtn = $("#btnMoreItems");
 let DATA = [];
-let CATEGORIES = [];
-let indexMaxCategories = 8; // hanya untuk aturan link/opsional, bukan limit item
+let activeCat = "all";
+let currentGalleryItems = [];
 
 async function fetchJSON(url){
-  const r = await fetch(url, { cache: "no-store" });
-  if(!r.ok) throw new Error(`Gagal load ${url}`);
+  const r = await fetch(url + "?v=" + Date.now(), { cache:"no-store" });
+  if (!r.ok) throw new Error("Gagal memuat " + url + " (HTTP " + r.status + ")");
   return r.json();
 }
-
-function buildCategorySelect(){
-  // FILTER harus tampil SEMUA kategori
-  catSel.innerHTML =
-    '<option value="all">Semua Kategori</option>' +
-    CATEGORIES.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+const stamp = f => Number(((f || "").match(/__(\d+)\.[a-z0-9]+$/i) || [])[1] || 0);
+function byNewest(a, b){
+  const da = (a.date || "").trim(), db = (b.date || "").trim();
+  if (da && db && da !== db) return db.localeCompare(da);
+  const t = stamp(b.file) - stamp(a.file);
+  return t || String(b.file || "").localeCompare(String(a.file || ""));
 }
 
-function buildMoreLink(categoryValue, searchValue){
-  // Link ke ./gallery sambil bawa filter
-  // (kalau gallery kamu belum dukung query param, link tetap aman)
-  const params = new URLSearchParams();
-  if(categoryValue && categoryValue !== "all") params.set("cat", categoryValue);
-  if(searchValue && searchValue.trim()) params.set("q", searchValue.trim());
-
-  const url = "./gallery.html" + (params.toString() ? ("?" + params.toString()) : "");
-  if(btnMoreItems) btnMoreItems.href = url;
+function buildChips(categories){
+  const counts = {};
+  DATA.forEach(i => { counts[i.category] = (counts[i.category] || 0) + 1; });
+  const used = categories.filter(c => counts[c]);
+  Object.keys(counts).forEach(c => { if (!used.includes(c)) used.push(c); });
+  const chip = (val, label, n) =>
+    `<button type="button" class="chip" data-cat="${escapeHtml(val)}" aria-pressed="${val === activeCat}">${escapeHtml(label)} <small>${n}</small></button>`;
+  chipsEl.innerHTML = chip("all", "Semua", DATA.length) + used.map(c => chip(c, catLabel(c), counts[c])).join("");
 }
-
-async function initGallery(){
-  try{
-    const [cfg, manifest] = await Promise.all([
-      fetchJSON(CONFIG_URL),
-      fetchJSON(MANIFEST_URL)
-    ]);
-
-    CATEGORIES = Array.isArray(cfg.categories) ? cfg.categories : [];
-    indexMaxCategories = Number(cfg.indexMaxCategories || 8); // tidak dipakai buat limit display
-
-    DATA = Array.isArray(manifest.items) ? manifest.items : [];
-    document.getElementById('spMedia').textContent=DATA.length.toLocaleString('id-ID');
-    document.getElementById('spCategories').textContent=new Set(DATA.map(x=>x.category).filter(Boolean)).size;
-    const dates=DATA.map(x=>x.date).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort();
-    document.getElementById('spLatest').textContent=dates.length?dates[dates.length-1].split('-').reverse().join('/'): '—';
-
-    buildCategorySelect();
-    render();
-  }catch(err){
-    console.error(err);
-    document.getElementById("count").textContent = "Config/Manifest tidak ditemukan";
-  }
-}
+chipsEl.addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  activeCat = b.dataset.cat;
+  $$(".chip", chipsEl).forEach(c => c.setAttribute("aria-pressed", String(c === b)));
+  render();
+});
 
 function render(){
-  const q = document.getElementById("search").value.toLowerCase();
-  const c = catSel.value;
-  const grid = document.getElementById("grid");
-  grid.innerHTML = "";
-
-  // 1️⃣ filter dulu
+  const q = searchEl.value.trim().toLowerCase();
   const filtered = DATA.filter(i =>
-    (c === "all" || i.category === c) &&
-    String(i.title || "").toLowerCase().includes(q)
-  );
+    (activeCat === "all" || i.category === activeCat) &&
+    (!q || String(i.title || "").toLowerCase().includes(q) || catLabel(i.category).toLowerCase().includes(q))
+  ).sort(byNewest);
 
-  // 2️⃣ SORT: TERBARU PALING ATAS
-  filtered.sort((a, b) => {
-    // pakai date (YYYY-MM-DD)
-    const da = (a.date || "").trim();
-    const db = (b.date || "").trim();
-    if (da && db && da !== db) return db.localeCompare(da);
-
-    // fallback: timestamp di nama file __<timestamp>.ext
-    const ta = Number((a.file || "").match(/__(\d+)\.[a-z0-9]+$/i)?.[1] || 0);
-    const tb = Number((b.file || "").match(/__(\d+)\.[a-z0-9]+$/i)?.[1] || 0);
-    if (ta !== tb) return tb - ta;
-
-    return (b.file || "").localeCompare(a.file || "");
-  });
-
-  // 3️⃣ hanya ambil 8 TERBARU
   const shown = filtered.slice(0, DISPLAY_LIMIT);
   currentGalleryItems = shown;
 
-  // count = total hasil (bukan yang ditampilkan)
-  document.getElementById("count").textContent = filtered.length + " item";
+  countEl.textContent = filtered.length
+    ? `Menampilkan ${shown.length} dari ${filtered.length} foto${activeCat !== "all" ? " · " + catLabel(activeCat) : ""}`
+    : "Tidak ada foto yang cocok.";
 
-  // 4️⃣ render
-  shown.forEach((i, itemIndex)=>{
-    const d = document.createElement("div");
-    d.className = "gcard";
-    d.innerHTML = `
-      <img loading="lazy" src="/${i.file}" alt="${escapeHtml(i.title || 'Dokumentasi')}">
-      <div class="meta">
-        <span class="badge">${escapeHtml(i.category || "-")}</span>
-        <span class="badge">${escapeHtml(i.date || "-")}</span>
-        <div class="title">${escapeHtml(i.title || "Untitled")}</div>
-      </div>
-    `;
-    d.onclick = ()=>openModal(itemIndex);
-    grid.appendChild(d);
-  });
-
-  // 5️⃣ tombol "Lihat selengkapnya"
-  if(btnMoreItems){
-    const showMore = filtered.length > DISPLAY_LIMIT;
-    btnMoreItems.style.display = showMore ? "inline-flex" : "none";
-    if(showMore){
-      buildMoreLink(c, document.getElementById("search").value);
-    }
+  if (!shown.length) {
+    grid.innerHTML = `<div class="empty"><b>Belum ketemu 🙂</b>Coba kata kunci lain atau pilih kategori “Semua”.</div>`;
+  } else {
+    grid.innerHTML = shown.map((i, idx) => `
+      <button type="button" class="gcard" data-idx="${idx}" aria-label="Lihat foto ${escapeHtml(i.title || "dokumentasi")}">
+        <div class="gthumb"><img loading="lazy" decoding="async" src="${escapeHtml(mediaUrl(i.file))}" alt="${escapeHtml(i.title || "Dokumentasi")}"></div>
+        <div class="gmeta">
+          <span class="tag">${escapeHtml(catLabel(i.category))}</span>
+          <h3>${escapeHtml(i.title || "Tanpa judul")}</h3>
+          <time datetime="${escapeHtml(i.date || "")}">${escapeHtml(fmtDate(i.date))}</time>
+        </div>
+      </button>`).join("");
+    $$(".gthumb img", grid).forEach(img => {
+      const done = () => img.classList.add("loaded");
+      if (img.complete && img.naturalWidth) done();
+      img.addEventListener("load", done);
+      img.addEventListener("error", () => img.parentElement.classList.add("broken"));
+    });
   }
+
+  const params = new URLSearchParams();
+  if (q) params.set("q", searchEl.value.trim());
+  moreBtn.href = "/gallery.html" + (params.toString() ? "?" + params : "") + (activeCat !== "all" ? "#" + encodeURIComponent(activeCat) : "");
+  moreBtn.style.display = filtered.length > DISPLAY_LIMIT || !filtered.length ? "" : "none";
+}
+grid.addEventListener("click", e => {
+  const card = e.target.closest(".gcard[data-idx]");
+  if (card) openModal(Number(card.dataset.idx));
+});
+let searchTimer;
+searchEl.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(render, 150); });
+
+function fillStats(){
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  const dates = DATA.map(x => x.date).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort();
+  const latest = dates.length ? dates[dates.length - 1] : "";
+  set("stMedia", DATA.length.toLocaleString("id-ID"));
+  set("fcCount", DATA.length.toLocaleString("id-ID"));
+  set("stCats", new Set(DATA.map(x => x.category).filter(Boolean)).size);
+  set("stLatest", latest ? fmtDate(latest) : "—");
+
+  const counts = {};
+  DATA.forEach(i => { counts[i.category] = (counts[i.category] || 0) + 1; });
+  $$("#services .service[data-cat]").forEach(s => {
+    const cats = (s.dataset.cat || "").split(",").filter(Boolean);
+    if (!cats.length) return;
+    const n = cats.reduce((sum, c) => sum + (counts[c] || 0), 0);
+    const best = cats.slice().sort((a, b) => (counts[b] || 0) - (counts[a] || 0))[0];
+    if (counts[best]) s.href = "/gallery.html#" + encodeURIComponent(best);
+    const c = $(".count", s);
+    if (c && n) c.textContent = n + " foto";
+  });
 }
 
-
-document.getElementById("search").addEventListener("input", render);
-catSel.addEventListener("change", render);
-
-// start
+async function initGallery(){
+  try {
+    const [cfg, manifest] = await Promise.all([fetchJSON("/gallery-config.json"), fetchJSON("/gallery-manifest.json")]);
+    DATA = Array.isArray(manifest.items) ? manifest.items.filter(i => i && i.file) : [];
+    buildChips(Array.isArray(cfg.categories) ? cfg.categories : []);
+    fillStats();
+    render();
+  } catch (err) {
+    console.error(err);
+    countEl.textContent = "";
+    grid.innerHTML = `<div class="empty"><b>Galeri belum bisa dimuat</b>Periksa koneksi internet lalu muat ulang halaman, atau <a href="/gallery.html" style="color:var(--brand);font-weight:700">buka halaman galeri</a>.</div>`;
+    moreBtn.style.display = "";
+  }
+}
 initGallery();
 
+/* ---------- Modal foto: zoom, geser, swipe, download ---------- */
+const modal = $("#modal"), stage = $("#modalInner"), layer = $("#modalZoomLayer"), mImg = $("#modalImg");
+const zOut = $("#modalZoomOut"), zIn = $("#modalZoomIn"), zReset = $("#modalZoomReset"), zVal = $("#modalZoomValue");
+const dlBtn = $("#modalDownload"), prevBtn = $("#modalPrev"), nextBtn = $("#modalNext"), caption = $("#modalCaption");
+const MIN_Z = .5, MAX_Z = 5, STEP_Z = .25;
+let idx = -1, scale = 1, panX = 0, panY = 0, lastFocus = null;
+let swipeX = 0, swipeY = 0, moved = false, lastTap = 0, lastTapX = 0, lastTapY = 0;
+let dragId = null, pinchDist = 0, pinchScale = 1;
+const pointers = new Map();
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-
-function escapeHtml(str){
-  return String(str).replace(/[&<>"']/g, m=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[m]));
+function viewport(){
+  const cs = getComputedStyle(stage);
+  return { w: stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
+           h: stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) };
 }
-
-/* ===== MODAL GALERI: FIT PENUH + ZOOM + PAN + SWIPE + DOWNLOAD ===== */
-let currentGalleryItems = [];
-let currentGalleryIndex = -1;
-
-const galleryModal = document.getElementById("modal");
-const galleryStage = document.getElementById("modalInner");
-const galleryZoomLayer = document.getElementById("modalZoomLayer");
-const galleryModalImg = document.getElementById("modalImg");
-const galleryZoomOut = document.getElementById("modalZoomOut");
-const galleryZoomIn = document.getElementById("modalZoomIn");
-const galleryZoomReset = document.getElementById("modalZoomReset");
-const galleryZoomValue = document.getElementById("modalZoomValue");
-const galleryDownload = document.getElementById("modalDownload");
-
-const GALLERY_MIN_ZOOM = .5;
-const GALLERY_MAX_ZOOM = 5;
-const GALLERY_ZOOM_STEP = .25;
-let galleryZoomScale = 1;
-let galleryPanX = 0;
-let galleryPanY = 0;
-let gallerySwipeStartX = 0;
-let gallerySwipeStartY = 0;
-let galleryGestureMoved = false;
-let galleryLastTapTime = 0;
-let galleryLastTapX = 0;
-let galleryLastTapY = 0;
-const galleryPointers = new Map();
-let galleryDragPointerId = null;
-let galleryPinchStartDistance = 0;
-let galleryPinchStartScale = 1;
-
-function galleryMediaUrl(file){
-  return String(file || "").startsWith("http") ? file : "./" + String(file || "").replace(/^\/+/, "");
-}
-
-function galleryClamp(value,min,max){
-  return Math.min(max,Math.max(min,value));
-}
-
-function galleryViewportSize(){
-  const styles=getComputedStyle(galleryStage);
-  return {
-    width:galleryStage.clientWidth-parseFloat(styles.paddingLeft)-parseFloat(styles.paddingRight),
-    height:galleryStage.clientHeight-parseFloat(styles.paddingTop)-parseFloat(styles.paddingBottom)
-  };
-}
-
-function galleryClampPan(){
-  if(!galleryModalImg.clientWidth || !galleryModalImg.clientHeight) return;
-  const viewport=galleryViewportSize();
-  const maxX=Math.max(0,(galleryModalImg.clientWidth*galleryZoomScale-viewport.width)/2);
-  const maxY=Math.max(0,(galleryModalImg.clientHeight*galleryZoomScale-viewport.height)/2);
-  galleryPanX=galleryClamp(galleryPanX,-maxX,maxX);
-  galleryPanY=galleryClamp(galleryPanY,-maxY,maxY);
-}
-
-function galleryApplyZoom(){
-  galleryClampPan();
-  galleryZoomLayer.style.transform=`translate3d(${galleryPanX}px,${galleryPanY}px,0) scale(${galleryZoomScale})`;
-  galleryZoomValue.textContent=`${Math.round(galleryZoomScale*100)}%`;
-  galleryZoomOut.disabled=galleryZoomScale<=GALLERY_MIN_ZOOM+.001;
-  galleryZoomIn.disabled=galleryZoomScale>=GALLERY_MAX_ZOOM-.001;
-  galleryModal.classList.toggle("zoomed",galleryZoomScale>1.001);
-}
-
-function gallerySetZoom(nextScale,clientX=null,clientY=null){
-  const oldScale=galleryZoomScale;
-  const next=galleryClamp(nextScale,GALLERY_MIN_ZOOM,GALLERY_MAX_ZOOM);
-  if(clientX!==null && clientY!==null && oldScale>0){
-    const rect=galleryStage.getBoundingClientRect();
-    const cursorX=clientX-(rect.left+rect.width/2);
-    const cursorY=clientY-(rect.top+rect.height/2);
-    const ratio=next/oldScale;
-    galleryPanX=cursorX-(cursorX-galleryPanX)*ratio;
-    galleryPanY=cursorY-(cursorY-galleryPanY)*ratio;
+function applyZoom(){
+  if (mImg.clientWidth && mImg.clientHeight) {
+    const v = viewport();
+    const mx = Math.max(0, (mImg.clientWidth * scale - v.w) / 2);
+    const my = Math.max(0, (mImg.clientHeight * scale - v.h) / 2);
+    panX = clamp(panX, -mx, mx); panY = clamp(panY, -my, my);
   }
-  galleryZoomScale=next;
-  if(Math.abs(galleryZoomScale-1)<.001){
-    galleryPanX=0;
-    galleryPanY=0;
+  layer.style.transform = `translate3d(${panX}px,${panY}px,0) scale(${scale})`;
+  zVal.textContent = Math.round(scale * 100) + "%";
+  zOut.disabled = scale <= MIN_Z + .001;
+  zIn.disabled = scale >= MAX_Z - .001;
+  modal.classList.toggle("zoomed", scale > 1.001);
+}
+function setZoom(next, cx = null, cy = null){
+  const old = scale;
+  next = clamp(next, MIN_Z, MAX_Z);
+  if (cx !== null && cy !== null) {
+    const r = stage.getBoundingClientRect();
+    const px = cx - (r.left + r.width / 2), py = cy - (r.top + r.height / 2), k = next / old;
+    panX = px - (px - panX) * k; panY = py - (py - panY) * k;
   }
-  galleryApplyZoom();
+  scale = next;
+  if (Math.abs(scale - 1) < .001) { panX = 0; panY = 0; }
+  applyZoom();
 }
+function resetZoom(){ scale = 1; panX = 0; panY = 0; applyZoom(); }
+const toggleZoom = (x, y) => setZoom(scale > 1.001 ? 1 : 2.5, x, y);
 
-function galleryResetZoom(){
-  galleryZoomScale=1;
-  galleryPanX=0;
-  galleryPanY=0;
-  galleryApplyZoom();
+function updateModal(){
+  const item = currentGalleryItems[idx];
+  if (!item) return;
+  resetZoom();
+  mImg.src = mediaUrl(item.file);
+  mImg.alt = item.title || "Preview dokumentasi";
+  caption.innerHTML = `${escapeHtml(item.title || "Tanpa judul")}<small>${idx + 1} / ${currentGalleryItems.length} · ${escapeHtml(catLabel(item.category))}${item.date ? " · " + escapeHtml(fmtDate(item.date)) : ""}</small>`;
+  const single = currentGalleryItems.length <= 1;
+  prevBtn.disabled = single; nextBtn.disabled = single;
+  if (!single) [-1, 1].forEach(s => {
+    const n = currentGalleryItems[(idx + s + currentGalleryItems.length) % currentGalleryItems.length];
+    new Image().src = mediaUrl(n.file);
+  });
 }
-
-function galleryToggleZoom(clientX,clientY){
-  gallerySetZoom(galleryZoomScale>1.001 ? 1 : 2.5,clientX,clientY);
-}
-
-function galleryPointerDistance(){
-  const points=[...galleryPointers.values()];
-  if(points.length<2) return 0;
-  return Math.hypot(points[0].x-points[1].x,points[0].y-points[1].y);
-}
-
-function updateGalleryModal(){
-  const item=currentGalleryItems[currentGalleryIndex];
-  if(!item) return;
-
-  galleryResetZoom();
-  galleryModalImg.src=galleryMediaUrl(item.file);
-  galleryModalImg.alt=item.title || "Preview dokumentasi";
-  document.getElementById("modalCaption").textContent=
-    `${currentGalleryIndex+1} / ${currentGalleryItems.length} • ${item.title || "Untitled"}`;
-
-  const onlyOne=currentGalleryItems.length<=1;
-  document.getElementById("modalPrev").disabled=onlyOne;
-  document.getElementById("modalNext").disabled=onlyOne;
-
-  if(!onlyOne){
-    const prev=currentGalleryItems[(currentGalleryIndex-1+currentGalleryItems.length)%currentGalleryItems.length];
-    const next=currentGalleryItems[(currentGalleryIndex+1)%currentGalleryItems.length];
-    [prev,next].forEach(entry=>{
-      const preload=new Image();
-      preload.src=galleryMediaUrl(entry.file);
-    });
-  }
-}
-
-function openModal(index){
-  currentGalleryIndex=index;
-  updateGalleryModal();
-  galleryModal.classList.add("open");
+function openModal(i){
+  lastFocus = document.activeElement;
+  idx = i; updateModal();
+  modal.classList.add("open");
   document.body.classList.add("modal-open");
-  document.getElementById("modalClose").focus();
+  $("#modalClose").focus();
 }
-
 function closeModal(){
-  galleryModal.classList.remove("open","zoomed","dragging");
+  if (!modal.classList.contains("open")) return;
+  modal.classList.remove("open", "zoomed", "dragging");
   document.body.classList.remove("modal-open");
-  galleryModalImg.removeAttribute("src");
-  galleryPointers.clear();
-  currentGalleryIndex=-1;
-  galleryResetZoom();
+  mImg.removeAttribute("src");
+  pointers.clear(); idx = -1; resetZoom();
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+function go(step){
+  if (currentGalleryItems.length <= 1 || idx < 0) return;
+  idx = (idx + step + currentGalleryItems.length) % currentGalleryItems.length;
+  updateModal();
+}
+async function download(){
+  const item = currentGalleryItems[idx];
+  if (!item) return;
+  const url = mediaUrl(item.file);
+  const name = decodeURIComponent(String(item.file).split("/").pop().split("?")[0]) || "dokumentasi";
+  dlBtn.disabled = true;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const blobUrl = URL.createObjectURL(await res.blob());
+    const a = Object.assign(document.createElement("a"), { href:blobUrl, download:name });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+  } catch (err) {
+    console.warn("Download langsung gagal, membuka file asli.", err);
+    Object.assign(document.createElement("a"), { href:url, download:name, target:"_blank", rel:"noopener" }).click();
+  } finally { dlBtn.disabled = false; }
 }
 
-function showGalleryRelative(step){
-  if(currentGalleryItems.length<=1 || currentGalleryIndex<0) return;
-  currentGalleryIndex=(currentGalleryIndex+step+currentGalleryItems.length)%currentGalleryItems.length;
-  updateGalleryModal();
-}
-
-async function downloadGalleryCurrent(){
-  const item=currentGalleryItems[currentGalleryIndex];
-  if(!item) return;
-  const url=galleryMediaUrl(item.file);
-  const filename=decodeURIComponent(String(item.file).split("/").pop().split("?")[0]) || "dokumentasi";
-  galleryDownload.disabled=true;
-  try{
-    const response=await fetch(url);
-    if(!response.ok) throw new Error(`HTTP ${response.status}`);
-    const blobUrl=URL.createObjectURL(await response.blob());
-    const link=document.createElement("a");
-    link.href=blobUrl;
-    link.download=filename;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(()=>URL.revokeObjectURL(blobUrl),1500);
-  }catch(error){
-    console.warn("Download langsung gagal, membuka file asli.",error);
-    const link=document.createElement("a");
-    link.href=url;
-    link.download=filename;
-    link.target="_blank";
-    link.rel="noopener";
-    link.click();
-  }finally{
-    galleryDownload.disabled=false;
-  }
-}
-
-document.getElementById("modalClose").addEventListener("click",closeModal);
-document.getElementById("modalPrev").addEventListener("click",()=>showGalleryRelative(-1));
-document.getElementById("modalNext").addEventListener("click",()=>showGalleryRelative(1));
-galleryZoomOut.addEventListener("click",()=>gallerySetZoom(galleryZoomScale-GALLERY_ZOOM_STEP));
-galleryZoomIn.addEventListener("click",()=>gallerySetZoom(galleryZoomScale+GALLERY_ZOOM_STEP));
-galleryZoomReset.addEventListener("click",galleryResetZoom);
-galleryDownload.addEventListener("click",downloadGalleryCurrent);
-galleryModalImg.addEventListener("load",galleryApplyZoom);
-galleryModalImg.addEventListener("dblclick",e=>{
+$("#modalClose").addEventListener("click", closeModal);
+prevBtn.addEventListener("click", () => go(-1));
+nextBtn.addEventListener("click", () => go(1));
+zOut.addEventListener("click", () => setZoom(scale - STEP_Z));
+zIn.addEventListener("click", () => setZoom(scale + STEP_Z));
+zReset.addEventListener("click", resetZoom);
+dlBtn.addEventListener("click", download);
+mImg.addEventListener("load", applyZoom);
+mImg.addEventListener("dblclick", e => { e.preventDefault(); toggleZoom(e.clientX, e.clientY); });
+document.addEventListener("keydown", e => {
+  if (!modal.classList.contains("open")) return;
+  if (e.key === "Escape") closeModal();
+  else if (e.key === "ArrowLeft" && scale <= 1.001) go(-1);
+  else if (e.key === "ArrowRight" && scale <= 1.001) go(1);
+  else if (e.key === "+" || e.key === "=") setZoom(scale + STEP_Z);
+  else if (e.key === "-") setZoom(scale - STEP_Z);
+  else if (e.key === "0") resetZoom();
+});
+/* klik area kosong (bukan foto) = tutup */
+stage.addEventListener("click", e => { if (e.target === stage && !moved && scale <= 1.001) closeModal(); });
+stage.addEventListener("wheel", e => {
+  if (!modal.classList.contains("open")) return;
   e.preventDefault();
-  galleryToggleZoom(e.clientX,e.clientY);
-});
+  setZoom(scale + (e.deltaY < 0 ? STEP_Z : -STEP_Z), e.clientX, e.clientY);
+}, { passive:false });
 
-document.addEventListener("keydown",e=>{
-  if(!galleryModal.classList.contains("open")) return;
-  if(e.key==="Escape") closeModal();
-  if(e.key==="ArrowLeft" && galleryZoomScale<=1.001) showGalleryRelative(-1);
-  if(e.key==="ArrowRight" && galleryZoomScale<=1.001) showGalleryRelative(1);
-  if(e.key==="+" || e.key==="=") gallerySetZoom(galleryZoomScale+GALLERY_ZOOM_STEP);
-  if(e.key==="-") gallerySetZoom(galleryZoomScale-GALLERY_ZOOM_STEP);
-  if(e.key==="0") galleryResetZoom();
-});
-
-galleryModal.addEventListener("click",e=>{
-  if(e.target===galleryModal && !galleryGestureMoved) closeModal();
-});
-
-galleryStage.addEventListener("wheel",e=>{
-  if(!galleryModal.classList.contains("open")) return;
-  e.preventDefault();
-  gallerySetZoom(galleryZoomScale+(e.deltaY<0 ? GALLERY_ZOOM_STEP : -GALLERY_ZOOM_STEP),e.clientX,e.clientY);
-},{passive:false});
-
-galleryStage.addEventListener("pointerdown",e=>{
-  if(e.button!==undefined && e.button!==0) return;
-  galleryStage.setPointerCapture?.(e.pointerId);
-  galleryPointers.set(e.pointerId,{x:e.clientX,y:e.clientY,type:e.pointerType});
-  galleryGestureMoved=false;
-
-  if(galleryPointers.size===1){
-    galleryDragPointerId=e.pointerId;
-    gallerySwipeStartX=e.clientX;
-    gallerySwipeStartY=e.clientY;
-    if(galleryZoomScale>1.001) galleryModal.classList.add("dragging");
-  }else if(galleryPointers.size===2){
-    galleryPinchStartDistance=galleryPointerDistance();
-    galleryPinchStartScale=galleryZoomScale;
-    galleryModal.classList.add("dragging");
+const dist = () => { const p = [...pointers.values()]; return p.length < 2 ? 0 : Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); };
+stage.addEventListener("pointerdown", e => {
+  if (e.button !== undefined && e.button !== 0) return;
+  pointers.set(e.pointerId, { x:e.clientX, y:e.clientY });
+  moved = false;
+  if (pointers.size === 1) {
+    dragId = e.pointerId; swipeX = e.clientX; swipeY = e.clientY;
+    if (scale > 1.001) { modal.classList.add("dragging"); stage.setPointerCapture?.(e.pointerId); }
+  } else if (pointers.size === 2) {
+    pinchDist = dist(); pinchScale = scale; modal.classList.add("dragging");
   }
 });
-
-galleryStage.addEventListener("pointermove",e=>{
-  if(!galleryPointers.has(e.pointerId)) return;
-  const previous=galleryPointers.get(e.pointerId);
-  galleryPointers.set(e.pointerId,{x:e.clientX,y:e.clientY,type:e.pointerType});
-
-  if(galleryPointers.size>=2){
-    const distance=galleryPointerDistance();
-    if(galleryPinchStartDistance>0) gallerySetZoom(galleryPinchStartScale*distance/galleryPinchStartDistance);
-    galleryGestureMoved=true;
-    return;
+stage.addEventListener("pointermove", e => {
+  if (!pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId);
+  pointers.set(e.pointerId, { x:e.clientX, y:e.clientY });
+  if (pointers.size >= 2) {
+    if (pinchDist > 0) setZoom(pinchScale * dist() / pinchDist);
+    moved = true; return;
   }
-
-  if(e.pointerId===galleryDragPointerId && galleryZoomScale>1.001){
-    galleryPanX+=e.clientX-previous.x;
-    galleryPanY+=e.clientY-previous.y;
-    if(Math.abs(e.clientX-gallerySwipeStartX)>4 || Math.abs(e.clientY-gallerySwipeStartY)>4) galleryGestureMoved=true;
-    galleryApplyZoom();
+  if (Math.abs(e.clientX - swipeX) > 6 || Math.abs(e.clientY - swipeY) > 6) moved = true;
+  if (e.pointerId === dragId && scale > 1.001) {
+    panX += e.clientX - prev.x; panY += e.clientY - prev.y; applyZoom();
   }
 });
-
-function finishGalleryPointer(e){
-  if(!galleryPointers.has(e.pointerId)) return;
-  const point=galleryPointers.get(e.pointerId);
-  galleryPointers.delete(e.pointerId);
-
-  if(galleryPointers.size<2) galleryPinchStartDistance=0;
-  if(galleryPointers.size===0){
-    galleryModal.classList.remove("dragging");
-    const dx=point.x-gallerySwipeStartX;
-    const dy=point.y-gallerySwipeStartY;
-
-    if(galleryZoomScale<=1.001 && !galleryGestureMoved && e.pointerType==="touch"){
-      const now=Date.now();
-      if(now-galleryLastTapTime<320 && Math.hypot(point.x-galleryLastTapX,point.y-galleryLastTapY)<36){
-        galleryToggleZoom(point.x,point.y);
-        galleryLastTapTime=0;
-      }else{
-        galleryLastTapTime=now;
-        galleryLastTapX=point.x;
-        galleryLastTapY=point.y;
-      }
-    }else if(galleryZoomScale<=1.001 && Math.abs(dx)>=50 && Math.abs(dx)>Math.abs(dy)){
-      showGalleryRelative(dx<0 ? 1 : -1);
+function endPointer(e){
+  if (!pointers.has(e.pointerId)) return;
+  const p = pointers.get(e.pointerId);
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) pinchDist = 0;
+  if (pointers.size === 0) {
+    modal.classList.remove("dragging");
+    const dx = p.x - swipeX, dy = p.y - swipeY;
+    if (scale <= 1.001 && Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy)) {
+      go(dx < 0 ? 1 : -1);
+    } else if (scale <= 1.001 && !moved && e.pointerType === "touch" && e.target === mImg) {
+      const now = Date.now();
+      if (now - lastTap < 320 && Math.hypot(p.x - lastTapX, p.y - lastTapY) < 36) { toggleZoom(p.x, p.y); lastTap = 0; }
+      else { lastTap = now; lastTapX = p.x; lastTapY = p.y; }
     }
-
-    galleryDragPointerId=null;
-    setTimeout(()=>{galleryGestureMoved=false;},0);
-  }else{
-    const remaining=[...galleryPointers.entries()][0];
-    galleryDragPointerId=remaining[0];
-    gallerySwipeStartX=remaining[1].x;
-    gallerySwipeStartY=remaining[1].y;
+    dragId = null;
+    setTimeout(() => { moved = false; }, 0);
+  } else {
+    const [id, pt] = [...pointers.entries()][0];
+    dragId = id; swipeX = pt.x; swipeY = pt.y;
   }
 }
+stage.addEventListener("pointerup", endPointer);
+stage.addEventListener("pointercancel", endPointer);
+addEventListener("resize", () => { if (modal.classList.contains("open")) applyZoom(); });
 
-galleryStage.addEventListener("pointerup",finishGalleryPointer);
-galleryStage.addEventListener("pointercancel",finishGalleryPointer);
-window.addEventListener("resize",galleryApplyZoom);
-
-/* ===== CONTACT -> WhatsApp template ===== */
-const WA_NUMBER = "6281240428118";
-
-document.getElementById("btnReset").addEventListener("click", ()=>{
-  document.getElementById("contactForm").reset();
-  document.getElementById("formNote").textContent="";
-});
-
-document.getElementById("contactForm").addEventListener("submit", (e)=>{
+/* ---------- Form kontak → WhatsApp ---------- */
+const form = $("#contactForm"), note = $("#formNote");
+form.addEventListener("submit", e => {
   e.preventDefault();
-  const nama = document.getElementById("nama").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const subjek = document.getElementById("subjek").value.trim();
-  const pesan = document.getElementById("pesan").value.trim();
-
-  if(!nama || !email || !subjek || !pesan){
-    document.getElementById("formNote").textContent = "Lengkapi semua field dulu ya 🙂";
+  const nama = $("#nama"), pesan = $("#pesan");
+  let ok = true;
+  [nama, pesan].forEach(f => { const bad = !f.value.trim(); f.setAttribute("aria-invalid", String(bad)); if (bad) ok = false; });
+  if (!ok) {
+    note.className = "form-note err";
+    note.textContent = "Mohon isi nama dan pesan terlebih dahulu.";
+    (nama.value.trim() ? pesan : nama).focus();
     return;
   }
-
-  const text =
-`[KONTAK WEBSITE]
-Nama: ${nama}
-Email: ${email}
-Subjek: ${subjek}
-
-Pesan:
-${pesan}`;
-
+  const lokasi = $("#lokasi").value.trim();
+  const text = `Halo STARPRINT, saya ${nama.value.trim()}.\n\nKebutuhan: ${$("#layanan").value}` +
+    (lokasi ? `\nLokasi: ${lokasi}` : "") + `\n\n${pesan.value.trim()}`;
   const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
-  window.open(url, "_blank", "noopener,noreferrer");
-  document.getElementById("formNote").textContent = "Membuka WhatsApp…";
+  Object.assign(document.createElement("a"), { href:url, target:"_blank", rel:"noopener" }).click();
+  note.className = "form-note ok";
+  note.textContent = "WhatsApp sedang dibuka… tinggal tekan kirim di sana.";
 });
+form.addEventListener("reset", () => {
+  note.textContent = ""; note.className = "form-note";
+  $$("[aria-invalid]", form).forEach(f => f.removeAttribute("aria-invalid"));
+});
+$$("#nama,#pesan").forEach(f => f.addEventListener("input", () => f.removeAttribute("aria-invalid")));
 
-/* ===== misc ===== */
-document.getElementById("year").textContent = new Date().getFullYear();
-
-  /* ===== GLOBAL REVEAL SETUP ===== */
-function markRevealElements(){
-  const selectors = [
-    "h1","h2","h3","p",
-    ".section-title",
-    ".stat",".service",".gcard",
-    ".timeline",".progress",
-    ".qa",".panel",".tile",
-    ".badges",".badge"
-  ];
-
-  const nodes = document.querySelectorAll(selectors.join(","));
-  nodes.forEach(el=>{
-    // jangan animasiin nav/menu/button/form input
-    if (el.closest(".navbar") || el.closest("button") || el.matches("button")) return;
-    if (el.closest("form") && (el.matches("input,textarea,select,label"))) return;
-    if (el.id === "drawer" || el.closest("#drawer")) return;
-
-    // jangan double set
-    el.classList.add("reveal");
-  });
-}
-
-markRevealElements();
-
-const revealObs = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.classList.add("in");
-      revealObs.unobserve(e.target);
-    }
-  });
-},{threshold:0.18, rootMargin:"0px 0px -8% 0px"});
-
-document.querySelectorAll(".reveal").forEach(el=>revealObs.observe(el));
-
-
-  /* ===== TIMELINE SCROLL ANIMATION + BAR PROGRESS ===== */
-const alurSection = document.getElementById("alur");
-const alurLine = document.getElementById("alurLine");
-const alurItems = alurSection
-  ? Array.from(alurSection.querySelectorAll(".titem"))
-  : [];
-const vFill = document.getElementById("vFill");
-
-if (alurSection && alurLine && vFill) {
-  const alurObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-
-      const total = alurItems.length;
-      vFill.style.height = "0%";
-
-      alurItems.forEach((item, index) => {
-        setTimeout(() => {
-          item.classList.add("in");
-
-          // naikkan bar sesuai step
-          const percent = Math.round(((index + 1) / total) * 100);
-          vFill.style.height = percent + "%";
-
-        }, 200 + index * 220);
-      });
-
-      alurObserver.unobserve(alurSection);
-    });
-  }, {
-    threshold: 0.3,
-    rootMargin: "0px 0px -10% 0px"
-  });
-
-  alurObserver.observe(alurSection);
-}
-
-const previewBoxes = document.querySelectorAll(".preview .box");
-
-const boxObserver = new IntersectionObserver((entries)=>{
-  entries.forEach(entry=>{
-    if(!entry.isIntersecting) return;
-
-    previewBoxes.forEach((box, i)=>{
-      setTimeout(()=>{
-        box.classList.add("in");
-      }, i * 180); // delay berurutan
-    });
-
-    boxObserver.disconnect(); // jalan sekali aja
-  });
-},{ threshold:0.4 });
-
-const previewCard = document.querySelector(".preview");
-if(previewCard) boxObserver.observe(previewCard);
-
-
-  /// baruuu
-  (() => {
-  const preview = document.querySelector(".preview");
-  const boxes = Array.from(document.querySelectorAll(".preview .box"));
-  if (!preview || boxes.length === 0) return;
-
-  const STEP_DELAY = 100; // 3x lebih lambat dari 180ms
-  let timers = [];
-
-  function clearTimers() {
-    timers.forEach(t => clearTimeout(t));
-    timers = [];
-  }
-
-  function playIn() {
-    clearTimers();
-    boxes.forEach((box, i) => {
-      // reset dulu biar replay selalu konsisten
-      box.classList.remove("in");
-      timers.push(setTimeout(() => box.classList.add("in"), i * STEP_DELAY));
-    });
-  }
-
-  function resetOut() {
-    clearTimers();
-    // hapus class saat keluar viewport -> nanti masuk lagi akan replay
-    boxes.forEach(box => box.classList.remove("in"));
-  }
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) playIn();
-      else resetOut();
-    });
-  }, {
-    threshold: 0.35,
-    rootMargin: "0px 0px -10% 0px"
-  });
-
-  io.observe(preview);
+$("#year").textContent = new Date().getFullYear();
 })();
 </script>
-
-<script src="/assets/motion.js" defer></script></body>
+</body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
