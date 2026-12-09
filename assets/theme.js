@@ -1,13 +1,18 @@
 /* STARPRINT — pengatur tema terang/gelap.
    Dimuat di <head> (tanpa defer) supaya tidak ada kedipan warna saat halaman dibuka.
-   Mode: "auto" (ikut sistem HP/laptop), "light", atau "dark". */
+   Mode tersimpan: "auto" (ikut sistem), "light", atau "dark".
+   Tema awal per halaman bisa diatur lewat atribut <html data-theme-default="dark">
+   (dipakai di beranda). Tanpa atribut itu, awalnya "auto".
+   Tombol [data-theme-toggle] berganti gelap ↔ terang. */
 (function () {
   var KEY = 'starprint.theme';
   var root = document.documentElement;
   var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var DEFAULT = root.getAttribute('data-theme-default') || 'auto';
+  var COLORS = { dark: '#0f0f10', light: '#f3f3f1' };
 
   function stored() {
-    try { return localStorage.getItem(KEY) || 'auto'; } catch (e) { return 'auto'; }
+    try { return localStorage.getItem(KEY) || DEFAULT; } catch (e) { return DEFAULT; }
   }
   function resolve(mode) {
     if (mode === 'light' || mode === 'dark') return mode;
@@ -19,7 +24,7 @@
     root.setAttribute('data-theme-mode', mode);
     root.style.colorScheme = theme;
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a1824' : '#f6f8fb');
+    if (meta) meta.setAttribute('content', COLORS[theme]);
     var label = mode === 'auto' ? 'Tema: otomatis' : (mode === 'dark' ? 'Tema: gelap' : 'Tema: terang');
     var btns = document.querySelectorAll('[data-theme-toggle]');
     for (var i = 0; i < btns.length; i++) {
@@ -29,8 +34,8 @@
     }
   }
   function next(mode) {
-    // urutan: otomatis → terang → gelap → otomatis
-    return mode === 'auto' ? 'light' : (mode === 'light' ? 'dark' : 'auto');
+    // gelap ↔ terang (dari "auto" pindah ke kebalikan tampilan sekarang)
+    return resolve(mode) === 'dark' ? 'light' : 'dark';
   }
 
   apply(stored());
@@ -46,7 +51,9 @@
     if (!btn) return;
     var mode = next(stored());
     try { localStorage.setItem(KEY, mode); } catch (err) {}
+    root.classList.add('theme-switching');
     apply(mode);
+    setTimeout(function () { root.classList.remove('theme-switching'); }, 450);
   });
 
   document.addEventListener('DOMContentLoaded', function () { apply(stored()); });
