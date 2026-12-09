@@ -23,6 +23,7 @@ const SESSION = (Deno.env.get("ODOO_SESSION") || "").replace(/^session_id=/, "")
 const DB = Deno.env.get("ODOO_DB") || "";
 const LOGIN = Deno.env.get("ODOO_LOGIN") || "";
 const API_KEY = Deno.env.get("ODOO_API_KEY") || "";
+const VERSION = "2026-12-09d";
 const PASSWORD = Deno.env.get("LAPORAN_PASSWORD") || "";
 const SB_URL = Deno.env.get("SUPABASE_URL") || "";
 const SB_KEY = Deno.env.get("SUPABASE_ANON_KEY") || Deno.env.get("STARPRINT_PUBLISHABLE_KEY") ||
@@ -55,8 +56,8 @@ async function sameText(a: string, b: string) {
   for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
   return diff === 0;
 }
-async function requireAccess(req: Request) {
-  const pw = req.headers.get("x-access-password");
+async function requireAccess(req: Request, bodyPw = "") {
+  const pw = req.headers.get("x-access-password") || bodyPw;
   if (pw) {
     if (!PASSWORD) throw new HttpError(500, "Secret LAPORAN_PASSWORD belum diisi di Supabase.", "config");
     if (await sameText(pw, PASSWORD)) return;
@@ -245,10 +246,36 @@ async function loadTask(id: number) {
     notes = msgs.filter((m: any) => m.body && String(m.body).replace(/<[^>]*>/g, "").trim())
       .map((m: any) => ({ author: m2o(m.author_id)?.name || "-", date: m.date, body: m.body }));
   } catch { /* hak akses pesan bisa berbeda; abaikan */ }
+  // data Sales Order & pelanggan (untuk isi otomatis surat garansi)
+  const soId = Array.isArray(t.sale_order_id) ? t.sale_order_id[0] : null;
+  let order: any = null;
+  if (soId) {
+    try {
+      const [so] = await searchRead("sale.order", [["id", "=", soId]],
+        ["name", "partner_id", "date_order", "commitment_date", "client_order_ref"], { limit: 1 });
+      const lines = await searchRead("sale.order.line", [["order_id", "=", soId], ["display_type", "=", false]],
+        ["name", "product_uom_qty", "product_id"], { order: "sequence asc, id asc", limit: 60 });
+      order = {
+        name: so?.name || null, partner: m2o(so?.partner_id)?.name || null, partnerId: m2o(so?.partner_id)?.id || null,
+        date: so?.date_order || null, commitment: so?.commitment_date || null, ref: so?.client_order_ref || null,
+        lines: lines.map((l: any) => ({ name: String(l.name || m2o(l.product_id)?.name || "").trim(), qty: l.product_uom_qty || null })),
+      };
+    } catch { /* modul Sales bisa tidak terpasang / tidak ada akses */ }
+  }
+  let partnerInfo: any = null;
+  const partnerId = order?.partnerId || (Array.isArray(t.partner_id) ? t.partner_id[0] : null);
+  if (partnerId) {
+    try {
+      const [pt] = await searchRead("res.partner", [["id", "=", partnerId]], ["display_name", "phone", "mobile"], { limit: 1 });
+      partnerInfo = pt || null;
+    } catch { /* abaikan */ }
+  }
   return {
     ok: true,
     task: {
       id: t.id, name: t.name, description: t.description || "",
+      order, partnerPhone: t.partner_phone || partnerInfo?.mobile || partnerInfo?.phone || null,
+      partnerFull: partnerInfo?.display_name || order?.partner || null,
       stage: m2o(t.stage_id)?.name || null, deadline: t.date_deadline || null,
       users: (t.user_ids || []).map((u: number) => users.get(u) || `User ${u}`),
       tags: (t.tag_ids || []).map((g: number) => tags.get(g)).filter(Boolean),
@@ -264,9 +291,20 @@ async function loadTask(id: number) {
 Deno.serve(async (req) => {
   const headers = { ...cors(req.headers.get("origin")), "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
   if (req.method === "OPTIONS") return new Response("ok", { headers });
+  const url = new URL(req.url);
+  // cek cepat dari browser: .../functions/v1/odoo-tasks?ping=1
+  if (url.searchParams.has("ping")) {
+    return new Response(JSON.stringify({
+      ok: true, pong: true, version: VERSION,
+      config: { ODOO_URL: !!ODOO_URL, ODOO_SESSION: !!SESSION, ODOO_API_KEY: !!(API_KEY && DB && LOGIN), LAPORAN_PASSWORD: !!PASSWORD },
+    }), { headers });
+  }
   try {
-    await requireAccess(req);
-    const taskId = Number(new URL(req.url).searchParams.get("task") || 0);
+    // permintaan dari halaman dikirim sebagai POST teks biasa (tanpa preflight CORS)
+    let input: any = {};
+    if (req.method === "POST") { try { input = JSON.parse(await req.text() || "{}"); } catch { input = {}; } }
+    await requireAccess(req, typeof input.password === "string" ? input.password : "");
+    const taskId = Number(input.task || url.searchParams.get("task") || 0);
     const body = taskId > 0 ? await loadTask(Math.floor(taskId)) : await loadBoard();
     return new Response(JSON.stringify(body), { headers });
   } catch (e) {

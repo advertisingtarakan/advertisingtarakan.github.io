@@ -85,6 +85,67 @@ async function finalize(print){if(savedRecord){renderRecord(savedRecord);if(prin
 let issuing=false;async function issue(print){if(issuing)return;issuing=true;$('printBtn').disabled=true;$('saveOnly').disabled=true;$('resetBtn').disabled=true;try{await finalize(print)}catch(e){setStatus('status',e.message)}finally{issuing=false;$('printBtn').disabled=false;$('saveOnly').disabled=false;$('resetBtn').disabled=false}}
 $('printBtn').onclick=()=>issue(true);$('saveOnly').onclick=()=>issue(false);$('reprint').onclick=()=>window.print();$('downloadLetter').onclick=()=>{if(!savedRecord)return;renderRecord(savedRecord);let doc=document.implementation.createHTMLDocument('Surat Garansi');doc.documentElement.lang='id';let meta=doc.createElement('meta');meta.setAttribute('charset','utf-8');doc.head.prepend(meta);document.querySelectorAll('head style').forEach(x=>doc.head.append(x.cloneNode(true)));let main=doc.createElement('main');main.className='shell';main.style.display='block';main.append($('letter').cloneNode(true));doc.body.append(main);let u=URL.createObjectURL(new Blob(['<!doctype html>'+doc.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));let a=el('a');a.href=u;a.download='Surat-Garansi-'+savedRecord.invoice.replace(/[^a-z0-9_-]/gi,'_')+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $('nextSequence').value=readSequence();renderProducts();renderSettings();loadCompany();update();
+
+/* ===== Isi otomatis dari Laporan Produksi (Odoo) ===== */
+(function(){
+if(document.body.dataset.mode!=='generator'||new URLSearchParams(location.search).get('arsip'))return;
+const KEY='starprint.garansi.prefill';let d=null;
+try{d=JSON.parse(localStorage.getItem(KEY)||'null');localStorage.removeItem(KEY)}catch(e){d=null}
+if(!d||Date.now()-(d.at||0)>30*60*1000)return;
+const low=s=>String(s||'').toLowerCase();
+const byName=n=>catalog.find(p=>low(p.name)===low(n));
+function guess(text){
+  const t=low(text).replace(/\s+/g,' ');const out=[];
+  const add=n=>{const p=byName(n);if(p&&!out.includes(p.id))out.push(p.id)};
+  const has=(...k)=>k.some(x=>t.includes(x));
+  // produk katalog yang namanya tertulis persis
+  catalog.forEach(p=>{if(p.name.length>4&&t.includes(low(p.name)))add(p.name)});
+  if(has('neonbox','neon box','neon-box')){if(has('backlite','back lite','flexi'))add('Neonbox Backlite');else add('Neonbox Akrilik')}
+  if(has('neonflex','neon flex'))add('Neonflex');
+  if(has('huruf timbul','letter sign','huruf 3d','huruf akrilik','huruf stainless','huruf galvanis')){if(has(' led','nyala','lampu','timbul led'))add('Huruf Timbul LED');else add('Huruf Timbul Non-LED')}
+  if(has('running text'))add('LED Running Text');
+  if(has('videotron'))add('Videotron');
+  if(has('totem','pylon'))add('Totem / Pylon Sign');
+  if(has('led strip'))add('LED Strip');
+  if(has('lampu sorot','sorot'))add('Lampu Sorot Advertising');
+  if(has('papan nama akrilik'))add('Papan Nama Akrilik');else if(has('plang','papan nama'))add('Plang Nama');
+  if(has('billboard','baliho'))add('Billboard');
+  if(has('rambu')){if(has('k3','safety'))add('Rambu K3 / Safety Sign');else if(has('petunjuk','arah'))add('Rambu Petunjuk Arah');else add('Rambu Lalu Lintas')}
+  if(has('safety sign'))add('Rambu K3 / Safety Sign');
+  if(has('standing')){if(has('menu','display'))add('Standing Menu / Display');else if(has('akrilik'))add('Standing Akrilik');else add('Standing Sign')}
+  if(has('acp'))add('ACP Cladding');
+  if(has('wallpaper'))add('Wallpaper Dinding');
+  if(has('sandblast'))add('Stiker Sandblast');
+  if(has('scotlite','reflektif','reflective'))add('Stiker Reflektif');
+  if(has('one way','oneway','sticker kaca','stiker kaca','kaca film'))add('Stiker Branding Kaca');
+  if(has('mobil','kendaraan','motor','truk','gerobak'))add('Stiker Branding Kendaraan');
+  if(has('roll banner','x-banner','x banner','xbanner','roll up'))add('Roll Banner / X-Banner');else if(has('spanduk','banner'))add('Spanduk / Banner');
+  return out;
+}
+if(d.invoice)$('invoice').value=d.invoice;
+if(d.contact)$('contact').value=d.contact;
+if(d.phone)$('phone').value=d.phone;
+if(d.finished&&parseDate(d.finished))$('finished').value=d.finished;
+const ids=guess(d.productText||'');
+if(ids.length){selected=ids;renderProducts()}
+update();
+const todo=[];
+const mark=(id,label)=>{const x=$(id);x.classList.add('needs');x.addEventListener('input',()=>x.classList.remove('needs'),{once:true});todo.push(label)};
+if(!$('invoice').value.trim())mark('invoice','Kode nota (No. SO tidak ditemukan)');
+if(!$('contact').value.trim())mark('contact','Kontak order / nama pelanggan');
+if(!$('phone').value.trim())mark('phone','Nomor HP customer');
+if(d.finishedGuess)mark('finished','Tanggal selesai (sementara diisi hari ini)');
+if(!ids.length)todo.push('Produk advertising (belum bisa ditebak, pilih manual)');
+else todo.push('Cek produk hasil tebakan: '+ids.map(id=>catalog.find(p=>p.id===id).name).join(', '));
+todo.push('Paket garansi & link dokumentasi (opsional)');
+const note=el('div');note.className='odoo-note';note.setAttribute('role','status');
+note.append(el('b','✓ Terisi otomatis dari Odoo'+(d.source&&d.source.taskName?': '+d.source.taskName:'')));
+const ul=el('ul');todo.forEach(x=>ul.append(el('li',x)));note.append(el('span','Periksa & lengkapi:'),ul);
+const close=el('button','Tutup info');close.type='button';close.onclick=()=>note.remove();note.append(close);
+const panel=document.querySelector('.sidebar>section:first-child');panel.insertBefore(note,panel.querySelector('h2').nextSibling);
+const first=document.querySelector('.sidebar .needs');if(first)first.focus();
+history.replaceState(null,'',location.pathname);
+})();
 const archiveId=new URLSearchParams(location.search).get('arsip');if(archiveId&&document.body.dataset.mode==='generator'){document.body.dataset.mode='archive';$('archiveActions').hidden=false;try{const r=WarrantyStore.all().find(x=>x.id===archiveId);if(!r)throw Error('Surat tidak ditemukan di database.');savedRecord=r;renderRecord(r)}catch(e){$('letter').replaceChildren(el('p',e.message));$('reprint').disabled=true;$('downloadLetter').disabled=true}}
 });
 </script><footer class="sp-footer screenonly"><div class="sp-footer-inner"><div><img src="/assets/starprint-logo-clear.png" alt="STARPRINT" width="124" height="22" class="sp-logo"><p>Advertising &amp; Signage · Digital Printing<br>Laser &amp; CNC Cutting · Pemasangan</p></div><div><strong>STARPRINT</strong><p>Jl. Yos Sudarso No. 11 RT. 4<br>(Samping Toko Seiko), Tarakan</p><a href="https://wa.me/6281240428118">WhatsApp 0812-4042-8118</a></div><div><strong>Workshop</strong><p>Sentra88 Pergudangan<br>Tarakan</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Sentra88+Pergudangan+Tarakan" target="_blank" rel="noopener">Buka peta ↗</a></div><div><strong>Jelajahi</strong><a href="/">Beranda</a><a href="/gallery.html">Galeri proyek</a><a href="/tools/">Workspace</a><a href="https://www.instagram.com/starprint.tarakan/" target="_blank" rel="noopener">Instagram</a></div></div><div class="sp-copyright"><span>© 2026 STARPRINT · Tarakan, Kalimantan Utara</span><span>Workspace staf</span></div></footer></body></html>

@@ -58,6 +58,14 @@ LANGKAH 5 — Coba
 - Buka https://advertisingtarakan.github.io/laporans.html → masukkan password → Buka laporan.
 - Centang "Ingat di perangkat ini" agar tidak perlu mengetik ulang.
 
+CEK CEPAT (tanpa password)
+- Buka di browser: https://dlewdzceavvnhfiadiel.supabase.co/functions/v1/odoo-tasks?ping=1
+  * Muncul {"ok":true,"pong":true,"version":"2026-12-09c",...}  → fungsi versi terbaru & Verify JWT sudah mati.
+    Bagian "config" menunjukkan secret mana yang sudah terisi (true) / belum (false).
+  * Muncul pesan 401 / "Missing authorization header" / "Invalid JWT" → Verify JWT masih menyala (langkah 2).
+  * Muncul {"ok":false,"code":"login",...} atau tanpa "version"         → kode fungsi masih versi lama (langkah 1).
+- Setiap kali kode fungsi di-Deploy ulang lewat editor, cek lagi tombol Verify JWT (bisa menyala sendiri).
+
 PESAN ERROR & ARTINYA
 - "Fungsi odoo-tasks belum di-deploy"        → ulangi langkah 1 (cek nama fungsi persis odoo-tasks).
 - "Secret ODOO_URL / ODOO_SESSION belum diisi" → langkah 3.

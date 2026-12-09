@@ -588,3 +588,19 @@ body.pc-open{overflow:hidden}
   .pc-row{grid-template-columns:110px 1fr}
 }
 }
+
+/* ---------- Laporan → tombol Buat garansi ---------- */
+@media screen{
+.pc-dactions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 22px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.pc-garansi{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);font:800 14px var(--font);cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,opacity .2s}
+.pc-garansi svg{width:18px;height:18px}
+.pc-garansi:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 24px var(--glow)}
+.pc-garansi:disabled{opacity:.5;cursor:wait}
+.pc-dactions small{font-size:12px;color:var(--muted)}
+/* Halaman garansi: isi otomatis dari Odoo */
+.sp-warranty .odoo-note{display:grid;gap:6px;margin:6px 0 4px;padding:12px 14px;border-radius:14px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);font-size:13px;color:var(--text)}
+.sp-warranty .odoo-note b{font-size:13.5px}
+.sp-warranty .odoo-note ul{margin:0;padding-left:18px;color:var(--text-2)}
+.sp-warranty .odoo-note button{justify-self:start;padding:5px 12px!important;font-size:12px}
+.sp-warranty .panel .needs{border-color:var(--warn)!important;box-shadow:0 0 0 3px var(--warn-soft)!important}
+}

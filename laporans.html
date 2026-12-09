@@ -384,6 +384,13 @@
     <div><span class="pc-dkicker" id="pcDKicker">Rincian task</span><h2 id="pcDTitle">—</h2></div>
     <button type="button" class="pc-x" id="pcClose" aria-label="Tutup rincian">✕</button>
   </div>
+  <div class="pc-dactions">
+    <button type="button" class="pc-garansi" id="pcGaransi" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>Buat surat garansi</span>
+    </button>
+    <small id="pcGaransiHint">Memuat data SO…</small>
+  </div>
   <div class="pc-dbody" id="pcDBody"></div>
 </aside>
 
@@ -586,23 +593,58 @@ function sanitize(html){
   return root.innerHTML.trim();
 }
 const detailCache = new Map();
+let drawerTask = null;
 function openDrawer(id){
   const t = data?.tasks.find(x => x.id === id); if (!t) return;
   const d = dl(t);
+  drawerTask = { ...t, done: isDone(t) };
+  setGaransiBtn(false, "Memuat data SO…");
   $("pcDTitle").textContent = t.name;
   $("pcDKicker").textContent = [t.so, t.stage?.name].filter(Boolean).join(" · ") || "Rincian task";
   $("pcDBody").innerHTML = detailHTML({ ...t, description: null, children: [], notes: [] }, d, true);
   $("pcScrim").hidden = false; $("pcDrawer").setAttribute("aria-hidden", "false"); document.body.classList.add("pc-open");
   $("pcClose").focus();
   const cached = detailCache.get(id);
-  if (cached && Date.now() - cached.at < 60000) { $("pcDBody").innerHTML = detailHTML(cached.task, dl(cached.task), false); return; }
+  if (cached && Date.now() - cached.at < 60000) { $("pcDBody").innerHTML = detailHTML(cached.task, dl(cached.task), false); drawerTask = { ...drawerTask, ...cached.task }; setGaransiBtn(true); return; }
   fetchDetail(id).then(task => {
     detailCache.set(id, { at: Date.now(), task });
-    if ($("pcDrawer").getAttribute("aria-hidden") === "false" && $("pcDTitle").textContent === t.name) $("pcDBody").innerHTML = detailHTML(task, dl(task), false);
+    if ($("pcDrawer").getAttribute("aria-hidden") === "false" && $("pcDTitle").textContent === t.name) {
+      $("pcDBody").innerHTML = detailHTML(task, dl(task), false);
+      drawerTask = { ...drawerTask, ...task }; setGaransiBtn(true);
+    }
   }).catch(err => {
+    setGaransiBtn(true, "Rincian SO gagal dimuat — data dasar tetap bisa dipakai.");
     const box = $("pcDBody").querySelector(".pc-desc"); if (box) box.innerHTML = `<p class="pc-muted">Rincian belum bisa dimuat: ${esc(err.message || err)}</p>`;
   });
 }
+function isDone(t){
+  const st = data?.stages?.find(s => s.id === t.stage?.id);
+  return !!st?.fold || ["1_done", "1_canceled"].includes(t.state);
+}
+function setGaransiBtn(ready, hint){
+  $("pcGaransi").disabled = !ready;
+  $("pcGaransiHint").textContent = hint || (ready ? "Data Odoo akan terisi otomatis, sisanya isi manual." : "");
+}
+const GARANSI_KEY = "starprint.garansi.prefill";
+function garansiPrefill(t){
+  const so = t.order?.name || t.so || (/\b(S\d{4,7})\b/i.exec(t.name || "") || [])[1] || "";
+  const fin = parseOdoo(t.ended) || (t.done ? parseOdoo(t.stageUpdated) : null);
+  return {
+    v: 1, at: Date.now(),
+    source: { taskId: t.id, taskName: t.name, project: data?.project?.name || "" },
+    invoice: so,
+    contact: t.partnerFull || t.partner || t.order?.partner || "",
+    phone: t.partnerPhone || t.phone || "",
+    finished: fin ? fin.date : ymd(new Date()),
+    finishedGuess: !fin,
+    productText: [t.name, ...((t.order?.lines || []).map(l => l.name))].join("\n")
+  };
+}
+$("pcGaransi").addEventListener("click", () => {
+  if (!drawerTask) return;
+  try { localStorage.setItem(GARANSI_KEY, JSON.stringify(garansiPrefill(drawerTask))); } catch (e) {}
+  window.open("/tools/garansi/?dari=odoo", "_blank");
+});
 function closeDrawer(){
   $("pcScrim").hidden = true; $("pcDrawer").setAttribute("aria-hidden", "true"); document.body.classList.remove("pc-open");
 }
@@ -621,9 +663,9 @@ function detailHTML(t, d, loadingDesc){
       ${(t.tags || []).map(g => `<span class="rp-tag">${esc(g)}</span>`).join("")}
     </div>
     <div class="pc-grid">
-      ${row("No. SO", esc(t.so || ""))}
+      ${row("No. SO", esc(t.order?.name || t.so || ""))}
       ${row("Pelanggan", esc(t.partner || ""))}
-      ${row("Telepon", esc(t.phone || ""))}
+      ${row("Telepon", esc(t.partnerPhone || t.phone || ""))}
       ${row("Penanggung jawab", esc((t.users || []).join(", ")) || "—")}
       ${row("Task induk", esc(t.parent || ""))}
       ${row("Dibuat", esc(fmt(t.created)))}
@@ -631,18 +673,42 @@ function detailHTML(t, d, loadingDesc){
     </div>
     <h3 class="pc-h">Deskripsi</h3>
     <div class="pc-desc">${loadingDesc ? `<div class="pc-skel"></div><div class="pc-skel s2"></div><div class="pc-skel s3"></div>` : (sanitize(t.description) || `<p class="pc-muted">Tidak ada deskripsi di Odoo.</p>`)}</div>
+    ${(t.order?.lines || []).length ? `<h3 class="pc-h">Isi order ${esc(t.order.name || "")}</h3><ul class="pc-list">${t.order.lines.map(l => `<li><b>${esc(l.name.split("\n")[0])}</b><span>${l.qty ? esc(String(l.qty).replace(/\.0+$/, "")) + " ×" : ""}</span></li>`).join("")}</ul>` : ""}
     ${(t.children || []).length ? `<h3 class="pc-h">Sub-task (${t.children.length})</h3><ul class="pc-list">${t.children.map(c => `<li><b>${esc(c.name)}</b><span>${esc(c.stage || "")}${STATE[c.state] ? " · " + STATE[c.state][0] : ""}</span></li>`).join("")}</ul>` : ""}
     ${(t.notes || []).length ? `<h3 class="pc-h">Catatan terakhir</h3><div class="pc-notes">${t.notes.map(n => `<div class="pc-note"><div><b>${esc(n.author)}</b><span>${esc(fmt(n.date))}</span></div>${sanitize(n.body)}</div>`).join("")}</div>` : ""}`;
 }
 async function api(query){
   if (!pass) { const e = new Error("Masukkan password."); e.code = "password"; throw e; }
-  const r = await fetch(FN_URL + (query || ""), { headers: { "x-access-password": pass, apikey: cfg.publishableKey } });
+  const task = (/task=(\d+)/.exec(query || "") || [])[1];
+  let r;
+  try {
+    // POST teks biasa tanpa header khusus → browser tidak perlu preflight CORS
+    r = await fetch(FN_URL, { method: "POST", body: JSON.stringify({ password: pass, task: task ? Number(task) : undefined }) });
+  } catch (netErr) {
+    const e = new Error(await diagnose()); e.code = "network"; throw e;
+  }
   let body = null; try { body = await r.json(); } catch (e) {}
   if (!r.ok || !body?.ok) {
     const e = new Error(body?.error || body?.message || "HTTP " + r.status);
-    e.code = body?.code || (r.status === 404 ? "notfound" : ""); throw e;
+    e.code = body?.code || (r.status === 404 ? "notfound" : r.status === 401 ? "jwt" : ""); throw e;
   }
   return body;
+}
+/* cari tahu kenapa fungsi tidak bisa dihubungi */
+async function diagnose(){
+  const link = FN_URL + "?ping=1";
+  try {
+    const r = await fetch(link);
+    const b = await r.json().catch(() => null);
+    if (b?.pong) {
+      const miss = Object.entries(b.config || {}).filter(([k, v]) => !v && k !== "ODOO_API_KEY" && !(k === "ODOO_SESSION" && b.config.ODOO_API_KEY)).map(([k]) => k);
+      return miss.length ? "Fungsi aktif, tapi secret belum diisi: " + miss.join(", ") + "." : "Fungsi aktif (versi " + b.version + "). Coba muat ulang halaman (Ctrl + F5).";
+    }
+    if (r.status === 401) return "Supabase menolak sebelum fungsi berjalan: tombol Verify JWT masih MENYALA. Matikan di Edge Functions → odoo-tasks → Details, lalu Save.";
+    return "Fungsi odoo-tasks di Supabase masih versi lama. Salin ulang kode terbaru lalu Deploy.";
+  } catch (e) {
+    return "Fungsi tidak bisa dihubungi dari browser. Biasanya karena Verify JWT masih MENYALA atau kode fungsi masih versi lama. Untuk cek, buka link ini di browser: " + link;
+  }
 }
 async function fetchDetail(id){
   const body = await api("?task=" + id);
@@ -656,7 +722,8 @@ const ERR_HELP = {
   odoo_session: "Cookie Odoo sudah tidak berlaku (logout / kedaluwarsa). Ambil cookie session_id baru dari DevTools lalu ganti secret ODOO_SESSION di Supabase.",
   odoo_down: "Server Odoo starprint.click tidak bisa dihubungi dari Supabase. Coba lagi beberapa saat.",
   forbidden: "Akses ditolak.",
-  notfound: "Fungsi odoo-tasks belum di-deploy di Supabase. Ikuti PANDUAN-ODOO.txt langkah 1–2."
+  notfound: "Fungsi odoo-tasks belum di-deploy di Supabase. Ikuti PANDUAN-ODOO.txt langkah 1–2.",
+  jwt: "Matikan Verify JWT di Supabase (Edge Functions → odoo-tasks → Details) lalu Save, kemudian muat ulang halaman."
 };
 function showError(code, msg){
   $("odooError").hidden = false;
