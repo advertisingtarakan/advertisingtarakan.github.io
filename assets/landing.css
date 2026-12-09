@@ -679,9 +679,11 @@ html[data-theme="light"] .statement .sw.hot.lit{color:#c48b00}
 .wordmark{
   margin:56px 0 18px;font-family:var(--display);font-weight:800;letter-spacing:-.06em;line-height:.8;
   font-size:clamp(56px,15vw,240px);text-align:center;white-space:nowrap;user-select:none;
-  color:transparent;-webkit-text-stroke:1.5px var(--line-2);
-  background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--hot)) no-repeat;
-  background-size:var(--wm,0%) 100%;-webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  background:
+    linear-gradient(90deg,var(--accent),var(--accent-2) 55%,var(--hot)) 0 0/var(--wm,0%) 100% no-repeat,
+    linear-gradient(var(--surface-3),var(--surface-3));
+  -webkit-background-clip:text;background-clip:text;
 }
 .copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .copy a:hover{color:var(--text)}

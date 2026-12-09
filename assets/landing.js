@@ -251,8 +251,11 @@ function onScroll(){
   }
 
   if (wordmark) {
+    // terisi penuh (100%) tepat saat halaman sampai paling bawah
     const r = wordmark.getBoundingClientRect();
-    const p = clamp((vh - r.top) / (r.height + vh * 0.35), 0, 1);
+    const left = max - y;                       // sisa jarak scroll
+    const span = Math.max(1, Math.min(vh * 0.7, r.height + vh * 0.3));
+    const p = r.top > vh ? 0 : clamp(1 - left / span, 0, 1);
     wordmark.style.setProperty("--wm", (p * 100).toFixed(1) + "%");
   }
 }

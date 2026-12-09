@@ -1,90 +1,102 @@
 <!doctype html>
-<html lang="id" data-theme="light">
+<html lang="id" data-theme="dark" data-theme-default="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Galeri Dokumentasi · STARPRINT Tarakan</title>
 <meta name="description" content="Galeri hasil pekerjaan STARPRINT Tarakan: neonbox, huruf timbul, plang, sticker dan media promosi lainnya.">
-<meta name="theme-color" content="#f6f8fb">
+<meta name="theme-color" content="#0f0f10">
 <link rel="icon" href="/assets/starprint-mark.png">
-<script src="/assets/theme.js"></script>
+<script src="/assets/theme.js?v=20261209b"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/landing.css?v=20261209b">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-  /* ---- Khusus halaman galeri ---- */
-  .page-head{padding:clamp(28px,5vw,48px) 0 8px}
-  .page-head h1{margin:6px 0 8px;font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;line-height:1.15}
-  .page-head p{margin:0;color:var(--text-2);max-width:640px}
-  .toolbar{
-    position:sticky;top:var(--nav-h);z-index:50;
-    background:color-mix(in srgb,var(--bg) 90%,transparent);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    padding:14px 0 8px;border-bottom:1px solid var(--line);
-  }
+  /* ===== Khusus halaman galeri (di atas landing.css) ===== */
+  .g-hero{position:relative;padding:calc(var(--nav-h) + 64px) 0 36px;overflow:hidden}
+  .g-hero .hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+  .g-hero .gridlines{position:absolute;inset:0;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 70% 90% at 30% 10%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 90% at 30% 10%,#000 20%,transparent 75%)}
+  .g-hero .glow{position:absolute;width:640px;height:640px;left:-120px;top:-260px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 62%);opacity:.28;filter:blur(20px)}
+  .g-hero-row{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
+  .g-hero h1{font-family:var(--display);font-weight:800;letter-spacing:-.045em;line-height:.92;font-size:clamp(46px,8vw,120px);margin:18px 0 0}
+  .g-hero p{color:var(--text-2);max-width:560px;margin-top:20px;font-size:clamp(16px,1.4vw,18px)}
+  .g-count{display:grid;gap:4px;text-align:right;padding-bottom:10px}
+  .g-count b{font-family:var(--display);font-weight:800;font-size:clamp(48px,6vw,88px);letter-spacing:-.05em;line-height:.9}
+  .g-count b sup{font-size:.4em;color:var(--accent);vertical-align:top}
+  .g-count span{color:var(--muted);font-weight:600;font-size:14px}
+
+  .toolbar{position:sticky;top:0;z-index:950;padding:12px 0 10px;
+    background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.3) blur(16px);-webkit-backdrop-filter:saturate(1.3) blur(16px);
+    border-bottom:1px solid transparent;transition:border-color .3s ease,top .5s var(--ease)}
+  .toolbar.stuck{border-bottom-color:var(--line)}
+  body.nav-shown .toolbar{top:84px}
   .toolbar-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .toolbar .search{flex:1 1 260px;max-width:none}
-  .select-wrap{flex:0 0 auto}
+  .toolbar .search{flex:1 1 280px;max-width:none}
   .select-wrap select{
-    min-height:46px;padding:0 38px 0 16px;border-radius:999px;border:1px solid var(--line-strong);
-    background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;outline:none;
-    appearance:none;-webkit-appearance:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a7d8e' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:right 14px center;background-size:16px;
-  }
-  .select-wrap select:focus{border-color:var(--brand);box-shadow:var(--ring)}
-  .toolbar .chips{margin-top:10px}
-  .toolbar .count{font-size:14px;color:var(--muted);margin-left:auto;white-space:nowrap}
-  main.gallery-main{padding:22px 0 56px}
-  .hint{font-size:13px;color:var(--muted);margin:0 0 16px}
-  .load-more{display:flex;justify-content:center;margin-top:28px}
-  .back-top{position:fixed;left:18px;bottom:18px;z-index:900;opacity:0;transform:translateY(80px);transition:.3s}
+    height:52px;padding:0 42px 0 18px;border-radius:999px;border:1px solid var(--line);background-color:var(--surface);color:var(--text);
+    font-weight:600;cursor:pointer;outline:none;appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2388888e' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 16px center;background-size:16px}
+  .select-wrap select:focus{border-color:var(--accent);box-shadow:var(--ring)}
+  .toolbar .count{font-size:14px;color:var(--muted);font-weight:600;margin-left:auto;white-space:nowrap}
+  .toolbar .chips{margin-top:12px}
+  main.gallery-main{padding:28px 0 90px}
+  .hint{font-size:13px;color:var(--muted);margin:0 0 18px;display:flex;align-items:center;gap:8px}
+  .hint::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gcard.pre{opacity:0;transform:translateY(34px) scale(.97)}
+  .gcard.pop{transition:opacity .7s var(--ease),transform .8s var(--ease),border-color .3s ease,box-shadow .4s ease;transition-delay:var(--dl,0ms)}
+  .load-more{display:flex;justify-content:center;margin-top:40px}
+  .back-top{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:900;opacity:0;transform:translateY(80px);transition:opacity .4s ease,transform .5s var(--ease)}
   .back-top.show{opacity:1;transform:none}
 
-  /* modal galeri (dipakai script galeri) */
   .modal-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:76px 84px 92px;touch-action:none}
   .zoom-layer{width:100%;height:100%}
   .mnav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:52px;height:52px;border-radius:999px}
-  .mnav.prev{left:18px}
-  .mnav.next{right:18px}
+  .mnav.prev{left:18px}.mnav.next{right:18px}
 
-  .download-context-menu{position:fixed;z-index:2200;display:none;min-width:150px;padding:6px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(10,14,20,.98);box-shadow:0 14px 38px rgba(0,0,0,.45)}
+  .download-context-menu{position:fixed;z-index:2200;display:none;min-width:150px;padding:6px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(18,18,20,.98);box-shadow:0 14px 38px rgba(0,0,0,.5)}
   .download-context-menu.open{display:block}
   .download-context-menu button{width:100%;border:0;border-radius:8px;padding:10px 12px;background:transparent;color:#ff8585;cursor:pointer;font-weight:800;text-align:left}
   .download-context-menu button:hover,.download-context-menu button:focus-visible{background:rgba(255,107,107,.14)}
   .delete-dialog{position:fixed;inset:0;z-index:2300;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
   .delete-dialog.open{display:flex}
-  .delete-panel{width:min(440px,100%);padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-lg)}
-  .delete-panel h2{margin:0 0 7px;font-size:19px}
+  .delete-panel{width:min(440px,100%);padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-lg)}
+  .delete-panel h2{margin:0 0 7px;font-size:20px;font-family:var(--display)}
   .delete-panel p{margin:0 0 14px;color:var(--text-2);line-height:1.45}
   .delete-target{margin-bottom:14px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:12px;overflow-wrap:anywhere}
   .delete-panel label{display:block;margin:11px 0 6px;font-size:13px;font-weight:700}
-  .delete-panel input{width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text)}
+  .delete-panel input{width:100%;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text)}
   .delete-panel details{margin-top:12px}
   .delete-panel summary{color:var(--text-2);cursor:pointer;font-size:13px}
   .delete-note{margin-top:7px!important;font-size:12px!important;color:var(--muted)!important}
-  .delete-status{min-height:19px;margin:12px 0 0;color:#d64545;font-size:13px}
-  .delete-status.ok{color:var(--wa)}
-  .delete-status.busy{color:#c98a00}
+  .delete-status{min-height:19px;margin:12px 0 0;color:#e5484d;font-size:13px}
+  .delete-status.ok{color:var(--wa)}.delete-status.busy{color:#c98a00}
   .delete-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
-  .delete-actions button{min-height:44px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface-2);color:var(--text);cursor:pointer;font-weight:800}
+  .delete-actions button{min-height:46px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface-2);color:var(--text);cursor:pointer;font-weight:800}
   .delete-actions .confirm-delete{background:#b3303c;border-color:#b3303c;color:#fff}
   .delete-actions button:disabled{opacity:.5;cursor:wait}
 
+  @media (max-width:1080px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:760px){.g-hero-row{grid-template-columns:1fr}.g-count{text-align:left;padding:0}}
   @media (max-width:640px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    body.nav-shown .toolbar{top:74px}
     .toolbar .count{width:100%;margin-left:0}
     .select-wrap{display:none}
     .modal-stage{padding:70px 8px 96px}
     .mnav{top:auto;bottom:18px;transform:none;width:46px;height:46px}
-    .mnav.prev{left:12px}
-    .mnav.next{right:12px}
+    .mnav.prev{left:12px}.mnav.next{right:12px}
     .hint{display:none}
   }
 </style>
 </head>
 <body>
-
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m15 5-7 7 7 7"/></symbol>
@@ -96,14 +108,18 @@
   <symbol id="i-auto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></g></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></symbol>
 </defs></svg>
-
 <header class="nav" id="nav">
   <div class="container nav-inner">
     <a class="brand" href="/" aria-label="STARPRINT — ke beranda"><img class="logo" src="/assets/starprint-logo-clear.png" alt="STARPRINT" width="146" height="26"></a>
     <nav class="nav-links" aria-label="Menu utama">
+      <span class="nav-pill" aria-hidden="true"></span>
       <a href="/">Beranda</a>
+      <a href="/#layanan">Layanan</a>
       <a href="/gallery.html" class="active" aria-current="page">Galeri</a>
+      <a href="/#alur">Cara Order</a>
       <a href="/#kontak">Kontak</a>
     </nav>
     <div class="nav-actions">
@@ -118,13 +134,22 @@
   </div>
 </header>
 
-<div class="container page-head">
-  <span class="eyebrow">Galeri dokumentasi</span>
-  <h1>Hasil kerja STARPRINT</h1>
-  <p>Semua foto adalah pekerjaan asli tim kami di Tarakan dan sekitarnya. Pilih kategori atau cari nama usaha.</p>
-</div>
+<main id="main">
+<section class="g-hero">
+  <div class="hero-bg" aria-hidden="true"><div class="gridlines"></div><div class="glow"></div></div>
+  <div class="container">
+    <div class="g-hero-row">
+      <div>
+        <span class="eyebrow" data-reveal><span class="num">✦</span> Galeri dokumentasi</span>
+        <h1 data-split>Hasil kerja <span class="neon">nyata</span> STARPRINT.</h1>
+        <p data-reveal style="--d:200ms">Semua foto adalah pekerjaan asli tim kami di Tarakan dan sekitarnya. Pilih kategori atau cari nama usaha.</p>
+      </div>
+      <div class="g-count" data-reveal="right" style="--d:250ms"><b id="gTotal">—</b><span>foto proyek terdokumentasi</span></div>
+    </div>
+  </div>
+</section>
 
-<div class="toolbar">
+<div class="toolbar" id="toolbar">
   <div class="container">
     <div class="toolbar-row">
       <label class="search">
@@ -139,11 +164,27 @@
   </div>
 </div>
 
-<main class="container gallery-main">
-  <p class="hint">Tips: klik foto untuk melihat penuh. Gunakan scroll / cubit layar untuk zoom, geser kiri-kanan untuk pindah foto.</p>
+<div class="container gallery-main">
+  <p class="hint">Klik foto untuk melihat penuh. Scroll / cubit layar untuk zoom, geser kiri-kanan untuk pindah foto.</p>
   <div id="grid" class="grid"></div>
-  <div class="load-more"><button id="loadMore" class="btn btn-primary" type="button" hidden>Muat lebih banyak</button></div>
+  <div class="load-more"><button id="loadMore" class="btn btn-accent btn-lg" type="button" hidden>Muat lebih banyak</button></div>
+</div>
+
+<section class="cta" aria-label="Ajakan konsultasi" style="padding-top:40px">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="container">
+    <h2 class="big" data-split>Mau dibuatkan <span class="neon">juga?</span></h2>
+    <p data-reveal>Kirim foto lokasi dan ide Anda, kami bantu desain sampai terpasang.</p>
+    <div data-reveal="scale"><a class="btn btn-wa btn-lg" href="https://wa.me/6281240428118?text=Halo%20STARPRINT%2C%20saya%20lihat%20galeri%20dan%20mau%20konsultasi." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Konsultasi gratis</a></div>
+  </div>
+</section>
 </main>
+
+<footer class="footer" style="padding-top:40px">
+  <div class="container">
+    <div class="copy"><span>© <span id="gYear">2026</span> STARPRINT · Tarakan, Kalimantan Utara</span><a href="/">← Kembali ke beranda</a></div>
+  </div>
+</footer>
 
 <button class="icon-btn back-top" id="backTop" type="button" aria-label="Kembali ke atas"><svg><use href="#i-up"/></svg></button>
 <a class="wa-float" id="waFloat" href="https://wa.me/6281240428118?text=Halo%20STARPRINT%2C%20saya%20lihat%20galeri%20dan%20mau%20konsultasi." target="_blank" rel="noopener" aria-label="Chat WhatsApp"><svg><use href="#i-wa"/></svg><span>Chat kami</span></a>
@@ -1085,6 +1126,71 @@
   window.addEventListener("resize", applyZoom);
 
   init();
+</script>
+
+<script>
+/* Animasi galeri: teks masuk/keluar saat scroll, kartu muncul bergiliran, toolbar & progres. */
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $$("[data-split]").forEach(el => {
+    let i = 0;
+    const walk = n => [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(p => { if (!p) return; if (/^\s+$/.test(p)) { f.append(" "); return; }
+          const w = document.createElement("span"); w.className = "w"; const wi = document.createElement("span"); wi.className = "wi"; wi.style.setProperty("--i", i++); wi.textContent = p; w.append(wi); f.append(w); });
+        c.replaceWith(f);
+      } else if (c.nodeType === 1) walk(c);
+    });
+    walk(el);
+  });
+  const targets = $$("[data-split],[data-reveal]");
+  if (RM || !("IntersectionObserver" in window)) targets.forEach(t => t.classList.add("is-in"));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("is-in"); e.target.classList.remove("is-above"); }
+      else { e.target.classList.remove("is-in"); e.target.classList.toggle("is-above", e.boundingClientRect.bottom <= (e.rootBounds ? e.rootBounds.top : 0) + 1); }
+    }), { rootMargin: "-12% 0px -10% 0px" });
+    targets.forEach(t => io.observe(t));
+
+    /* kartu foto muncul saat terlihat */
+    const cio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.remove("pre"); cio.unobserve(e.target);
+    }), { rootMargin: "0px 0px -6% 0px" });
+    const grid = $("#grid");
+    new MutationObserver(ms => {
+      let k = 0;
+      ms.forEach(m => m.addedNodes.forEach(n => {
+        if (n.nodeType !== 1 || !n.classList.contains("gcard")) return;
+        n.classList.add("pre", "pop"); n.style.setProperty("--dl", (k++ % 8) * 55 + "ms");
+        requestAnimationFrame(() => cio.observe(n));
+      }));
+    }).observe(grid, { childList: true });
+  }
+  /* total foto besar di header */
+  const total = $("#gTotal");
+  fetch("/gallery-manifest.json?v=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(m => {
+    const n = (m.items || []).filter(i => i && i.file).length;
+    if (!n) return;
+    if (RM) { total.innerHTML = n + "<sup>+</sup>"; return; }
+    const t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 4);
+      total.innerHTML = Math.round(n * e) + "<sup>+</sup>"; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }).catch(() => {});
+  /* progres, toolbar menempel */
+  const prog = $(".progress"), bar = $("#toolbar");
+  const onS = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    prog.style.setProperty("--p", (scrollY / max).toFixed(4));
+    bar.classList.toggle("stuck", bar.getBoundingClientRect().top <= 90);
+    document.body.classList.toggle("nav-shown", true);
+  };
+  addEventListener("scroll", onS, { passive: true }); onS();
+  const y = $("#gYear"); if (y) y.textContent = new Date().getFullYear();
+})();
 </script>
 </body>
 </html>
