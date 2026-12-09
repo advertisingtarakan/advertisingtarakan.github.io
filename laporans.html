@@ -315,8 +315,8 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <span class="sp-kicker"><b>Tim</b> Laporan harian</span><h1>Laporan Kegiatan Harian</h1>
-      <div class="sub">Laporan Tugas Tim Lapangan + Tim Operator</div>
+      <span class="sp-kicker"><b>Tim</b> Laporan &amp; progres</span><h1>Laporan Kegiatan</h1>
+      <div class="sub">Progres task Odoo secara langsung + laporan harian tim lapangan &amp; operator</div>
     </div>
 
     <div class="top-actions">
@@ -325,8 +325,63 @@
     </div>
   </div>
 </header>
+<!-- ========== TAB: Task Odoo / Laporan harian ========== -->
+<div class="rp-tabs" role="tablist" aria-label="Jenis laporan">
+  <button type="button" role="tab" id="tabOdoo" aria-controls="paneOdoo" aria-selected="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>
+    Task Odoo <span class="rp-tab-count" id="tabOdooCount"></span>
+  </button>
+  <button type="button" role="tab" id="tabSheet" aria-controls="paneSheet" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+    Laporan harian (Sheet)
+  </button>
+</div>
 
-<div class="container">
+<section class="rp-odoo" id="paneOdoo" role="tabpanel" aria-labelledby="tabOdoo">
+  <!-- Login staf (Supabase, sama dengan garansi) -->
+  <div class="rp-login card" id="odooLogin" hidden>
+    <h2>Login staf untuk melihat task Odoo</h2>
+    <p class="mini">Pakai akun staf yang sama dengan modul garansi. Data Odoo diambil lewat server Supabase, cookie Odoo tidak pernah tampil di browser.</p>
+    <form id="odooLoginForm" class="rp-login-form">
+      <div><label for="odooEmail">Email staf</label><input id="odooEmail" type="email" autocomplete="username" required></div>
+      <div><label for="odooPass">Password</label><input id="odooPass" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary" id="odooLoginBtn" type="submit">Masuk</button>
+    </form>
+    <p class="rp-msg" id="odooLoginMsg" role="status"></p>
+  </div>
+
+  <div id="odooApp" hidden>
+    <div class="rp-bar card">
+      <div class="rp-bar-top">
+        <div>
+          <div class="rp-proj"><span class="rp-live" id="odooLive"></span><b id="odooProject">Project Odoo</b></div>
+          <div class="mini" id="odooUpdated">Memuat…</div>
+        </div>
+        <div class="rp-bar-actions">
+          <label class="rp-switch" title="Ambil data otomatis tiap 60 detik"><input type="checkbox" id="odooAuto" checked><span></span>Auto 60 dtk</label>
+          <a class="btn" id="odooOpen" href="#" target="_blank" rel="noopener">Buka di Odoo ↗</a>
+          <button class="btn btn-primary" id="odooRefresh" type="button">⟳ Refresh</button>
+          <button class="btn" id="odooLogout" type="button" title="Keluar akun staf">Keluar</button>
+        </div>
+      </div>
+      <div class="rp-stats" id="odooStats"></div>
+      <div class="rp-filters">
+        <input id="odooSearch" type="text" placeholder="Cari task, kode order (S40…), customer…" autocomplete="off">
+        <select id="odooUser" aria-label="Filter penanggung jawab"><option value="">Semua penanggung jawab</option></select>
+        <div class="rp-chipset" role="group" aria-label="Filter cepat">
+          <button type="button" class="rp-fchip" data-f="late">Terlambat</button>
+          <button type="button" class="rp-fchip" data-f="soon">Deadline ≤ 2 hari</button>
+          <button type="button" class="rp-fchip" data-f="star">Prioritas ★</button>
+          <button type="button" class="rp-fchip" data-f="done">Tampilkan selesai</button>
+        </div>
+      </div>
+    </div>
+    <div class="rp-error" id="odooError" hidden></div>
+    <div class="rp-board" id="odooBoard" aria-live="polite"></div>
+  </div>
+</section>
+
+<div class="container" id="paneSheet">
 
   <!-- CARD 1: FILTER + RINGKASAN -->
   <div class="card" style="margin-bottom:14px;">
@@ -1091,6 +1146,238 @@ document.getElementById("year").textContent = new Date().getFullYear();
 setupEvents();
 loadAll();
 </script>
+<script src="/tools/garansi/cloud-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* =========================================================
+   Papan Task Odoo (data lewat Supabase Edge Function "odoo-tasks")
+   ========================================================= */
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const cfg = window.STARPRINT_CLOUD || {};
+const FN_URL = (cfg.url || "").replace(/\/+$/, "") + "/functions/v1/odoo-tasks";
+const TAB_KEY = "starprint.laporan.tab";
+const TZ = "Asia/Makassar";
+let sb = null, data = null, timer = null, loading = false;
+const filters = { q: "", user: "", late: false, soon: false, star: false, done: false };
+
+/* ---------- Tab ---------- */
+const tabs = { odoo: [$("tabOdoo"), $("paneOdoo")], sheet: [$("tabSheet"), $("paneSheet")] };
+function showTab(k){
+  Object.entries(tabs).forEach(([key, [btn, pane]]) => {
+    const on = key === k;
+    btn.setAttribute("aria-selected", String(on));
+    pane.hidden = !on;
+  });
+  const r = $("btnRefresh"); if (r) r.hidden = k !== "sheet";
+  try { localStorage.setItem(TAB_KEY, k); } catch (e) {}
+}
+tabs.odoo[0].addEventListener("click", () => showTab("odoo"));
+tabs.sheet[0].addEventListener("click", () => showTab("sheet"));
+let first = "odoo"; try { first = localStorage.getItem(TAB_KEY) || "odoo"; } catch (e) {}
+showTab(tabs[first] ? first : "odoo");
+
+/* ---------- Waktu & label deadline (WITA) ---------- */
+const ymd = d => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+function parseOdoo(v){
+  if (!v) return null;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return { date: v, d: new Date(v + "T00:00:00+08:00") };
+  const d = new Date(v.replace(" ", "T") + "Z");            // datetime Odoo = UTC
+  return isNaN(d) ? null : { date: ymd(d), d };
+}
+const dayDiff = (a, b) => Math.round((new Date(a + "T00:00:00Z") - new Date(b + "T00:00:00Z")) / 86400000);
+const BULAN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+function deadlineInfo(t){
+  const p = parseOdoo(t.deadline);
+  if (!p) return null;
+  const n = dayDiff(p.date, ymd(new Date()));
+  const [y, m, d] = p.date.split("-").map(Number);
+  let label, cls;
+  if (n < -1) { label = `${-n} hari lalu`; cls = "late"; }
+  else if (n === -1) { label = "Kemarin"; cls = "late"; }
+  else if (n === 0) { label = "Hari ini"; cls = "today"; }
+  else if (n === 1) { label = "Besok"; cls = "soon"; }
+  else if (n <= 7) { label = `Dalam ${n} hari`; cls = n <= 2 ? "soon" : ""; }
+  else { label = `${d} ${BULAN[m - 1]}${y !== new Date().getFullYear() ? " " + y : ""}`; cls = ""; }
+  return { n, label, cls };
+}
+const ago = v => {
+  const p = parseOdoo(v); if (!p) return "";
+  const s = Math.max(0, (Date.now() - p.d) / 1000);
+  if (s < 90) return "baru saja"; if (s < 3600) return Math.round(s / 60) + " menit lalu";
+  if (s < 86400) return Math.round(s / 3600) + " jam lalu"; return Math.round(s / 86400) + " hari lalu";
+};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+const initials = n => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+const hue = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+const STATE = {
+  "01_in_progress": ["Dikerjakan", "prog"], "02_changes_requested": ["Perlu perubahan", "warn"],
+  "03_approved": ["Disetujui", "ok"], "04_waiting_normal": ["Menunggu", "wait"],
+  "1_done": ["Selesai", "ok"], "1_canceled": ["Batal", "bad"],
+  "normal": ["Dikerjakan", "prog"], "done": ["Siap", "ok"], "blocked": ["Terhambat", "bad"]
+};
+const isDoneStage = (t, stagesById) => (stagesById.get(t.stage?.id)?.fold) || ["1_done", "1_canceled"].includes(t.state);
+
+/* ---------- Render ---------- */
+function render(){
+  if (!data) return;
+  const stages = data.stages.length ? data.stages : [...new Map(data.tasks.filter(t => t.stage).map(t => [t.stage.id, { id: t.stage.id, name: t.stage.name, fold: false }])).values()];
+  const stagesById = new Map(stages.map(s => [s.id, s]));
+  const q = filters.q.toLowerCase();
+  const all = data.tasks.map(t => ({ ...t, dl: deadlineInfo(t), done: isDoneStage(t, stagesById) }));
+  const open = all.filter(t => !t.done);
+
+  // statistik
+  const late = open.filter(t => t.dl && t.dl.n < 0).length;
+  const soon = open.filter(t => t.dl && t.dl.n >= 0 && t.dl.n <= 2).length;
+  const today = ymd(new Date());
+  const movedToday = all.filter(t => parseOdoo(t.stageUpdated)?.date === today).length;
+  const newToday = all.filter(t => parseOdoo(t.created)?.date === today).length;
+  const doneRecent = all.filter(t => t.done).length;
+  $("odooStats").innerHTML = [
+    ["Task aktif", open.length, ""], ["Terlambat", late, late ? "bad" : ""], ["Deadline ≤ 2 hari", soon, soon ? "warn" : ""],
+    ["Pindah tahap hari ini", movedToday, ""], ["Task baru hari ini", newToday, ""], ["Selesai (45 hari)", doneRecent, "ok"]
+  ].map(([l, v, c]) => `<div class="rp-stat ${c}"><b>${v}</b><span>${l}</span></div>`).join("");
+  $("tabOdooCount").textContent = open.length;
+
+  // dropdown penanggung jawab
+  const sel = $("odooUser"), cur = sel.value;
+  const people = [...new Set(all.flatMap(t => t.users))].sort();
+  sel.innerHTML = `<option value="">Semua penanggung jawab</option>` + people.map(p => `<option${p === cur ? " selected" : ""}>${esc(p)}</option>`).join("") + `<option value="__none"${cur === "__none" ? " selected" : ""}>— Belum ditugaskan</option>`;
+
+  const match = t =>
+    (!q || [t.name, t.partner, ...t.users, ...t.tags].join(" ").toLowerCase().includes(q)) &&
+    (!filters.user || (filters.user === "__none" ? !t.users.length : t.users.includes(filters.user))) &&
+    (!filters.late || (t.dl && t.dl.n < 0 && !t.done)) &&
+    (!filters.soon || (t.dl && t.dl.n >= 0 && t.dl.n <= 2 && !t.done)) &&
+    (!filters.star || t.priority !== "0");
+
+  const cols = stages.filter(s => filters.done || !s.fold);
+  $("odooBoard").innerHTML = cols.map(s => {
+    const items = all.filter(t => t.stage?.id === s.id && match(t) && (filters.done || !t.done));
+    const total = all.filter(t => t.stage?.id === s.id && (filters.done || !t.done)).length;
+    const kind = t => t.dl && t.dl.n < 0 && !t.done ? "bad" : ((STATE[t.state] || [, "prog"])[1] === "wait" ? "prog" : (STATE[t.state] || [, "prog"])[1]);
+    const seg = ["ok", "warn", "bad", "prog"].map(k => {
+      const c = items.filter(t => kind(t) === k).length;
+      return c ? `<i class="${k}" style="flex:${c}" title="${c}"></i>` : "";
+    }).join("");
+    return `<div class="rp-col${s.fold ? " folded" : ""}">
+      <div class="rp-col-head"><h3>${esc(s.name)}</h3><span>${items.length}${items.length !== total ? "/" + total : ""}</span></div>
+      <div class="rp-seg">${seg || '<i class="none" style="flex:1"></i>'}</div>
+      <div class="rp-cards">${items.length ? items.map(card).join("") : `<div class="rp-empty">Tidak ada task</div>`}</div>
+    </div>`;
+  }).join("");
+}
+
+function card(t, i){
+  const st = STATE[t.state];
+  const dl = t.dl ? `<span class="rp-dl ${t.done ? "" : t.dl.cls}">${t.dl.label}</span>` : "";
+  const users = t.users.map(u => `<span class="rp-av" title="${esc(u)}" style="--h:${hue(u)}">${esc(initials(u))}</span>`).join("");
+  const tags = t.tags.map(g => `<span class="rp-tag">${esc(g)}</span>`).join("");
+  return `<a class="rp-card${t.dl && t.dl.n < 0 && !t.done ? " is-late" : ""}" href="${esc(t.url)}" target="_blank" rel="noopener" style="--i:${Math.min(i, 12)}">
+    <div class="rp-card-title">${t.priority !== "0" ? '<span class="rp-star" title="Prioritas">★</span>' : ""}${esc(t.name)}</div>
+    ${t.partner ? `<div class="rp-partner">${esc(t.partner)}</div>` : ""}
+    ${tags ? `<div class="rp-tags">${tags}</div>` : ""}
+    <div class="rp-card-foot">
+      ${dl}
+      ${st ? `<span class="rp-state ${st[1]}" title="${st[0]}"><i></i>${st[0]}</span>` : ""}
+      <span class="rp-avs">${users}</span>
+    </div>
+    <div class="rp-upd">Diubah ${ago(t.updated)}</div>
+  </a>`;
+}
+
+/* ---------- Ambil data ---------- */
+const ERR_HELP = {
+  config: "Fungsi Supabase belum lengkap pengaturannya. Ikuti PANDUAN-ODOO.txt langkah 3 (isi secret ODOO_URL dan ODOO_SESSION).",
+  odoo_session: "Cookie Odoo sudah tidak berlaku (logout / kedaluwarsa). Ambil cookie session_id baru dari DevTools lalu ganti secret ODOO_SESSION di Supabase (PANDUAN-ODOO.txt langkah 3).",
+  odoo_down: "Server Odoo starprint.click tidak bisa dihubungi dari Supabase. Coba lagi beberapa saat.",
+  forbidden: "Akun ini belum diizinkan. Tambahkan ke daftar staf (sama seperti akses garansi).",
+  notfound: "Fungsi odoo-tasks belum di-deploy di Supabase. Ikuti PANDUAN-ODOO.txt langkah 1–2."
+};
+function showError(code, msg){
+  const box = $("odooError");
+  box.hidden = false;
+  box.innerHTML = `<b>Data Odoo belum bisa dimuat.</b> ${esc(msg || "")}${ERR_HELP[code] ? `<br><span>${esc(ERR_HELP[code])}</span>` : ""}`;
+  $("odooLive").className = "rp-live bad";
+  $("odooUpdated").textContent = "Gagal memuat · " + new Date().toLocaleTimeString("id-ID", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }) + " WITA";
+}
+async function load(){
+  if (loading || !sb) return;
+  loading = true; $("odooRefresh").disabled = true; $("odooRefresh").textContent = "⟳ Memuat…";
+  try {
+    const { data: s } = await sb.auth.getSession();
+    const token = s.session?.access_token;
+    if (!token) { gate(true); return; }
+    const r = await fetch(FN_URL, { headers: { Authorization: "Bearer " + token, apikey: cfg.publishableKey } });
+    let body = null; try { body = await r.json(); } catch (e) {}
+    if (r.status === 404 && !body?.code) return showError("notfound", "");
+    if (!r.ok || !body?.ok) {
+      if (body?.code === "login") { gate(true, body.error); return; }
+      return showError(body?.code || "", body?.error || body?.message || ("HTTP " + r.status));
+    }
+    data = body;
+    $("odooError").hidden = true;
+    $("odooLive").className = "rp-live ok";
+    $("odooProject").textContent = data.project?.name || "Project Odoo";
+    $("odooOpen").href = `${data.odooUrl}/odoo/project/${data.project?.id || 4}/tasks`;
+    const t = new Date(data.fetchedAt);
+    $("odooUpdated").textContent = `Diperbarui ${t.toLocaleTimeString("id-ID", { timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit" })} WITA · ${data.tasks.length} task · sumber: ${data.source === "api_key" ? "API key" : "cookie session"}`;
+    render();
+  } catch (e) {
+    showError("", (e && e.message) || String(e));
+  } finally {
+    loading = false; $("odooRefresh").disabled = false; $("odooRefresh").textContent = "⟳ Refresh";
+  }
+}
+function schedule(){
+  clearInterval(timer);
+  if ($("odooAuto").checked) timer = setInterval(() => { if (!document.hidden && !$("paneOdoo").hidden) load(); }, 60000);
+}
+
+/* ---------- Login staf ---------- */
+function gate(show, msg){
+  $("odooLogin").hidden = !show;
+  $("odooApp").hidden = show;
+  if (msg) $("odooLoginMsg").textContent = msg;
+}
+$("odooLoginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const b = $("odooLoginBtn"); b.disabled = true; $("odooLoginMsg").textContent = "Memeriksa akun…";
+  try {
+    const { error } = await sb.auth.signInWithPassword({ email: $("odooEmail").value.trim(), password: $("odooPass").value });
+    if (error) throw error;
+    $("odooPass").value = ""; $("odooLoginMsg").textContent = "";
+    gate(false); load();
+  } catch (err) { $("odooLoginMsg").textContent = err.message || String(err); }
+  finally { b.disabled = false; }
+});
+$("odooLogout").addEventListener("click", async () => { await sb.auth.signOut(); data = null; gate(true, "Anda sudah keluar."); });
+
+/* ---------- Filter ---------- */
+let qt; $("odooSearch").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { filters.q = e.target.value.trim(); render(); }, 120); });
+$("odooUser").addEventListener("change", e => { filters.user = e.target.value; render(); });
+document.querySelectorAll(".rp-fchip").forEach(b => b.addEventListener("click", () => {
+  const k = b.dataset.f; filters[k] = !filters[k]; b.setAttribute("aria-pressed", String(filters[k])); render();
+}));
+$("odooRefresh").addEventListener("click", load);
+$("odooAuto").addEventListener("change", schedule);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && data && !$("paneOdoo").hidden) load(); });
+tabs.odoo[0].addEventListener("click", () => { if (sb && !data) load(); });
+
+/* ---------- Mulai ---------- */
+(async () => {
+  if (!cfg.url || !cfg.publishableKey) { gate(false); showError("", "Konfigurasi Supabase (tools/garansi/cloud-config.js) tidak ditemukan."); return; }
+  if (!window.supabase) { gate(false); showError("", "Library Supabase gagal dimuat. Periksa internet lalu muat ulang."); return; }
+  sb = window.supabase.createClient(cfg.url, cfg.publishableKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+  const { data: s } = await sb.auth.getSession();
+  if (s.session) { gate(false); load(); } else gate(true);
+  schedule();
+})();
+})();
+</script>
+
 <footer class="sp-footer screenonly"><div class="sp-footer-inner"><div><img src="/assets/starprint-logo-clear.png" alt="STARPRINT" width="124" height="22" class="sp-logo"><p>Advertising &amp; Signage · Digital Printing<br>Laser &amp; CNC Cutting · Pemasangan</p></div><div><strong>STARPRINT</strong><p>Jl. Yos Sudarso No. 11 RT. 4<br>(Samping Toko Seiko), Tarakan</p><a href="https://wa.me/6281240428118">WhatsApp 0812-4042-8118</a></div><div><strong>Workshop</strong><p>Sentra88 Pergudangan<br>Tarakan</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Sentra88+Pergudangan+Tarakan" target="_blank" rel="noopener">Buka peta ↗</a></div><div><strong>Jelajahi</strong><a href="/">Beranda</a><a href="/gallery.html">Galeri proyek</a><a href="/tools/">Workspace</a><a href="https://www.instagram.com/starprint.tarakan/" target="_blank" rel="noopener">Instagram</a></div></div><div class="sp-copyright"><span>© 2026 STARPRINT · Tarakan, Kalimantan Utara</span><span>Workspace staf</span></div></footer></body>
 </html>
 

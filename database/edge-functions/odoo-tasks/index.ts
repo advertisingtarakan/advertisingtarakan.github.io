@@ -1,0 +1,206 @@
+// =====================================================================
+// STARPRINT — Supabase Edge Function: odoo-tasks
+// Mengambil tahap & task Project Odoo (default project 4) untuk halaman
+// /laporans.html. Cookie / API key Odoo disimpan sebagai SECRET Supabase,
+// tidak pernah dikirim ke browser.
+//
+// Secret yang dipakai (Edge Functions > Secrets):
+//   ODOO_URL         wajib   contoh: https://starprint.click
+//   ODOO_PROJECT_ID  opsional (default 4)
+//   --- pilih SALAH SATU cara login ---
+//   ODOO_SESSION     isi cookie session_id dari DevTools (cara cookie)
+//   ODOO_DB + ODOO_LOGIN + ODOO_API_KEY   (cara API key, lebih awet)
+//   ALLOWED_ORIGINS  opsional, dipisah koma (default github pages + localhost)
+//
+// Hanya akun staf yang ada di tabel public.warranty_staff yang boleh membaca.
+// =====================================================================
+
+const ODOO_URL = (Deno.env.get("ODOO_URL") || "").replace(/\/+$/, "");
+const PROJECT_ID = Number(Deno.env.get("ODOO_PROJECT_ID") || 4);
+const SESSION = (Deno.env.get("ODOO_SESSION") || "").replace(/^session_id=/, "").trim();
+const DB = Deno.env.get("ODOO_DB") || "";
+const LOGIN = Deno.env.get("ODOO_LOGIN") || "";
+const API_KEY = Deno.env.get("ODOO_API_KEY") || "";
+const SB_URL = Deno.env.get("SUPABASE_URL") || "";
+const SB_KEY = Deno.env.get("SUPABASE_ANON_KEY") || Deno.env.get("STARPRINT_PUBLISHABLE_KEY") ||
+  "sb_publishable_casvb12cqDwmWUcs-jpfxw_xEhmPUA4"; // kunci publik (sama dengan cloud-config.js)
+const ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ||
+  "https://advertisingtarakan.github.io,http://localhost:8000,http://127.0.0.1:8000,http://localhost:8766")
+  .split(",").map((s) => s.trim()).filter(Boolean);
+
+class HttpError extends Error {
+  constructor(public status: number, message: string, public code = "error") { super(message); }
+}
+
+function cors(origin: string | null): Record<string, string> {
+  const allow = origin && ORIGINS.includes(origin) ? origin : ORIGINS[0];
+  return {
+    "Access-Control-Allow-Origin": allow,
+    "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Vary": "Origin",
+  };
+}
+
+/* ---------- Cek login staf Supabase ---------- */
+async function requireStaff(req: Request) {
+  const auth = req.headers.get("authorization") || "";
+  if (!/^Bearer\s+\S+/i.test(auth)) throw new HttpError(401, "Silakan login staf terlebih dahulu.", "login");
+  if (!SB_URL) throw new HttpError(500, "SUPABASE_URL tidak tersedia di fungsi.");
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/is_warranty_staff`, {
+    method: "POST",
+    headers: { apikey: SB_KEY, Authorization: auth, "Content-Type": "application/json" },
+    body: "{}",
+  });
+  if (r.status === 401) throw new HttpError(401, "Sesi login staf kedaluwarsa. Silakan login ulang.", "login");
+  if (!r.ok) throw new HttpError(403, "Akses staf tidak bisa diverifikasi (" + r.status + ").", "forbidden");
+  if ((await r.json()) !== true) throw new HttpError(403, "Akun ini belum terdaftar sebagai staf.", "forbidden");
+}
+
+/* ---------- Pemanggil Odoo ---------- */
+let rpcId = 0;
+let cachedUid: number | null = null;
+
+async function jsonrpc(url: string, params: unknown, headers: Record<string, string> = {}) {
+  let r: Response;
+  try {
+    r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json", ...headers },
+      body: JSON.stringify({ jsonrpc: "2.0", method: "call", id: ++rpcId, params }),
+      redirect: "manual",
+    });
+  } catch (e) {
+    throw new HttpError(502, "Server Odoo tidak bisa dihubungi: " + (e as Error).message, "odoo_down");
+  }
+  if (r.status >= 300 && r.status < 400) {
+    throw new HttpError(401, "Odoo mengalihkan ke halaman login — cookie session sudah tidak berlaku.", "odoo_session");
+  }
+  const text = await r.text();
+  let data: any;
+  try { data = JSON.parse(text); } catch {
+    throw new HttpError(502, `Balasan Odoo bukan JSON (HTTP ${r.status}). Periksa ODOO_URL.`, "odoo_bad");
+  }
+  if (data.error) {
+    const name = data.error?.data?.name || "";
+    const msg = data.error?.data?.message || data.error?.message || "Kesalahan Odoo";
+    if (data.error.code === 100 || /SessionExpired/i.test(name)) {
+      throw new HttpError(401, "Cookie session Odoo sudah kedaluwarsa / logout. Ambil cookie baru lalu ganti secret ODOO_SESSION.", "odoo_session");
+    }
+    if (/AccessDenied/i.test(name)) throw new HttpError(401, "Login Odoo ditolak. Periksa ODOO_LOGIN / ODOO_API_KEY.", "odoo_session");
+    const err = new HttpError(502, msg, "odoo_error");
+    (err as any).odooName = name;
+    throw err;
+  }
+  return data.result;
+}
+
+async function call(model: string, method: string, args: unknown[] = [], kwargs: Record<string, unknown> = {}) {
+  if (!ODOO_URL) throw new HttpError(500, "Secret ODOO_URL belum diisi.", "config");
+  if (API_KEY && DB && LOGIN) {
+    if (cachedUid === null) {
+      const uid = await jsonrpc(`${ODOO_URL}/jsonrpc`, { service: "common", method: "login", args: [DB, LOGIN, API_KEY] });
+      if (!uid) throw new HttpError(401, "Login Odoo dengan API key gagal. Periksa ODOO_DB / ODOO_LOGIN / ODOO_API_KEY.", "odoo_session");
+      cachedUid = uid;
+    }
+    return jsonrpc(`${ODOO_URL}/jsonrpc`, {
+      service: "object", method: "execute_kw", args: [DB, cachedUid, API_KEY, model, method, args, kwargs],
+    });
+  }
+  if (!SESSION) throw new HttpError(500, "Secret ODOO_SESSION (atau ODOO_API_KEY) belum diisi.", "config");
+  return jsonrpc(`${ODOO_URL}/web/dataset/call_kw/${model}/${method}`, { model, method, args, kwargs }, {
+    Cookie: `session_id=${SESSION}`,
+  });
+}
+
+/* search_read yang tahan beda versi Odoo: buang field yang tidak dikenal lalu coba lagi */
+async function searchRead(model: string, domain: unknown[], fields: string[], extra: Record<string, unknown> = {}) {
+  let list = [...fields];
+  for (let i = 0; i < 8; i++) {
+    try {
+      return await call(model, "search_read", [], { domain, fields: list, ...extra, context: { active_test: true } });
+    } catch (e) {
+      const m = /Invalid field '?"?([\w.]+)'?"?/i.exec((e as Error).message) ||
+        /field[^']*'([\w.]+)'[^']*(does not exist|tidak ada)/i.exec((e as Error).message);
+      if (m && list.includes(m[1])) { list = list.filter((f) => f !== m[1]); continue; }
+      throw e;
+    }
+  }
+  throw new HttpError(502, "Field Odoo tidak cocok.", "odoo_error");
+}
+
+const m2o = (v: any) => (Array.isArray(v) ? { id: v[0], name: v[1] } : null);
+
+async function namesOf(model: string, ids: number[]) {
+  if (!ids.length) return new Map<number, string>();
+  try {
+    const rows = await call(model, "read", [ids, ["display_name"]]);
+    return new Map<number, string>(rows.map((r: any) => [r.id, r.display_name || r.name || String(r.id)]));
+  } catch {
+    return new Map<number, string>();
+  }
+}
+
+/* ---------- Ambil data ---------- */
+let cache: { at: number; body: unknown } | null = null;
+
+async function loadBoard() {
+  if (cache && Date.now() - cache.at < 20_000) return cache.body;
+
+  const [project] = await searchRead("project.project", [["id", "=", PROJECT_ID]], ["name"], { limit: 1 });
+  const stages = await searchRead("project.task.type", [["project_ids", "in", [PROJECT_ID]]],
+    ["name", "sequence", "fold"], { order: "sequence asc, id asc" });
+
+  const since = new Date(Date.now() - 45 * 86400_000).toISOString().slice(0, 19).replace("T", " ");
+  const tasks = await searchRead("project.task", [
+    ["project_id", "=", PROJECT_ID],
+    "|", ["stage_id.fold", "=", false], ["write_date", ">=", since],
+  ], [
+    "name", "stage_id", "date_deadline", "user_ids", "priority", "state", "kanban_state",
+    "create_date", "write_date", "date_last_stage_update", "partner_id", "tag_ids", "sequence",
+  ], { order: "sequence asc, priority desc, id desc", limit: 600 });
+
+  const userIds = [...new Set(tasks.flatMap((t: any) => t.user_ids || []))] as number[];
+  const tagIds = [...new Set(tasks.flatMap((t: any) => t.tag_ids || []))] as number[];
+  const [users, tags] = await Promise.all([namesOf("res.users", userIds), namesOf("project.tags", tagIds)]);
+
+  const body = {
+    ok: true,
+    fetchedAt: new Date().toISOString(),
+    source: API_KEY && DB && LOGIN ? "api_key" : "cookie",
+    odooUrl: ODOO_URL,
+    project: { id: PROJECT_ID, name: project?.name || `Project ${PROJECT_ID}` },
+    stages: stages.map((s: any) => ({ id: s.id, name: s.name, fold: !!s.fold, sequence: s.sequence })),
+    tasks: tasks.map((t: any) => ({
+      id: t.id,
+      name: t.name,
+      stage: m2o(t.stage_id),
+      deadline: t.date_deadline || null,
+      users: (t.user_ids || []).map((id: number) => users.get(id) || `User ${id}`),
+      priority: String(t.priority || "0"),
+      state: t.state || t.kanban_state || null,
+      created: t.create_date || null,
+      updated: t.write_date || null,
+      stageUpdated: t.date_last_stage_update || null,
+      partner: m2o(t.partner_id)?.name || null,
+      tags: (t.tag_ids || []).map((id: number) => tags.get(id)).filter(Boolean),
+      url: `${ODOO_URL}/odoo/project/${PROJECT_ID}/tasks/${t.id}`,
+    })),
+  };
+  cache = { at: Date.now(), body };
+  return body;
+}
+
+Deno.serve(async (req) => {
+  const headers = { ...cors(req.headers.get("origin")), "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
+  if (req.method === "OPTIONS") return new Response("ok", { headers });
+  try {
+    await requireStaff(req);
+    const body = await loadBoard();
+    return new Response(JSON.stringify(body), { headers });
+  } catch (e) {
+    const err = e instanceof HttpError ? e : new HttpError(500, (e as Error).message || "Kesalahan tidak dikenal");
+    if (err.code === "odoo_session") cachedUid = null;
+    return new Response(JSON.stringify({ ok: false, code: err.code, error: err.message }), { status: err.status, headers });
+  }
+});
