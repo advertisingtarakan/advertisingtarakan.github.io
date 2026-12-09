@@ -329,7 +329,7 @@
 <div class="rp-tabs" role="tablist" aria-label="Jenis laporan">
   <button type="button" role="tab" id="tabOdoo" aria-controls="paneOdoo" aria-selected="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>
-    Task Odoo <span class="rp-tab-count" id="tabOdooCount"></span>
+    Production Control <span class="rp-tab-count" id="tabOdooCount"></span>
   </button>
   <button type="button" role="tab" id="tabSheet" aria-controls="paneSheet" aria-selected="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
@@ -351,35 +351,70 @@
   </div>
 
   <div id="odooApp" hidden>
-    <div class="rp-bar card">
-      <div class="rp-bar-top">
-        <div>
-          <div class="rp-proj"><span class="rp-live" id="odooLive"></span><b id="odooProject">Project Odoo</b></div>
-          <div class="mini" id="odooUpdated">Memuat…</div>
-        </div>
-        <div class="rp-bar-actions">
-          <label class="rp-switch" title="Ambil data otomatis tiap 60 detik"><input type="checkbox" id="odooAuto" checked><span></span>Auto 60 dtk</label>
-          <a class="btn" id="odooOpen" href="#" target="_blank" rel="noopener">Buka di Odoo ↗</a>
-          <button class="btn btn-primary" id="odooRefresh" type="button">⟳ Refresh</button>
-          <button class="btn" id="odooLogout" type="button" title="Keluar akun staf">Keluar</button>
-        </div>
+    <!-- Kepala: judul, cari, tahap, jam -->
+    <div class="pc-head">
+      <div class="pc-title">
+        <span class="pc-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>
+        <div><b id="odooProject">ORDERAN UMUM</b><small>Production control center</small></div>
       </div>
-      <div class="rp-stats" id="odooStats"></div>
-      <div class="rp-filters">
-        <input id="odooSearch" type="text" placeholder="Cari task, kode order (S40…), customer…" autocomplete="off">
-        <select id="odooUser" aria-label="Filter penanggung jawab"><option value="">Semua penanggung jawab</option></select>
-        <div class="rp-chipset" role="group" aria-label="Filter cepat">
-          <button type="button" class="rp-fchip" data-f="late">Terlambat</button>
-          <button type="button" class="rp-fchip" data-f="soon">Deadline ≤ 2 hari</button>
-          <button type="button" class="rp-fchip" data-f="star">Prioritas ★</button>
-          <button type="button" class="rp-fchip" data-f="done">Tampilkan selesai</button>
+      <label class="pc-field pc-search"><span>Cari SO</span>
+        <input id="odooSearch" type="search" placeholder="No. SO, pelanggan, barang…" autocomplete="off"></label>
+      <label class="pc-field"><span>Tahap</span>
+        <select id="odooStage"><option value="">Semua tahap</option></select></label>
+      <label class="pc-field"><span>Penanggung jawab</span>
+        <select id="odooUser"><option value="">Semua</option></select></label>
+      <div class="pc-clock"><small id="pcDate">—</small><b id="pcTime">--:--:--</b></div>
+      <div class="pc-live">
+        <div><span class="rp-live" id="odooLive"></span><b>Live dari Odoo</b></div>
+        <small id="odooUpdated">Memuat…</small>
+        <div class="pc-live-actions">
+          <button class="pc-mini" id="odooRefresh" type="button" title="Ambil data terbaru">⟳ Refresh</button>
+          <button class="pc-mini" id="odooLogout" type="button">Keluar</button>
         </div>
       </div>
     </div>
+
+    <!-- Statistik (klik = filter cepat) -->
+    <div class="pc-stats" id="odooStats"></div>
+
+    <!-- Kontrol: tampilan, tanggal, opsi -->
+    <div class="pc-controls">
+      <div class="pc-seg" role="group" aria-label="Tampilan papan">
+        <button type="button" data-view="deadline" aria-pressed="true">Per deadline</button>
+        <button type="button" data-view="stage" aria-pressed="false">Per tahap</button>
+      </div>
+      <div class="pc-dates" role="group" aria-label="Filter tanggal deadline">
+        <span class="pc-lbl">Deadline</span>
+        <input type="date" id="odooFrom" aria-label="Dari tanggal">
+        <span class="pc-sep">s/d</span>
+        <input type="date" id="odooTo" aria-label="Sampai tanggal">
+        <button type="button" class="rp-fchip" data-range="today">Hari ini</button>
+        <button type="button" class="rp-fchip" data-range="week">7 hari</button>
+        <button type="button" class="rp-fchip" data-range="month">Bulan ini</button>
+        <button type="button" class="rp-fchip" data-range="clear" id="odooRangeClear" hidden>✕ Reset tanggal</button>
+      </div>
+      <div class="rp-chipset" role="group" aria-label="Opsi">
+        <button type="button" class="rp-fchip" data-f="star">Prioritas ★</button>
+        <button type="button" class="rp-fchip" data-f="done" id="odooDoneChip">Tampilkan selesai</button>
+        <button type="button" class="rp-fchip" data-f="sub" id="odooSubChip" hidden>Sub-task</button>
+        <label class="rp-switch" title="Ambil data otomatis tiap 60 detik"><input type="checkbox" id="odooAuto" checked><span></span>Auto</label>
+      </div>
+    </div>
+
     <div class="rp-error" id="odooError" hidden></div>
     <div class="rp-board" id="odooBoard" aria-live="polite"></div>
   </div>
 </section>
+
+<!-- Panel rincian task (tidak membuka Odoo) -->
+<div class="pc-scrim" id="pcScrim" hidden></div>
+<aside class="pc-drawer" id="pcDrawer" aria-hidden="true" aria-labelledby="pcDTitle" role="dialog">
+  <div class="pc-dhead">
+    <div><span class="pc-dkicker" id="pcDKicker">Rincian task</span><h2 id="pcDTitle">—</h2></div>
+    <button type="button" class="pc-x" id="pcClose" aria-label="Tutup rincian">✕</button>
+  </div>
+  <div class="pc-dbody" id="pcDBody"></div>
+</aside>
 
 <div class="container" id="paneSheet">
 
@@ -1150,64 +1185,59 @@ loadAll();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* =========================================================
-   Papan Task Odoo (data lewat Supabase Edge Function "odoo-tasks")
+   Production Control — task Odoo lewat Supabase Edge Function "odoo-tasks"
    ========================================================= */
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const cfg = window.STARPRINT_CLOUD || {};
 const FN_URL = (cfg.url || "").replace(/\/+$/, "") + "/functions/v1/odoo-tasks";
-const TAB_KEY = "starprint.laporan.tab";
 const TZ = "Asia/Makassar";
-let sb = null, data = null, timer = null, loading = false;
-const filters = { q: "", user: "", late: false, soon: false, star: false, done: false };
+const LS = { tab: "starprint.laporan.tab", view: "starprint.pc.view", horizon: "starprint.pc.horizon" };
+const lsGet = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+
+let sb = null, data = null, timer = null, loading = false, fetchedAt = 0;
+let view = lsGet(LS.view, "deadline");
+let horizon = Number(lsGet(LS.horizon, 7));
+const F = { q: "", user: "", stage: "", star: false, done: false, sub: false, from: "", to: "", bucket: "" };
 
 /* ---------- Tab ---------- */
 const tabs = { odoo: [$("tabOdoo"), $("paneOdoo")], sheet: [$("tabSheet"), $("paneSheet")] };
 function showTab(k){
-  Object.entries(tabs).forEach(([key, [btn, pane]]) => {
-    const on = key === k;
-    btn.setAttribute("aria-selected", String(on));
-    pane.hidden = !on;
-  });
+  Object.entries(tabs).forEach(([key, [btn, pane]]) => { btn.setAttribute("aria-selected", String(key === k)); pane.hidden = key !== k; });
   const r = $("btnRefresh"); if (r) r.hidden = k !== "sheet";
-  try { localStorage.setItem(TAB_KEY, k); } catch (e) {}
+  lsSet(LS.tab, k);
 }
-tabs.odoo[0].addEventListener("click", () => showTab("odoo"));
+tabs.odoo[0].addEventListener("click", () => { showTab("odoo"); if (sb && !data) load(); });
 tabs.sheet[0].addEventListener("click", () => showTab("sheet"));
-let first = "odoo"; try { first = localStorage.getItem(TAB_KEY) || "odoo"; } catch (e) {}
-showTab(tabs[first] ? first : "odoo");
+showTab(tabs[lsGet(LS.tab, "odoo")] ? lsGet(LS.tab, "odoo") : "odoo");
 
-/* ---------- Waktu & label deadline (WITA) ---------- */
+/* ---------- Tanggal (WITA) ---------- */
 const ymd = d => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
 function parseOdoo(v){
   if (!v) return null;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return { date: v, d: new Date(v + "T00:00:00+08:00") };
-  const d = new Date(v.replace(" ", "T") + "Z");            // datetime Odoo = UTC
-  return isNaN(d) ? null : { date: ymd(d), d };
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return { date: v, d: new Date(v + "T12:00:00+08:00"), dateOnly: true };
+  const d = new Date(String(v).replace(" ", "T") + "Z");          // datetime Odoo = UTC
+  return isNaN(d) ? null : { date: ymd(d), d, dateOnly: false };
 }
-const dayDiff = (a, b) => Math.round((new Date(a + "T00:00:00Z") - new Date(b + "T00:00:00Z")) / 86400000);
-const BULAN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
-function deadlineInfo(t){
-  const p = parseOdoo(t.deadline);
-  if (!p) return null;
+const dayDiff = (a, b) => Math.round((Date.parse(a + "T00:00:00Z") - Date.parse(b + "T00:00:00Z")) / 86400000);
+const fmtLong = p => new Intl.DateTimeFormat("id-ID", { timeZone: TZ, weekday: "long", day: "numeric", month: "short", year: "numeric" }).format(p.d).replace(/\./g, "");
+const fmtTime = p => new Intl.DateTimeFormat("id-ID", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }).format(p.d).replace(".", ":");
+function dl(t){
+  const p = parseOdoo(t.deadline); if (!p) return null;
   const n = dayDiff(p.date, ymd(new Date()));
-  const [y, m, d] = p.date.split("-").map(Number);
-  let label, cls;
-  if (n < -1) { label = `${-n} hari lalu`; cls = "late"; }
-  else if (n === -1) { label = "Kemarin"; cls = "late"; }
-  else if (n === 0) { label = "Hari ini"; cls = "today"; }
-  else if (n === 1) { label = "Besok"; cls = "soon"; }
-  else if (n <= 7) { label = `Dalam ${n} hari`; cls = n <= 2 ? "soon" : ""; }
-  else { label = `${d} ${BULAN[m - 1]}${y !== new Date().getFullYear() ? " " + y : ""}`; cls = ""; }
-  return { n, label, cls };
+  let cd, cls;
+  if (n < 0) { cd = `Terlambat ${-n} hari`; cls = "late"; }
+  else if (n === 0) { cd = "Hari ini"; cls = "today"; }
+  else if (n === 1) { cd = "Besok"; cls = "tomorrow"; }
+  else { cd = `${n} hari lagi`; cls = n <= 7 ? "soon" : "far"; }
+  return { n, date: p.date, text: fmtLong(p), time: p.dateOnly ? "" : fmtTime(p), cd, cls };
 }
-const ago = v => {
-  const p = parseOdoo(v); if (!p) return "";
-  const s = Math.max(0, (Date.now() - p.d) / 1000);
-  if (s < 90) return "baru saja"; if (s < 3600) return Math.round(s / 60) + " menit lalu";
-  if (s < 86400) return Math.round(s / 3600) + " jam lalu"; return Math.round(s / 86400) + " hari lalu";
-};
+const relTime = ms => { const s = (Date.now() - ms) / 1000; return s < 45 ? "baru saja" : s < 3600 ? Math.round(s / 60) + " menit lalu" : Math.round(s / 3600) + " jam lalu"; };
+
+/* ---------- Util ---------- */
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 const initials = n => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 const hue = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
@@ -1217,116 +1247,243 @@ const STATE = {
   "1_done": ["Selesai", "ok"], "1_canceled": ["Batal", "bad"],
   "normal": ["Dikerjakan", "prog"], "done": ["Siap", "ok"], "blocked": ["Terhambat", "bad"]
 };
-const isDoneStage = (t, stagesById) => (stagesById.get(t.stage?.id)?.fold) || ["1_done", "1_canceled"].includes(t.state);
+const BUCKETS = [
+  { k: "late", label: "Terlambat", sub: "lewat deadline", ic: "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" },
+  { k: "today", label: "Hari ini", sub: "deadline hari ini", ic: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15h2" },
+  { k: "tomorrow", label: "Besok", sub: "deadline besok", ic: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M14 15h2" },
+  { k: "soon", label: "2 Hari+", sub: "", ic: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15h8" },
+  { k: "later", label: "Jadwal lain", sub: "lebih jauh / tanpa deadline", ic: "M5 12h14M12 5v14" },
+  { k: "done", label: "Selesai", sub: "45 hari terakhir", ic: "m5 12.5 4.2 4L19 7" }
+];
+function bucketOf(t){
+  if (t.done) return "done";
+  if (!t.dl) return "later";
+  const n = t.dl.n;
+  if (n < 0) return "late"; if (n === 0) return "today"; if (n === 1) return "tomorrow";
+  if (!horizon || n <= horizon) return "soon";
+  return "later";
+}
+const byUrgency = (a, b) => {
+  const da = a.dl ? a.dl.date : "9999-12-31", db = b.dl ? b.dl.date : "9999-12-31";
+  if (da !== db) return da < db ? -1 : 1;
+  const ta = parseOdoo(a.deadline)?.d?.getTime() || 0, tb = parseOdoo(b.deadline)?.d?.getTime() || 0;
+  if (ta !== tb) return ta - tb;
+  if (a.priority !== b.priority) return a.priority > b.priority ? -1 : 1;
+  return a.id - b.id;
+};
+
+/* ---------- Siapkan data ---------- */
+function prepared(){
+  const stages = data.stages.length ? data.stages
+    : [...new Map(data.tasks.filter(t => t.stage).map(t => [t.stage.id, { id: t.stage.id, name: t.stage.name, fold: false }])).values()];
+  const foldIds = new Set(stages.filter(s => s.fold).map(s => s.id));
+  const tasks = data.tasks.filter(t => F.sub || !t.sub).map(t => {
+    const x = { ...t, dl: dl(t), done: foldIds.has(t.stage?.id) || ["1_done", "1_canceled"].includes(t.state) };
+    x.bucket = bucketOf(x);
+    return x;
+  });
+  return { stages, tasks };
+}
+function passes(t, o = {}){
+  const q = F.q.toLowerCase();
+  if (q && ![t.name, t.so, t.partner, t.parent, ...t.users, ...t.tags, t.stage?.name].join(" ").toLowerCase().includes(q)) return false;
+  if (F.user && (F.user === "__none" ? t.users.length : !t.users.includes(F.user))) return false;
+  if (F.stage && String(t.stage?.id) !== F.stage) return false;
+  if (F.star && t.priority === "0") return false;
+  if (!o.ignoreDone && !F.done && t.done) return false;
+  if (F.from || F.to) {
+    if (!t.dl) return false;
+    if (F.from && t.dl.date < F.from) return false;
+    if (F.to && t.dl.date > F.to) return false;
+  }
+  if (!o.ignoreBucket && F.bucket && t.bucket !== F.bucket) return false;
+  return true;
+}
 
 /* ---------- Render ---------- */
 function render(){
   if (!data) return;
-  const stages = data.stages.length ? data.stages : [...new Map(data.tasks.filter(t => t.stage).map(t => [t.stage.id, { id: t.stage.id, name: t.stage.name, fold: false }])).values()];
-  const stagesById = new Map(stages.map(s => [s.id, s]));
-  const q = filters.q.toLowerCase();
-  const all = data.tasks.map(t => ({ ...t, dl: deadlineInfo(t), done: isDoneStage(t, stagesById) }));
-  const open = all.filter(t => !t.done);
+  const { stages, tasks } = prepared();
+  const open = tasks.filter(t => !t.done);
 
-  // statistik
-  const late = open.filter(t => t.dl && t.dl.n < 0).length;
-  const soon = open.filter(t => t.dl && t.dl.n >= 0 && t.dl.n <= 2).length;
-  const today = ymd(new Date());
-  const movedToday = all.filter(t => parseOdoo(t.stageUpdated)?.date === today).length;
-  const newToday = all.filter(t => parseOdoo(t.created)?.date === today).length;
-  const doneRecent = all.filter(t => t.done).length;
-  $("odooStats").innerHTML = [
-    ["Task aktif", open.length, ""], ["Terlambat", late, late ? "bad" : ""], ["Deadline ≤ 2 hari", soon, soon ? "warn" : ""],
-    ["Pindah tahap hari ini", movedToday, ""], ["Task baru hari ini", newToday, ""], ["Selesai (45 hari)", doneRecent, "ok"]
-  ].map(([l, v, c]) => `<div class="rp-stat ${c}"><b>${v}</b><span>${l}</span></div>`).join("");
+  // pilihan filter
+  fillSelect($("odooStage"), "Semua tahap", stages.map(s => [String(s.id), s.name]), F.stage);
+  const people = [...new Set(tasks.flatMap(t => t.users))].sort();
+  fillSelect($("odooUser"), "Semua", [...people.map(p => [p, p]), ["__none", "— Belum ditugaskan"]], F.user);
+  const subCount = data.tasks.filter(t => t.sub).length;
+  $("odooSubChip").hidden = !subCount; $("odooSubChip").textContent = `Sub-task (${subCount})`;
+
+  // statistik (mengikuti filter cari/tahap/orang/tanggal, bukan filter kotak)
+  const base = tasks.filter(t => passes(t, { ignoreBucket: true, ignoreDone: true }));
+  const cnt = k => base.filter(t => t.bucket === k).length;
+  const activeCount = base.filter(t => !t.done).length;
+  const stat = (k, label, value, sub, ic) => `<button type="button" class="pc-stat s-${k}${F.bucket === k ? " on" : ""}" data-bucket="${k}">
+      <span class="pc-sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ic}"/></svg></span>
+      <span><small>${label}</small><b>${value}</b><em>${sub}</em></span></button>`;
+  $("odooStats").innerHTML =
+    stat("all", "Total SO aktif", activeCount, "semua tahap", "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6") +
+    BUCKETS.filter(b => b.k !== "later").map(b => stat(b.k, b.label, cnt(b.k), b.k === "soon" ? (horizon ? `s/d ${horizon} hari` : "semua ke depan") : b.sub, b.ic)).join("");
   $("tabOdooCount").textContent = open.length;
 
-  // dropdown penanggung jawab
-  const sel = $("odooUser"), cur = sel.value;
-  const people = [...new Set(all.flatMap(t => t.users))].sort();
-  sel.innerHTML = `<option value="">Semua penanggung jawab</option>` + people.map(p => `<option${p === cur ? " selected" : ""}>${esc(p)}</option>`).join("") + `<option value="__none"${cur === "__none" ? " selected" : ""}>— Belum ditugaskan</option>`;
-
-  const match = t =>
-    (!q || [t.name, t.partner, ...t.users, ...t.tags].join(" ").toLowerCase().includes(q)) &&
-    (!filters.user || (filters.user === "__none" ? !t.users.length : t.users.includes(filters.user))) &&
-    (!filters.late || (t.dl && t.dl.n < 0 && !t.done)) &&
-    (!filters.soon || (t.dl && t.dl.n >= 0 && t.dl.n <= 2 && !t.done)) &&
-    (!filters.star || t.priority !== "0");
-
-  const cols = stages.filter(s => filters.done || !s.fold);
-  $("odooBoard").innerHTML = cols.map(s => {
-    const items = all.filter(t => t.stage?.id === s.id && match(t) && (filters.done || !t.done));
-    const total = all.filter(t => t.stage?.id === s.id && (filters.done || !t.done)).length;
-    const kind = t => t.dl && t.dl.n < 0 && !t.done ? "bad" : ((STATE[t.state] || [, "prog"])[1] === "wait" ? "prog" : (STATE[t.state] || [, "prog"])[1]);
-    const seg = ["ok", "warn", "bad", "prog"].map(k => {
-      const c = items.filter(t => kind(t) === k).length;
-      return c ? `<i class="${k}" style="flex:${c}" title="${c}"></i>` : "";
-    }).join("");
-    return `<div class="rp-col${s.fold ? " folded" : ""}">
-      <div class="rp-col-head"><h3>${esc(s.name)}</h3><span>${items.length}${items.length !== total ? "/" + total : ""}</span></div>
-      <div class="rp-seg">${seg || '<i class="none" style="flex:1"></i>'}</div>
-      <div class="rp-cards">${items.length ? items.map(card).join("") : `<div class="rp-empty">Tidak ada task</div>`}</div>
-    </div>`;
-  }).join("");
+  // papan
+  const shown = tasks.filter(t => passes(t)).sort(byUrgency);
+  let cols;
+  if (view === "deadline") {
+    cols = BUCKETS.filter(b => b.k !== "done" || F.done).map(b => ({
+      key: b.k, title: b.label, cls: "b-" + b.k, items: shown.filter(t => t.bucket === b.k),
+      extra: b.k === "soon" ? horizonSelect() : ""
+    }));
+  } else {
+    cols = stages.filter(s => F.done || !s.fold).map(s => ({
+      key: "s" + s.id, title: s.name, cls: "b-stage", items: shown.filter(t => t.stage?.id === s.id), extra: ""
+    }));
+  }
+  if (F.bucket && F.bucket !== "all" && view === "deadline") cols = cols.filter(c => c.key === F.bucket);
+  $("odooBoard").className = "rp-board v-" + view;
+  $("odooBoard").innerHTML = cols.map(c => `
+    <div class="rp-col ${c.cls}">
+      <div class="rp-col-head"><h3>${esc(c.title)}</h3>${c.extra}<span class="rp-count">${c.items.length}</span></div>
+      <div class="rp-cards">${c.items.length ? c.items.map((t, i) => card(t, i)).join("") : `<div class="rp-empty">Tidak ada task</div>`}</div>
+    </div>`).join("") || `<div class="rp-empty" style="grid-column:1/-1">Tidak ada task yang cocok dengan filter.</div>`;
+  const hs = $("pcHorizon"); if (hs) hs.addEventListener("change", e => { horizon = Number(e.target.value); lsSet(LS.horizon, horizon); render(); });
 }
-
+function fillSelect(sel, allLabel, opts, cur){
+  const html = `<option value="">${allLabel}</option>` + opts.map(([v, l]) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(l)}</option>`).join("");
+  if (sel.innerHTML !== html) sel.innerHTML = html;
+}
+function horizonSelect(){
+  return `<select class="pc-hz" id="pcHorizon" aria-label="Rentang 2 hari+">${[[7, "s/d 7 hari"], [14, "s/d 14 hari"], [30, "s/d 30 hari"], [0, "semua"]]
+    .map(([v, l]) => `<option value="${v}"${v === horizon ? " selected" : ""}>${l}</option>`).join("")}</select>`;
+}
 function card(t, i){
   const st = STATE[t.state];
-  const dl = t.dl ? `<span class="rp-dl ${t.done ? "" : t.dl.cls}">${t.dl.label}</span>` : "";
   const users = t.users.map(u => `<span class="rp-av" title="${esc(u)}" style="--h:${hue(u)}">${esc(initials(u))}</span>`).join("");
-  const tags = t.tags.map(g => `<span class="rp-tag">${esc(g)}</span>`).join("");
-  return `<a class="rp-card${t.dl && t.dl.n < 0 && !t.done ? " is-late" : ""}" href="${esc(t.url)}" target="_blank" rel="noopener" style="--i:${Math.min(i, 12)}">
+  const due = t.dl
+    ? `<div class="pc-due ${t.done ? "done" : t.dl.cls}"><span class="pc-date">${esc(t.dl.text)}${t.dl.time ? ` · ${esc(t.dl.time)}` : ""}</span><span class="pc-cd">${t.done ? "Selesai" : esc(t.dl.cd)}</span></div>`
+    : `<div class="pc-due none"><span class="pc-date">Tanpa deadline</span></div>`;
+  return `<button type="button" class="rp-card b-${t.bucket}" data-id="${t.id}" style="--i:${Math.min(i, 12)}">
     <div class="rp-card-title">${t.priority !== "0" ? '<span class="rp-star" title="Prioritas">★</span>' : ""}${esc(t.name)}</div>
-    ${t.partner ? `<div class="rp-partner">${esc(t.partner)}</div>` : ""}
-    ${tags ? `<div class="rp-tags">${tags}</div>` : ""}
+    ${t.sub && t.parent ? `<div class="rp-partner">↳ ${esc(t.parent)}</div>` : ""}
+    ${(t.partner || t.so) ? `<div class="rp-partner">${esc([t.so, t.partner].filter(Boolean).join(" · "))}</div>` : ""}
+    ${due}
     <div class="rp-card-foot">
-      ${dl}
-      ${st ? `<span class="rp-state ${st[1]}" title="${st[0]}"><i></i>${st[0]}</span>` : ""}
+      ${view === "deadline" && t.stage ? `<span class="pc-stage">${esc(t.stage.name)}</span>` : ""}
+      ${st && st[1] !== "prog" ? `<span class="rp-state ${st[1]}"><i></i>${st[0]}</span>` : ""}
       <span class="rp-avs">${users}</span>
     </div>
-    <div class="rp-upd">Diubah ${ago(t.updated)}</div>
-  </a>`;
+  </button>`;
 }
 
-/* ---------- Ambil data ---------- */
+/* ---------- Panel rincian (tanpa membuka Odoo) ---------- */
+const ALLOWED = new Set(["P","BR","B","STRONG","I","EM","U","S","UL","OL","LI","A","SPAN","DIV","H1","H2","H3","H4","H5","H6","BLOCKQUOTE","PRE","CODE","TABLE","THEAD","TBODY","TR","TD","TH","HR","SMALL","SUP","SUB"]);
+const DROP = new Set(["SCRIPT","STYLE","IFRAME","OBJECT","EMBED","FORM","INPUT","BUTTON","TEXTAREA","SELECT","LINK","META","SVG","MATH","IMG","VIDEO","AUDIO"]);
+function sanitize(html){
+  const doc = new DOMParser().parseFromString(`<div>${html || ""}</div>`, "text/html");
+  const walk = node => {
+    [...node.children].forEach(el => {
+      if (DROP.has(el.tagName)) { el.remove(); return; }
+      walk(el);
+      if (!ALLOWED.has(el.tagName)) { el.replaceWith(...el.childNodes); return; }
+      [...el.attributes].forEach(a => { if (!(el.tagName === "A" && a.name === "href")) el.removeAttribute(a.name); });
+      if (el.tagName === "A") {
+        const h = el.getAttribute("href") || "";
+        if (/^(https?:|mailto:|tel:)/i.test(h)) { el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener noreferrer"); }
+        else el.removeAttribute("href");
+      }
+    });
+  };
+  const root = doc.body.firstElementChild; walk(root);
+  return root.innerHTML.trim();
+}
+const detailCache = new Map();
+function openDrawer(id){
+  const t = data?.tasks.find(x => x.id === id); if (!t) return;
+  const d = dl(t);
+  $("pcDTitle").textContent = t.name;
+  $("pcDKicker").textContent = [t.so, t.stage?.name].filter(Boolean).join(" · ") || "Rincian task";
+  $("pcDBody").innerHTML = detailHTML({ ...t, description: null, children: [], notes: [] }, d, true);
+  $("pcScrim").hidden = false; $("pcDrawer").setAttribute("aria-hidden", "false"); document.body.classList.add("pc-open");
+  $("pcClose").focus();
+  const cached = detailCache.get(id);
+  if (cached && Date.now() - cached.at < 60000) { $("pcDBody").innerHTML = detailHTML(cached.task, dl(cached.task), false); return; }
+  fetchDetail(id).then(task => {
+    detailCache.set(id, { at: Date.now(), task });
+    if ($("pcDrawer").getAttribute("aria-hidden") === "false" && $("pcDTitle").textContent === t.name) $("pcDBody").innerHTML = detailHTML(task, dl(task), false);
+  }).catch(err => {
+    const box = $("pcDBody").querySelector(".pc-desc"); if (box) box.innerHTML = `<p class="pc-muted">Rincian belum bisa dimuat: ${esc(err.message || err)}</p>`;
+  });
+}
+function closeDrawer(){
+  $("pcScrim").hidden = true; $("pcDrawer").setAttribute("aria-hidden", "true"); document.body.classList.remove("pc-open");
+}
+function row(label, value){ return value ? `<div class="pc-row"><span>${label}</span><b>${value}</b></div>` : ""; }
+function detailHTML(t, d, loadingDesc){
+  const st = STATE[t.state];
+  const fmt = v => { const p = parseOdoo(v); return p ? fmtLong(p) + (p.dateOnly ? "" : " · " + fmtTime(p)) : ""; };
+  const due = d ? `<div class="pc-due big ${d.cls}"><span class="pc-date">${esc(d.text)}${d.time ? " · " + esc(d.time) : ""}</span><span class="pc-cd">${esc(d.cd)}</span></div>`
+               : `<div class="pc-due big none"><span class="pc-date">Tanpa deadline</span></div>`;
+  return `
+    ${due}
+    <div class="pc-pills">
+      ${t.stage ? `<span class="pc-stage">${esc(typeof t.stage === "string" ? t.stage : t.stage.name)}</span>` : ""}
+      ${st ? `<span class="rp-state ${st[1]}"><i></i>${st[0]}</span>` : ""}
+      ${t.priority !== "0" ? `<span class="pc-stage star">★ Prioritas</span>` : ""}
+      ${(t.tags || []).map(g => `<span class="rp-tag">${esc(g)}</span>`).join("")}
+    </div>
+    <div class="pc-grid">
+      ${row("No. SO", esc(t.so || ""))}
+      ${row("Pelanggan", esc(t.partner || ""))}
+      ${row("Telepon", esc(t.phone || ""))}
+      ${row("Penanggung jawab", esc((t.users || []).join(", ")) || "—")}
+      ${row("Task induk", esc(t.parent || ""))}
+      ${row("Dibuat", esc(fmt(t.created)))}
+      ${row("Ditugaskan", esc(fmt(t.assigned)))}
+    </div>
+    <h3 class="pc-h">Deskripsi</h3>
+    <div class="pc-desc">${loadingDesc ? `<div class="pc-skel"></div><div class="pc-skel s2"></div><div class="pc-skel s3"></div>` : (sanitize(t.description) || `<p class="pc-muted">Tidak ada deskripsi di Odoo.</p>`)}</div>
+    ${(t.children || []).length ? `<h3 class="pc-h">Sub-task (${t.children.length})</h3><ul class="pc-list">${t.children.map(c => `<li><b>${esc(c.name)}</b><span>${esc(c.stage || "")}${STATE[c.state] ? " · " + STATE[c.state][0] : ""}</span></li>`).join("")}</ul>` : ""}
+    ${(t.notes || []).length ? `<h3 class="pc-h">Catatan terakhir</h3><div class="pc-notes">${t.notes.map(n => `<div class="pc-note"><div><b>${esc(n.author)}</b><span>${esc(fmt(n.date))}</span></div>${sanitize(n.body)}</div>`).join("")}</div>` : ""}`;
+}
+async function api(query){
+  const { data: s } = await sb.auth.getSession();
+  const token = s.session?.access_token;
+  if (!token) { const e = new Error("Silakan login staf."); e.code = "login"; throw e; }
+  const r = await fetch(FN_URL + (query || ""), { headers: { Authorization: "Bearer " + token, apikey: cfg.publishableKey } });
+  let body = null; try { body = await r.json(); } catch (e) {}
+  if (!r.ok || !body?.ok) {
+    const e = new Error(body?.error || body?.message || "HTTP " + r.status);
+    e.code = body?.code || (r.status === 404 ? "notfound" : ""); throw e;
+  }
+  return body;
+}
+async function fetchDetail(id){ return (await api("?task=" + id)).task; }
+
+/* ---------- Ambil data papan ---------- */
 const ERR_HELP = {
   config: "Fungsi Supabase belum lengkap pengaturannya. Ikuti PANDUAN-ODOO.txt langkah 3 (isi secret ODOO_URL dan ODOO_SESSION).",
-  odoo_session: "Cookie Odoo sudah tidak berlaku (logout / kedaluwarsa). Ambil cookie session_id baru dari DevTools lalu ganti secret ODOO_SESSION di Supabase (PANDUAN-ODOO.txt langkah 3).",
+  odoo_session: "Cookie Odoo sudah tidak berlaku (logout / kedaluwarsa). Ambil cookie session_id baru dari DevTools lalu ganti secret ODOO_SESSION di Supabase.",
   odoo_down: "Server Odoo starprint.click tidak bisa dihubungi dari Supabase. Coba lagi beberapa saat.",
   forbidden: "Akun ini belum diizinkan. Tambahkan ke daftar staf (sama seperti akses garansi).",
   notfound: "Fungsi odoo-tasks belum di-deploy di Supabase. Ikuti PANDUAN-ODOO.txt langkah 1–2."
 };
 function showError(code, msg){
-  const box = $("odooError");
-  box.hidden = false;
-  box.innerHTML = `<b>Data Odoo belum bisa dimuat.</b> ${esc(msg || "")}${ERR_HELP[code] ? `<br><span>${esc(ERR_HELP[code])}</span>` : ""}`;
+  $("odooError").hidden = false;
+  $("odooError").innerHTML = `<b>Data Odoo belum bisa dimuat.</b> ${esc(msg || "")}${ERR_HELP[code] ? `<br><span>${esc(ERR_HELP[code])}</span>` : ""}`;
   $("odooLive").className = "rp-live bad";
-  $("odooUpdated").textContent = "Gagal memuat · " + new Date().toLocaleTimeString("id-ID", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }) + " WITA";
+  $("odooUpdated").textContent = "Gagal memuat";
 }
 async function load(){
   if (loading || !sb) return;
   loading = true; $("odooRefresh").disabled = true; $("odooRefresh").textContent = "⟳ Memuat…";
   try {
-    const { data: s } = await sb.auth.getSession();
-    const token = s.session?.access_token;
-    if (!token) { gate(true); return; }
-    const r = await fetch(FN_URL, { headers: { Authorization: "Bearer " + token, apikey: cfg.publishableKey } });
-    let body = null; try { body = await r.json(); } catch (e) {}
-    if (r.status === 404 && !body?.code) return showError("notfound", "");
-    if (!r.ok || !body?.ok) {
-      if (body?.code === "login") { gate(true, body.error); return; }
-      return showError(body?.code || "", body?.error || body?.message || ("HTTP " + r.status));
-    }
-    data = body;
+    data = await api("");
+    fetchedAt = Date.now();
     $("odooError").hidden = true;
     $("odooLive").className = "rp-live ok";
     $("odooProject").textContent = data.project?.name || "Project Odoo";
-    $("odooOpen").href = `${data.odooUrl}/odoo/project/${data.project?.id || 4}/tasks`;
-    const t = new Date(data.fetchedAt);
-    $("odooUpdated").textContent = `Diperbarui ${t.toLocaleTimeString("id-ID", { timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit" })} WITA · ${data.tasks.length} task · sumber: ${data.source === "api_key" ? "API key" : "cookie session"}`;
-    render();
+    render(); tick();
   } catch (e) {
-    showError("", (e && e.message) || String(e));
+    if (e.code === "login") gate(true, e.message); else showError(e.code, e.message);
   } finally {
     loading = false; $("odooRefresh").disabled = false; $("odooRefresh").textContent = "⟳ Refresh";
   }
@@ -1335,11 +1492,17 @@ function schedule(){
   clearInterval(timer);
   if ($("odooAuto").checked) timer = setInterval(() => { if (!document.hidden && !$("paneOdoo").hidden) load(); }, 60000);
 }
+function tick(){
+  const now = new Date();
+  $("pcDate").textContent = new Intl.DateTimeFormat("id-ID", { timeZone: TZ, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
+  $("pcTime").textContent = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(now);
+  if (fetchedAt) $("odooUpdated").textContent = "Terakhir diperbarui " + relTime(fetchedAt);
+}
+setInterval(tick, 1000); tick();
 
 /* ---------- Login staf ---------- */
 function gate(show, msg){
-  $("odooLogin").hidden = !show;
-  $("odooApp").hidden = show;
+  $("odooLogin").hidden = !show; $("odooApp").hidden = show;
   if (msg) $("odooLoginMsg").textContent = msg;
 }
 $("odooLoginForm").addEventListener("submit", async e => {
@@ -1355,16 +1518,56 @@ $("odooLoginForm").addEventListener("submit", async e => {
 });
 $("odooLogout").addEventListener("click", async () => { await sb.auth.signOut(); data = null; gate(true, "Anda sudah keluar."); });
 
-/* ---------- Filter ---------- */
-let qt; $("odooSearch").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { filters.q = e.target.value.trim(); render(); }, 120); });
-$("odooUser").addEventListener("change", e => { filters.user = e.target.value; render(); });
-document.querySelectorAll(".rp-fchip").forEach(b => b.addEventListener("click", () => {
-  const k = b.dataset.f; filters[k] = !filters[k]; b.setAttribute("aria-pressed", String(filters[k])); render();
+/* ---------- Filter & interaksi ---------- */
+let qt; $("odooSearch").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { F.q = e.target.value.trim(); render(); }, 120); });
+$("odooUser").addEventListener("change", e => { F.user = e.target.value; render(); });
+$("odooStage").addEventListener("change", e => { F.stage = e.target.value; render(); });
+$$(".rp-fchip[data-f]").forEach(b => b.addEventListener("click", () => {
+  const k = b.dataset.f; F[k] = !F[k]; b.setAttribute("aria-pressed", String(F[k])); render();
 }));
+function setRange(from, to, chip){
+  F.from = from; F.to = to; $("odooFrom").value = from; $("odooTo").value = to;
+  $$(".rp-fchip[data-range]").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+  $("odooRangeClear").hidden = !(from || to);
+  render();
+}
+$$(".rp-fchip[data-range]").forEach(b => b.addEventListener("click", () => {
+  const today = ymd(new Date()), add = n => ymd(new Date(Date.now() + n * 86400000));
+  const r = b.dataset.range;
+  if (r === "today") setRange(today, today, b);
+  else if (r === "week") setRange(today, add(6), b);
+  else if (r === "month") { const [y, m] = today.split("-").map(Number); setRange(`${y}-${String(m).padStart(2, "0")}-01`, ymd(new Date(Date.UTC(y, m, 0, 12))), b); }
+  else setRange("", "", null);
+}));
+["odooFrom", "odooTo"].forEach(id => $(id).addEventListener("change", () => {
+  let a = $("odooFrom").value, z = $("odooTo").value;
+  if (a && z && a > z) [a, z] = [z, a];
+  setRange(a, z, null);
+}));
+$$(".pc-seg button").forEach(b => {
+  b.setAttribute("aria-pressed", String(b.dataset.view === view));
+  b.addEventListener("click", () => {
+    view = b.dataset.view; lsSet(LS.view, view);
+    $$(".pc-seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  });
+});
+$("odooStats").addEventListener("click", e => {
+  const b = e.target.closest(".pc-stat"); if (!b) return;
+  const k = b.dataset.bucket;
+  F.bucket = (k === "all" || F.bucket === k) ? "" : k;
+  if (k === "done" && F.bucket === "done" && !F.done) { F.done = true; $("odooDoneChip").setAttribute("aria-pressed", "true"); }
+  render();
+});
+$("odooBoard").addEventListener("click", e => {
+  const c = e.target.closest(".rp-card[data-id]"); if (c) openDrawer(Number(c.dataset.id));
+});
+$("pcClose").addEventListener("click", closeDrawer);
+$("pcScrim").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 $("odooRefresh").addEventListener("click", load);
 $("odooAuto").addEventListener("change", schedule);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && data && !$("paneOdoo").hidden) load(); });
-tabs.odoo[0].addEventListener("click", () => { if (sb && !data) load(); });
 
 /* ---------- Mulai ---------- */
 (async () => {

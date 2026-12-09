@@ -158,7 +158,8 @@ async function loadBoard() {
   ], [
     "name", "stage_id", "date_deadline", "user_ids", "priority", "state", "kanban_state",
     "create_date", "write_date", "date_last_stage_update", "partner_id", "tag_ids", "sequence",
-  ], { order: "sequence asc, priority desc, id desc", limit: 600 });
+    "parent_id", "display_in_project", "sale_order_id",
+  ], { order: "sequence asc, priority desc, id desc", limit: 1000 });
 
   const userIds = [...new Set(tasks.flatMap((t: any) => t.user_ids || []))] as number[];
   const tagIds = [...new Set(tasks.flatMap((t: any) => t.tag_ids || []))] as number[];
@@ -184,6 +185,10 @@ async function loadBoard() {
       stageUpdated: t.date_last_stage_update || null,
       partner: m2o(t.partner_id)?.name || null,
       tags: (t.tag_ids || []).map((id: number) => tags.get(id)).filter(Boolean),
+      parent: m2o(t.parent_id)?.name || null,
+      so: m2o(t.sale_order_id)?.name || null,
+      // sub-task = tidak tampil di papan project Odoo (Odoo 17+: display_in_project=false)
+      sub: t.display_in_project === false || (t.display_in_project === undefined && !!t.parent_id),
       url: `${ODOO_URL}/odoo/project/${PROJECT_ID}/tasks/${t.id}`,
     })),
   };
@@ -191,12 +196,53 @@ async function loadBoard() {
   return body;
 }
 
+/* ---------- Rincian satu task (deskripsi, sub-task, catatan) ---------- */
+async function loadTask(id: number) {
+  const rows = await searchRead("project.task", [["id", "=", id], ["project_id", "=", PROJECT_ID]], [
+    "name", "description", "stage_id", "date_deadline", "user_ids", "priority", "state", "kanban_state",
+    "create_date", "write_date", "date_assign", "date_end", "partner_id", "tag_ids", "parent_id",
+    "child_ids", "sale_order_id", "sale_line_id", "partner_phone", "email_from", "allocated_hours",
+  ], { limit: 1 });
+  if (!rows.length) throw new HttpError(404, "Task tidak ditemukan di project ini.", "not_found");
+  const t = rows[0];
+  const [users, tags] = await Promise.all([namesOf("res.users", t.user_ids || []), namesOf("project.tags", t.tag_ids || [])]);
+  let children: unknown[] = [];
+  if ((t.child_ids || []).length) {
+    try {
+      const ch = await searchRead("project.task", [["id", "in", t.child_ids]], ["name", "stage_id", "state", "date_deadline"], { limit: 50 });
+      children = ch.map((c: any) => ({ id: c.id, name: c.name, stage: m2o(c.stage_id)?.name || null, state: c.state || null, deadline: c.date_deadline || null }));
+    } catch { /* abaikan */ }
+  }
+  let notes: unknown[] = [];
+  try {
+    const msgs = await searchRead("mail.message", [["model", "=", "project.task"], ["res_id", "=", id], ["message_type", "in", ["comment", "email"]]],
+      ["body", "author_id", "date", "subtype_id"], { order: "date desc", limit: 8 });
+    notes = msgs.filter((m: any) => m.body && String(m.body).replace(/<[^>]*>/g, "").trim())
+      .map((m: any) => ({ author: m2o(m.author_id)?.name || "-", date: m.date, body: m.body }));
+  } catch { /* hak akses pesan bisa berbeda; abaikan */ }
+  return {
+    ok: true,
+    task: {
+      id: t.id, name: t.name, description: t.description || "",
+      stage: m2o(t.stage_id)?.name || null, deadline: t.date_deadline || null,
+      users: (t.user_ids || []).map((u: number) => users.get(u) || `User ${u}`),
+      tags: (t.tag_ids || []).map((g: number) => tags.get(g)).filter(Boolean),
+      priority: String(t.priority || "0"), state: t.state || t.kanban_state || null,
+      created: t.create_date || null, updated: t.write_date || null, assigned: t.date_assign || null, ended: t.date_end || null,
+      partner: m2o(t.partner_id)?.name || null, phone: t.partner_phone || null, email: t.email_from || null,
+      parent: m2o(t.parent_id)?.name || null, so: m2o(t.sale_order_id)?.name || null, soLine: m2o(t.sale_line_id)?.name || null,
+      hours: t.allocated_hours || null, children, notes,
+    },
+  };
+}
+
 Deno.serve(async (req) => {
   const headers = { ...cors(req.headers.get("origin")), "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
   if (req.method === "OPTIONS") return new Response("ok", { headers });
   try {
     await requireStaff(req);
-    const body = await loadBoard();
+    const taskId = Number(new URL(req.url).searchParams.get("task") || 0);
+    const body = taskId > 0 ? await loadTask(Math.floor(taskId)) : await loadBoard();
     return new Response(JSON.stringify(body), { headers });
   } catch (e) {
     const err = e instanceof HttpError ? e : new HttpError(500, (e as Error).message || "Kesalahan tidak dikenal");
