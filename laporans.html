@@ -315,38 +315,22 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <span class="sp-kicker"><b>Tim</b> Laporan &amp; progres</span><h1>Laporan Kegiatan</h1>
-      <div class="sub">Progres task Odoo secara langsung + laporan harian tim lapangan &amp; operator</div>
-    </div>
-
-    <div class="top-actions">
-      <button class="btn" id="btnRefresh" title="Ambil data terbaru dari Google Sheet">🔄 Refresh</button>
-      <button class="btn btn-primary" id="btnKeuangan" title="Buka laporan keuangan (butuh password)">💰 Laporan Keuangan</button>
+      <span class="sp-kicker"><b>Odoo</b> Production control</span><h1>Laporan Produksi</h1>
+      <div class="sub">Progres order dari Odoo, diperbarui otomatis tiap menit.</div>
     </div>
   </div>
 </header>
-<!-- ========== TAB: Task Odoo / Laporan harian ========== -->
-<div class="rp-tabs" role="tablist" aria-label="Jenis laporan">
-  <button type="button" role="tab" id="tabOdoo" aria-controls="paneOdoo" aria-selected="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>
-    Production Control <span class="rp-tab-count" id="tabOdooCount"></span>
-  </button>
-  <button type="button" role="tab" id="tabSheet" aria-controls="paneSheet" aria-selected="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
-    Laporan harian (Sheet)
-  </button>
-</div>
-
 <section class="rp-odoo" id="paneOdoo" role="tabpanel" aria-labelledby="tabOdoo">
   <!-- Login staf (Supabase, sama dengan garansi) -->
   <div class="rp-login card" id="odooLogin" hidden>
-    <h2>Login staf untuk melihat task Odoo</h2>
-    <p class="mini">Pakai akun staf yang sama dengan modul garansi. Data Odoo diambil lewat server Supabase, cookie Odoo tidak pernah tampil di browser.</p>
-    <form id="odooLoginForm" class="rp-login-form">
-      <div><label for="odooEmail">Email staf</label><input id="odooEmail" type="email" autocomplete="username" required></div>
-      <div><label for="odooPass">Password</label><input id="odooPass" type="password" autocomplete="current-password" required></div>
-      <button class="btn btn-primary" id="odooLoginBtn" type="submit">Masuk</button>
+    <div class="rp-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <h2>Masukkan password</h2>
+    <p class="mini">Laporan produksi hanya untuk tim STARPRINT.</p>
+    <form id="odooLoginForm" class="rp-login-form pw">
+      <div><label for="odooPass" class="sr-only">Password</label><input id="odooPass" type="password" autocomplete="current-password" placeholder="Password laporan" required></div>
+      <button class="btn btn-primary" id="odooLoginBtn" type="submit">Buka laporan</button>
     </form>
+    <label class="rp-remember"><input type="checkbox" id="odooRemember" checked> Ingat di perangkat ini</label>
     <p class="rp-msg" id="odooLoginMsg" role="status"></p>
   </div>
 
@@ -359,19 +343,6 @@
       </div>
       <label class="pc-field pc-search"><span>Cari SO</span>
         <input id="odooSearch" type="search" placeholder="No. SO, pelanggan, barang…" autocomplete="off"></label>
-      <label class="pc-field"><span>Tahap</span>
-        <select id="odooStage"><option value="">Semua tahap</option></select></label>
-      <label class="pc-field"><span>Penanggung jawab</span>
-        <select id="odooUser"><option value="">Semua</option></select></label>
-      <div class="pc-clock"><small id="pcDate">—</small><b id="pcTime">--:--:--</b></div>
-      <div class="pc-live">
-        <div><span class="rp-live" id="odooLive"></span><b>Live dari Odoo</b></div>
-        <small id="odooUpdated">Memuat…</small>
-        <div class="pc-live-actions">
-          <button class="pc-mini" id="odooRefresh" type="button" title="Ambil data terbaru">⟳ Refresh</button>
-          <button class="pc-mini" id="odooLogout" type="button">Keluar</button>
-        </div>
-      </div>
     </div>
 
     <!-- Statistik (klik = filter cepat) -->
@@ -416,773 +387,7 @@
   <div class="pc-dbody" id="pcDBody"></div>
 </aside>
 
-<div class="container" id="paneSheet">
-
-  <!-- CARD 1: FILTER + RINGKASAN -->
-  <div class="card" style="margin-bottom:14px;">
-    <h2>Filter</h2>
-
-    <div class="controls">
-      <div>
-        <label for="dateFrom">Dari Tanggal</label>
-        <input id="dateFrom" type="date" />
-      </div>
-
-      <div>
-        <label for="dateTo">Sampai Tanggal</label>
-        <input id="dateTo" type="date" />
-      </div>
-
-      <div class="full">
-        <label for="search">Cari (di semua tugas)</label>
-        <input id="search" type="text" placeholder="contoh: pemasangan, cutting, plang..." />
-      </div>
-
-      <button class="btn btn-primary" id="btnApply">Terapkan</button>
-    </div>
-
-    <!-- Ringkasan (chips) -->
-    <div class="chips" id="chips"></div>
-  </div>
-
-  <!-- CARD 2: LAPORAN -->
-  <div class="card">
-    <h2>Daftar Laporan</h2>
-    <div class="mini">Tombol "Copy Tugas" akan muncul otomatis jika lewat jam 17:00 WITA</div>
-
-    <div class="table-wrap" aria-label="Tabel laporan (scroll ke samping di HP)">
-      <table>
-        <thead>
-          <tr>
-            <th style="width:190px;">Tanggal</th>
-            <th>Tugas Tim Lapangan</th>
-            <th>Tugas Tim Operator</th>
-            <th style="width:110px;">Total Task</th>
-          </tr>
-        </thead>
-        <tbody id="tbody">
-          <tr><td colspan="4" class="muted" style="padding:14px;">Memuat data…</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="status">
-      <span class="dot" id="statusDot"></span>
-      <span id="statusText">Menyiapkan…</span>
-      <span class="pill" id="debugGid" title="gid sheet yang dipakai">gid: -</span>
-      <span class="pill" id="debugSource" title="endpoint data yang dipakai">source: csv</span>
-    </div>
-  </div>
-
-  <div class="footer">
-    © <span id="year"></span> • GitHub Pages One-Page • Data: Google Sheets
-  </div>
-
-</div>
-
-
-<script>
-/***********************
- * CONFIG
- ***********************/
-const PUBLISHED_HTML_URL =
-  "https://docs.google.com/spreadsheets/d/e/2PACX-1vRtAXhDpGqAuq5YjCpovQDg5SftjAGYllHqQ4F-VvxKWxzgxSDpxuqRGEC6xlgS57unBdJ2PsZnvlx5/pubhtml";
-
-const TARGET_SHEET_NAME = "Kegiatan";
-const KEUANGAN_PASSWORD = "AdvertisingJaya";
-const LIBUR_KEYWORDS = ["libur", "off", "holiday", "cuti"];
-
-// timezone rule for "Copy Tugas" on today
-const TIMEZONE_WITA = "Asia/Makassar";
-const TODAY_COPY_SHOW_HOUR = 17; // >= 17:00 WITA
-
-// network hardening
-const FETCH_TIMEOUT_MS = 12000;
-const FETCH_RETRIES = 3;        // total percobaan = 1 + retries
-const RETRY_BASE_DELAY_MS = 550;
-
-/***********************
- * STATE
- ***********************/
-let RAW_ROWS = [];      // semua data
-let LAST_FILTERED = []; // hasil filter terakhir (buat re-render tombol copy today)
-let __loading = false;
-
-/***********************
- * UI HELPERS
- ***********************/
-function setStatus(type, text){
-  const dot = document.getElementById("statusDot");
-  dot.classList.remove("ok","bad");
-  if(type === "ok") dot.classList.add("ok");
-  if(type === "bad") dot.classList.add("bad");
-  document.getElementById("statusText").textContent = text;
-}
-function escapeHtml(str){
-  return String(str ?? "")
-    .replaceAll("&","&amp;")
-    .replaceAll("<","&lt;")
-    .replaceAll(">","&gt;");
-}
-function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
-
-/***********************
- * TIME (WITA)
- ***********************/
-function getWitaParts(){
-  const dtf = new Intl.DateTimeFormat("en-US", {
-    timeZone: TIMEZONE_WITA,
-    hour12: false,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit"
-  });
-  const parts = dtf.formatToParts(new Date());
-  const get = (t) => parts.find(p => p.type === t)?.value;
-  return {
-    year: Number(get("year")),
-    month: Number(get("month")),
-    day: Number(get("day")),
-    hour: Number(get("hour")),
-    minute: Number(get("minute")),
-    second: Number(get("second"))
-  };
-}
-function isAfter1700Wita(){
-  const p = getWitaParts();
-  return (p.hour > TODAY_COPY_SHOW_HOUR) || (p.hour === TODAY_COPY_SHOW_HOUR); // >= 17
-}
-
-/***********************
- * FETCH (retry + timeout + backoff)
- ***********************/
-async function fetchTextWithRetry(url, {timeoutMs=FETCH_TIMEOUT_MS, retries=FETCH_RETRIES} = {}){
-  let lastErr = null;
-
-  for(let attempt=0; attempt<=retries; attempt++){
-    const controller = new AbortController();
-    const t = setTimeout(() => controller.abort(), timeoutMs);
-
-    const u = new URL(url);
-    u.searchParams.set("_ts", String(Date.now())); // cache-bust
-
-    try{
-      const res = await fetch(u.toString(), {
-        cache: "no-store",
-        signal: controller.signal,
-        headers: { "Accept": "text/plain,text/html,*/*" }
-      });
-
-      if(!res.ok){
-        if((res.status === 429 || res.status >= 500) && attempt < retries){
-          const backoff = RETRY_BASE_DELAY_MS * Math.pow(2, attempt);
-          await sleep(backoff);
-          continue;
-        }
-        throw new Error(`HTTP ${res.status} ${res.statusText}`);
-      }
-      return await res.text();
-    }catch(err){
-      lastErr = err;
-      const isAbort = String(err?.name || "").toLowerCase().includes("abort");
-      const msg = isAbort ? "Timeout" : (err?.message || String(err));
-
-      if(attempt < retries){
-        const backoff = RETRY_BASE_DELAY_MS * Math.pow(2, attempt);
-        setStatus("", `Koneksi bermasalah (${msg}). Coba ulang... (${attempt+1}/${retries+1})`);
-        await sleep(backoff);
-        continue;
-      }
-    }finally{
-      clearTimeout(t);
-    }
-  }
-  throw lastErr || new Error("Gagal fetch (unknown error)");
-}
-
-/***********************
- * TASK COUNT
- ***********************/
-function cleanTaskText(text){
-  const t = String(text ?? "")
-    .replace(/\u00a0/g, " ")
-    .replace(/\r/g, "")
-    .trim();
-  return /^(?:-|—|–)?$/.test(t) ? "" : t;
-}
-
-function countTasks(text){
-  const t = cleanTaskText(text);
-  if(!t) return 0;
-
-  const lines = t
-    .split(/\n+/)
-    .map(s => s.trim())
-    .filter(Boolean)
-    .filter(s => !/^(?:-|—|–)$/.test(s));
-
-  const bullet = lines.filter(l => /^-\s*\S/.test(l)).length;
-  if(bullet > 0) return bullet;
-
-  if(lines.length === 1 && lines[0].includes(" - ")){
-    return lines[0].split(" - ").map(s=>s.trim()).filter(Boolean).length;
-  }
-
-  return lines.length;
-}
-
-/***********************
- * DATE HELPERS (UTC)
- ***********************/
-function toDateFlexible(v){
-  if(!v) return null;
-  const d = new Date(v);
-  if(!isNaN(d.getTime())){
-    return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-  }
-  const m = String(v).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-  if(m){
-    const dd = Number(m[1]), mm = Number(m[2]), yy = Number(m[3]);
-    const d2 = new Date(Date.UTC(yy, mm-1, dd));
-    if(!isNaN(d2.getTime())) return d2;
-  }
-  return null;
-}
-function fmtDateUTC(d){
-  if(!d) return "-";
-  const y = d.getUTCFullYear();
-  const m = String(d.getUTCMonth()+1).padStart(2,"0");
-  const day = String(d.getUTCDate()).padStart(2,"0");
-  return `${y}-${m}-${day}`;
-}
-function within(d, from, to){
-  if(!d) return false;
-  const t = d.getTime();
-  if(from && t < from.getTime()) return false;
-  if(to && t > to.getTime()) return false;
-  return true;
-}
-function todayUTC(){
-  const p = getWitaParts();
-  return new Date(Date.UTC(p.year, p.month - 1, p.day));
-}
-function isSameDayUTC(a, b){
-  return a && b &&
-    a.getUTCFullYear() === b.getUTCFullYear() &&
-    a.getUTCMonth() === b.getUTCMonth() &&
-    a.getUTCDate() === b.getUTCDate();
-}
-
-/***********************
- * CSV PARSER
- ***********************/
-function parseCSV(text){
-  const rows = [];
-  let row = [];
-  let cur = "";
-  let inQuotes = false;
-
-  for(let i=0;i<text.length;i++){
-    const ch = text[i];
-
-    if(inQuotes){
-      if(ch === '"'){
-        if(text[i+1] === '"'){
-          cur += '"';
-          i++;
-        }else{
-          inQuotes = false;
-        }
-      }else{
-        cur += ch;
-      }
-    }else{
-      if(ch === '"'){
-        inQuotes = true;
-      }else if(ch === ","){
-        row.push(cur);
-        cur = "";
-      }else if(ch === "\n"){
-        row.push(cur);
-        rows.push(row);
-        row = [];
-        cur = "";
-      }else if(ch === "\r"){
-        // ignore
-      }else{
-        cur += ch;
-      }
-    }
-  }
-  row.push(cur);
-  rows.push(row);
-  while(rows.length && rows[rows.length-1].every(c => String(c||"").trim() === "")) rows.pop();
-  return rows;
-}
-
-/***********************
- * SHEET HELPERS
- ***********************/
-function getGidMapFromPubhtml(html){
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  const links = [...doc.querySelectorAll('a[href*="gid="]')];
-  const map = new Map();
-  for(const a of links){
-    const name = (a.textContent || "").trim();
-    const href = a.getAttribute("href") || "";
-    const m = href.match(/gid=(\d+)/);
-    if(!name || !m) continue;
-    map.set(name.toLowerCase(), m[1]);
-  }
-  return map;
-}
-function pubCsvUrl(pubhtml, gid){
-  const base = pubhtml.replace(/\/pubhtml(\?.*)?$/i, "/pub");
-  const p = new URLSearchParams();
-  p.set("gid", gid);
-  p.set("single", "true");
-  p.set("output", "csv");
-  return `${base}?${p.toString()}`;
-}
-
-function normalizeLibur(lap, op){
-  const lapText = cleanTaskText(lap);
-  const opText  = cleanTaskText(op);
-  const combinedLower = `${lapText} ${opText}`.toLowerCase();
-  const keywordLibur = LIBUR_KEYWORDS.some(k => combinedLower.includes(k));
-
-  return {
-    isLibur: keywordLibur,
-    lapangan: keywordLibur ? "LIBUR" : (lapText || "-"),
-    operator: keywordLibur ? "LIBUR" : (opText || "-"),
-    total: keywordLibur ? 0 : (countTasks(lapText) + countTasks(opText))
-  };
-}
-
-function extractRowsFromGrid(grid){
-  const out = [];
-  const tday = todayUTC();
-
-  for(const rawRow of grid){
-    const row = rawRow.map(x => String(x ?? "").replace(/ /g, " ").trim());
-    if(row.every(cell => !cell)) continue;
-
-    const tanggalStr = row[0] || "";
-    const date = toDateFlexible(tanggalStr);
-    if(!date) continue;
-
-    const lap = row[1] || "";
-    const op  = row[2] || "";
-    const norm = normalizeLibur(lap, op);
-
-    out.push({
-      date,
-      tanggalRaw: tanggalStr,
-      lapangan: norm.lapangan,
-      operator: norm.operator,
-      total: norm.total,
-      isLibur: norm.isLibur,
-      isToday: isSameDayUTC(date, tday)
-    });
-  }
-
-  out.sort((a,b)=>{
-    const ta = a.date ? a.date.getTime() : -Infinity;
-    const tb = b.date ? b.date.getTime() : -Infinity;
-    return ta - tb;
-  });
-  return out;
-}
-
-function cellTextWithBreaks(cell){
-  const clone = cell.cloneNode(true);
-  clone.querySelectorAll("br").forEach(br => br.replaceWith("\n"));
-  return String(clone.textContent || "").replace(/\u00a0/g, " ").trim();
-}
-
-function extractRowsFromPublishedHtml(html){
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  const rows = [...doc.querySelectorAll("table tr")]
-    .map(tr => [...tr.querySelectorAll("th,td")].map(cellTextWithBreaks))
-    .filter(row => row.some(cell => String(cell || "").trim()));
-
-  return extractRowsFromGrid(rows);
-}
-
-/***********************
- * LOAD
- ***********************/
-async function loadRows(){
-  const mainHtml = await fetchTextWithRetry(PUBLISHED_HTML_URL);
-
-  const htmlRows = extractRowsFromPublishedHtml(mainHtml);
-  if(htmlRows.length){
-    document.getElementById("debugGid").textContent = "gid: pubhtml";
-    document.getElementById("debugSource").textContent = "source: pubhtml";
-    return htmlRows;
-  }
-
-  // fallback 1: langsung ambil csv default dari publish utama
-  // ini penting kalau publish sheet hanya menampilkan 1 tab aktif dan tidak memunculkan nama tab/gid.
-  try{
-    const defaultCsvUrl = PUBLISHED_HTML_URL.replace(/\/pubhtml(\?.*)?$/i, "/pub?output=csv");
-    const csvTextDefault = await fetchTextWithRetry(defaultCsvUrl);
-    const gridDefault = parseCSV(csvTextDefault);
-    const rowsDefault = extractRowsFromGrid(gridDefault);
-    if(rowsDefault.length){
-      document.getElementById("debugGid").textContent = "gid: default";
-      document.getElementById("debugSource").textContent = "source: csv-default";
-      return rowsDefault;
-    }
-  }catch(_e){
-    // lanjut ke fallback berikutnya
-  }
-
-  // fallback 2: kalau publish punya beberapa tab dan gid tersedia, coba tab bernama TARGET_SHEET_NAME
-  const gidMap = getGidMapFromPubhtml(mainHtml);
-  const gid = gidMap.get(TARGET_SHEET_NAME.toLowerCase());
-  if(gid){
-    document.getElementById("debugGid").textContent = `gid: ${gid}`;
-    document.getElementById("debugSource").textContent = "source: csv-gid";
-
-    const csvText = await fetchTextWithRetry(pubCsvUrl(PUBLISHED_HTML_URL, gid));
-    const grid = parseCSV(csvText);
-    const rows = extractRowsFromGrid(grid);
-    if(rows.length) return rows;
-  }
-
-  throw new Error('Data publish tidak terbaca. Cek apakah sheet masih di-publish dan URL-nya benar.');
-}
-
-/***********************
- * COPY
- ***********************/
-function buildCopyText(r){
-  const dateLabel = r.date ? fmtDateUTC(r.date) : (r.tanggalRaw || "-");
-
-  const lap = (r.lapangan || "").trim();
-  const op  = (r.operator || "").trim();
-
-  const parts = [];
-
-  // tanggal
-  parts.push(`Tanggal: ${dateLabel}`);
-  parts.push(""); // baris kosong
-
-  // tugas lapangan (langsung isinya, tanpa judul)
-  if(lap){
-    parts.push(lap);
-    parts.push(""); // jarak antar grup
-  }
-
-  // tugas operator (langsung isinya)
-  if(op){
-    parts.push(op);
-  }
-
-  return parts.join("\n");
-}
-
-
-async function copyTextToClipboard(text){
-  try{
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  }catch(_e){ /* fallback */ }
-
-  try{
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.left = "-9999px";
-    ta.style.top = "0";
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    const ok = document.execCommand("copy");
-    document.body.removeChild(ta);
-    return ok;
-  }catch(_e2){
-    return false;
-  }
-}
-
-/***********************
- * RENDER
- ***********************/
-function renderChips(filtered){
-  const chips = document.getElementById("chips");
-  const totalRows = filtered.length;
-  const totalTasks = filtered.reduce((s,r)=> s + (r.total || 0), 0);
-  const avgTasks = totalRows ? (totalTasks / totalRows) : 0;
-
-  let busiest = null;
-  for(const r of filtered){
-    if(!busiest || (r.total||0) > (busiest.total||0)) busiest = r;
-  }
-  const busiestLabel = busiest
-    ? (busiest.date ? fmtDateUTC(busiest.date) : (busiest.tanggalRaw || "-"))
-    : "-";
-
-  const todayCount = filtered.filter(r=>r.isToday).length;
-  const liburCount = filtered.filter(r=>r.isLibur).length;
-
-  chips.innerHTML = `
-    <div class="chip">Baris tampil: <b>${totalRows}</b></div>
-    <div class="chip">Total task: <b>${totalTasks}</b></div>
-    <div class="chip">Rata-rata task/hari: <b>${avgTasks.toFixed(2)}</b></div>
-    <div class="chip">Hari tersibuk: <b>${busiestLabel}</b> (<b>${busiest ? busiest.total : 0}</b>)</div>
-    <div class="chip">Hari ini: <b>${todayCount}</b></div>
-    <div class="chip">Libur: <b>${liburCount}</b></div>
-  `;
-}
-
-function shouldShowCopyButton(r){
-  // kalau libur, tetep boleh copy? biasanya tidak perlu — saya hide biar rapi
-  if(r.isLibur) return false;
-
-  // past date: selalu tampil
-  if(!r.isToday) return true;
-
-  // today: tampil hanya setelah >= 17:00 WITA
-  return isAfter1700Wita();
-}
-
-function renderTable(filtered){
-  const tbody = document.getElementById("tbody");
-
-  if(filtered.length === 0){
-    tbody.innerHTML = `<tr><td colspan="4" class="muted" style="padding:14px;">Tidak ada data sesuai filter.</td></tr>`;
-    return;
-  }
-
-  // terbaru di atas
-  const sorted = filtered.slice().sort((a,b)=>{
-    const ta = a.date ? a.date.getTime() : -Infinity;
-    const tb = b.date ? b.date.getTime() : -Infinity;
-    return tb - ta;
-  });
-
-  const html = sorted.map((r) => {
-    const dateLabel = r.date ? fmtDateUTC(r.date) : (r.tanggalRaw || "-");
-    const rowClass = [r.isLibur ? "libur-row" : "", r.isToday ? "today-row" : ""].filter(Boolean).join(" ");
-
-    const badges = [];
-    if(r.isToday){
-      badges.push(`
-        <span class="badge">
-          <span class="live-dot"></span>
-          <span class="blink-text">LIVE TODAY</span>
-        </span>
-      `);
-    }
-    if(r.isLibur){
-      badges.push(`
-        <span class="badge libur">
-          <span class="live-dot" style="animation:none; box-shadow:none;"></span>
-          LIBUR
-        </span>
-      `);
-    }
-
-    const showCopy = shouldShowCopyButton(r);
-    const copyBtnHtml = showCopy ? `
-      <button
-        class="copy-btn"
-        type="button"
-        data-action="copy"
-        data-date="${escapeHtml(dateLabel)}"
-        title="Copy gabungan tugas Lapangan + Operator"
-      >📋 Copy Tugas</button>
-    ` : (r.isToday && !r.isLibur ? `<div class="copy-hint">Copy muncul setelah <b>17:00 WITA</b></div>` : ``);
-
-    return `
-      <tr class="${rowClass}">
-        <td>
-          <div class="date-cell">
-            <span class="date-main">${escapeHtml(dateLabel)}</span>
-            <div class="date-sub">
-              ${badges.join("")}
-              ${copyBtnHtml}
-            </div>
-          </div>
-        </td>
-        <td class="tasks">${escapeHtml(r.lapangan)}</td>
-        <td class="tasks">${escapeHtml(r.operator)}</td>
-        <td class="date-cell">${r.total ?? 0}</td>
-      </tr>
-    `;
-  }).join("");
-
-  tbody.innerHTML = html;
-}
-
-/***********************
- * FILTER
- ***********************/
-function applyFilters(){
-  const fromVal = document.getElementById("dateFrom").value;
-  const toVal = document.getElementById("dateTo").value;
-  const q = document.getElementById("search").value.trim().toLowerCase();
-
-  const from = fromVal ? new Date(fromVal + "T00:00:00Z") : null;
-  const to   = toVal ? new Date(toVal + "T00:00:00Z") : null;
-
-  const filtered = RAW_ROWS.filter(r => {
-    if((from || to) && !r.date) return false;
-    if(r.date && !within(r.date, from, to)) return false;
-    if(q){
-      const hay = (String(r.lapangan||"") + "\n" + String(r.operator||"")).toLowerCase();
-      if(!hay.includes(q)) return false;
-    }
-    return true;
-  });
-
-  LAST_FILTERED = filtered;
-  renderChips(filtered);
-  renderTable(filtered);
-  setStatus("ok", `Tampil: ${filtered.length} baris`);
-}
-
-function setDefaultDateRange(){
-  const dated = RAW_ROWS.filter(r => r.date);
-  if(!dated.length) return;
-  const first = dated[0].date;
-  const last  = dated[dated.length-1].date;
-
-  // default: 60 hari terakhir
-  const from60 = new Date(last.getTime() - 59 * 86400000);
-  const from = (from60.getTime() > first.getTime()) ? from60 : first;
-
-  document.getElementById("dateFrom").value = fmtDateUTC(from);
-  document.getElementById("dateTo").value   = fmtDateUTC(last);
-}
-
-/***********************
- * UPDATE TODAY COPY VISIBILITY (auto show after 17:00)
- ***********************/
-function refreshTodayCopyButtons(){
-  // re-render table hanya kalau ada data today di hasil filter (biar ringan)
-  if(!LAST_FILTERED || LAST_FILTERED.length === 0) return;
-  if(!LAST_FILTERED.some(r => r.isToday && !r.isLibur)) return;
-
-  // kalau sudah lewat 17:00, re-render sekali (supaya tombol muncul)
-  if(isAfter1700Wita()){
-    renderTable(LAST_FILTERED);
-  }else{
-    // sebelum 17:00, tidak perlu re-render berkali-kali (tapi aman kalau dipanggil)
-  }
-}
-
-/***********************
- * LOAD ALL
- ***********************/
-async function loadAll(){
-  if(__loading) return;
-  __loading = true;
-
-  const btnRefresh = document.getElementById("btnRefresh");
-  btnRefresh.disabled = true;
-
-  try{
-    setStatus("", "Memuat data dari Google Sheet…");
-    document.getElementById("tbody").innerHTML =
-      `<tr><td colspan="4" class="muted" style="padding:14px;">Memuat data…</td></tr>`;
-
-    const rows = await loadRows();
-    RAW_ROWS = rows;
-
-    if(!RAW_ROWS.length) throw new Error("Data kosong / tidak terbaca dari sheet.");
-
-    setDefaultDateRange();
-    applyFilters();
-    setStatus("ok", `Berhasil memuat ${RAW_ROWS.length} baris dari tab "${TARGET_SHEET_NAME}".`);
-  }catch(e){
-    console.error(e);
-    setStatus("bad", `Gagal memuat data: ${e.message || String(e)}`);
-    document.getElementById("tbody").innerHTML =
-      `<tr><td colspan="4" class="muted" style="padding:14px;">Gagal memuat data: ${escapeHtml(e.message || String(e))}</td></tr>`;
-  }finally{
-    __loading = false;
-    btnRefresh.disabled = false;
-  }
-}
-
-/***********************
- * EVENTS
- ***********************/
-function setupEvents(){
-  document.getElementById("btnApply").addEventListener("click", applyFilters);
-  document.getElementById("dateFrom").addEventListener("change", applyFilters);
-  document.getElementById("dateTo").addEventListener("change", applyFilters);
-
-  document.getElementById("search").addEventListener("input", () => {
-    clearTimeout(window.__t);
-    window.__t = setTimeout(applyFilters, 180);
-  });
-
-  document.getElementById("btnRefresh").addEventListener("click", loadAll);
-
-  document.getElementById("btnKeuangan").addEventListener("click", () => {
-    const pwd = prompt("Masukkan password untuk membuka Laporan Keuangan:");
-    if(pwd === null) return;
-    if(pwd === KEUANGAN_PASSWORD){
-      window.location.href = "./keuangan.html";
-    }else{
-      alert("Password salah.");
-    }
-  });
-
-  // delegasi klik tombol copy di tabel
-  document.getElementById("tbody").addEventListener("click", async (e) => {
-    const btn = e.target.closest('button[data-action="copy"]');
-    if(!btn) return;
-
-    const dateLabel = btn.getAttribute("data-date") || "-";
-    const row = (LAST_FILTERED || []).find(r => (r.date ? fmtDateUTC(r.date) : (r.tanggalRaw || "-")) === dateLabel)
-             || (RAW_ROWS || []).find(r => (r.date ? fmtDateUTC(r.date) : (r.tanggalRaw || "-")) === dateLabel);
-
-    if(!row){
-      alert("Data baris tidak ditemukan.");
-      return;
-    }
-
-    // rule: today harus >= 17:00 WITA
-    if(row.isToday && !isAfter1700Wita()){
-      alert("Tombol copy untuk hari ini muncul setelah jam 17:00 WITA.");
-      return;
-    }
-
-    const text = buildCopyText(row);
-    const ok = await copyTextToClipboard(text);
-
-    if(ok){
-      const old = btn.textContent;
-      btn.textContent = "✅ Copied";
-      setTimeout(() => btn.textContent = old, 900);
-    }else{
-      alert("Gagal copy. Coba update browser / gunakan Chrome.");
-    }
-  });
-
-  // cek tiap 30 detik supaya tombol hari ini otomatis muncul setelah 17:00 WITA
-  setInterval(refreshTodayCopyButtons, 30000);
-}
-
-/***********************
- * INIT
- ***********************/
-document.getElementById("year").textContent = new Date().getFullYear();
-setupEvents();
-loadAll();
-</script>
 <script src="/tools/garansi/cloud-config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* =========================================================
    Production Control — task Odoo lewat Supabase Edge Function "odoo-tasks"
@@ -1194,25 +399,14 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const cfg = window.STARPRINT_CLOUD || {};
 const FN_URL = (cfg.url || "").replace(/\/+$/, "") + "/functions/v1/odoo-tasks";
 const TZ = "Asia/Makassar";
-const LS = { tab: "starprint.laporan.tab", view: "starprint.pc.view", horizon: "starprint.pc.horizon" };
+const LS = { view: "starprint.pc.view", horizon: "starprint.pc.horizon", pass: "starprint.pc.pass" };
 const lsGet = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
-let sb = null, data = null, timer = null, loading = false, fetchedAt = 0;
+let pass = "", data = null, timer = null, loading = false, fetchedAt = 0;
 let view = lsGet(LS.view, "deadline");
 let horizon = Number(lsGet(LS.horizon, 7));
 const F = { q: "", user: "", stage: "", star: false, done: false, sub: false, from: "", to: "", bucket: "" };
-
-/* ---------- Tab ---------- */
-const tabs = { odoo: [$("tabOdoo"), $("paneOdoo")], sheet: [$("tabSheet"), $("paneSheet")] };
-function showTab(k){
-  Object.entries(tabs).forEach(([key, [btn, pane]]) => { btn.setAttribute("aria-selected", String(key === k)); pane.hidden = key !== k; });
-  const r = $("btnRefresh"); if (r) r.hidden = k !== "sheet";
-  lsSet(LS.tab, k);
-}
-tabs.odoo[0].addEventListener("click", () => { showTab("odoo"); if (sb && !data) load(); });
-tabs.sheet[0].addEventListener("click", () => showTab("sheet"));
-showTab(tabs[lsGet(LS.tab, "odoo")] ? lsGet(LS.tab, "odoo") : "odoo");
 
 /* ---------- Tanggal (WITA) ---------- */
 const ymd = d => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
@@ -1307,9 +501,6 @@ function render(){
   const open = tasks.filter(t => !t.done);
 
   // pilihan filter
-  fillSelect($("odooStage"), "Semua tahap", stages.map(s => [String(s.id), s.name]), F.stage);
-  const people = [...new Set(tasks.flatMap(t => t.users))].sort();
-  fillSelect($("odooUser"), "Semua", [...people.map(p => [p, p]), ["__none", "— Belum ditugaskan"]], F.user);
   const subCount = data.tasks.filter(t => t.sub).length;
   $("odooSubChip").hidden = !subCount; $("odooSubChip").textContent = `Sub-task (${subCount})`;
 
@@ -1323,7 +514,6 @@ function render(){
   $("odooStats").innerHTML =
     stat("all", "Total SO aktif", activeCount, "semua tahap", "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6") +
     BUCKETS.filter(b => b.k !== "later").map(b => stat(b.k, b.label, cnt(b.k), b.k === "soon" ? (horizon ? `s/d ${horizon} hari` : "semua ke depan") : b.sub, b.ic)).join("");
-  $("tabOdooCount").textContent = open.length;
 
   // papan
   const shown = tasks.filter(t => passes(t)).sort(byUrgency);
@@ -1445,10 +635,8 @@ function detailHTML(t, d, loadingDesc){
     ${(t.notes || []).length ? `<h3 class="pc-h">Catatan terakhir</h3><div class="pc-notes">${t.notes.map(n => `<div class="pc-note"><div><b>${esc(n.author)}</b><span>${esc(fmt(n.date))}</span></div>${sanitize(n.body)}</div>`).join("")}</div>` : ""}`;
 }
 async function api(query){
-  const { data: s } = await sb.auth.getSession();
-  const token = s.session?.access_token;
-  if (!token) { const e = new Error("Silakan login staf."); e.code = "login"; throw e; }
-  const r = await fetch(FN_URL + (query || ""), { headers: { Authorization: "Bearer " + token, apikey: cfg.publishableKey } });
+  if (!pass) { const e = new Error("Masukkan password."); e.code = "password"; throw e; }
+  const r = await fetch(FN_URL + (query || ""), { headers: { "x-access-password": pass, apikey: cfg.publishableKey } });
   let body = null; try { body = await r.json(); } catch (e) {}
   if (!r.ok || !body?.ok) {
     const e = new Error(body?.error || body?.message || "HTTP " + r.status);
@@ -1456,72 +644,73 @@ async function api(query){
   }
   return body;
 }
-async function fetchDetail(id){ return (await api("?task=" + id)).task; }
+async function fetchDetail(id){
+  const body = await api("?task=" + id);
+  if (!body.task) throw new Error("Fungsi odoo-tasks di Supabase masih versi lama. Salin ulang isi database/edge-functions/odoo-tasks/index.ts ke Supabase (Edge Functions → odoo-tasks → Code) lalu klik Deploy.");
+  return body.task;
+}
 
 /* ---------- Ambil data papan ---------- */
 const ERR_HELP = {
   config: "Fungsi Supabase belum lengkap pengaturannya. Ikuti PANDUAN-ODOO.txt langkah 3 (isi secret ODOO_URL dan ODOO_SESSION).",
   odoo_session: "Cookie Odoo sudah tidak berlaku (logout / kedaluwarsa). Ambil cookie session_id baru dari DevTools lalu ganti secret ODOO_SESSION di Supabase.",
   odoo_down: "Server Odoo starprint.click tidak bisa dihubungi dari Supabase. Coba lagi beberapa saat.",
-  forbidden: "Akun ini belum diizinkan. Tambahkan ke daftar staf (sama seperti akses garansi).",
+  forbidden: "Akses ditolak.",
   notfound: "Fungsi odoo-tasks belum di-deploy di Supabase. Ikuti PANDUAN-ODOO.txt langkah 1–2."
 };
 function showError(code, msg){
   $("odooError").hidden = false;
   $("odooError").innerHTML = `<b>Data Odoo belum bisa dimuat.</b> ${esc(msg || "")}${ERR_HELP[code] ? `<br><span>${esc(ERR_HELP[code])}</span>` : ""}`;
-  $("odooLive").className = "rp-live bad";
-  $("odooUpdated").textContent = "Gagal memuat";
 }
 async function load(){
-  if (loading || !sb) return;
-  loading = true; $("odooRefresh").disabled = true; $("odooRefresh").textContent = "⟳ Memuat…";
+  if (loading || !pass) return;
+  loading = true;
   try {
     data = await api("");
     fetchedAt = Date.now();
     $("odooError").hidden = true;
-    $("odooLive").className = "rp-live ok";
     $("odooProject").textContent = data.project?.name || "Project Odoo";
-    render(); tick();
+    render();
   } catch (e) {
-    if (e.code === "login") gate(true, e.message); else showError(e.code, e.message);
-  } finally {
-    loading = false; $("odooRefresh").disabled = false; $("odooRefresh").textContent = "⟳ Refresh";
-  }
+    if (e.code === "password" || e.code === "login") { lock(e.message); } else showError(e.code, e.message);
+  } finally { loading = false; }
 }
 function schedule(){
   clearInterval(timer);
-  if ($("odooAuto").checked) timer = setInterval(() => { if (!document.hidden && !$("paneOdoo").hidden) load(); }, 60000);
+  if ($("odooAuto").checked) timer = setInterval(() => { if (!document.hidden) load(); }, 60000);
 }
-function tick(){
-  const now = new Date();
-  $("pcDate").textContent = new Intl.DateTimeFormat("id-ID", { timeZone: TZ, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
-  $("pcTime").textContent = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(now);
-  if (fetchedAt) $("odooUpdated").textContent = "Terakhir diperbarui " + relTime(fetchedAt);
-}
-setInterval(tick, 1000); tick();
-
-/* ---------- Login staf ---------- */
+/* ---------- Password ---------- */
 function gate(show, msg){
   $("odooLogin").hidden = !show; $("odooApp").hidden = show;
-  if (msg) $("odooLoginMsg").textContent = msg;
+  $("odooLoginMsg").textContent = msg || "";
+  if (show) setTimeout(() => $("odooPass").focus(), 50);
+}
+function lock(msg){
+  pass = ""; data = null;
+  try { localStorage.removeItem(LS.pass); sessionStorage.removeItem(LS.pass); } catch (e) {}
+  gate(true, msg);
 }
 $("odooLoginForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const b = $("odooLoginBtn"); b.disabled = true; $("odooLoginMsg").textContent = "Memeriksa akun…";
+  const b = $("odooLoginBtn"); b.disabled = true; $("odooLoginMsg").textContent = "Memeriksa…";
+  pass = $("odooPass").value;
   try {
-    const { error } = await sb.auth.signInWithPassword({ email: $("odooEmail").value.trim(), password: $("odooPass").value });
-    if (error) throw error;
-    $("odooPass").value = ""; $("odooLoginMsg").textContent = "";
-    gate(false); load();
-  } catch (err) { $("odooLoginMsg").textContent = err.message || String(err); }
-  finally { b.disabled = false; }
+    data = await api("");
+    fetchedAt = Date.now();
+    try { ($("odooRemember").checked ? localStorage : sessionStorage).setItem(LS.pass, pass); } catch (err) {}
+    $("odooPass").value = "";
+    gate(false);
+    $("odooError").hidden = true;
+    $("odooProject").textContent = data.project?.name || "Project Odoo";
+    render();
+  } catch (err) {
+    if (err.code === "password" || err.code === "login") { pass = ""; $("odooLoginMsg").textContent = err.message; }
+    else { gate(false); showError(err.code, err.message); }
+  } finally { b.disabled = false; }
 });
-$("odooLogout").addEventListener("click", async () => { await sb.auth.signOut(); data = null; gate(true, "Anda sudah keluar."); });
 
 /* ---------- Filter & interaksi ---------- */
 let qt; $("odooSearch").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { F.q = e.target.value.trim(); render(); }, 120); });
-$("odooUser").addEventListener("change", e => { F.user = e.target.value; render(); });
-$("odooStage").addEventListener("change", e => { F.stage = e.target.value; render(); });
 $$(".rp-fchip[data-f]").forEach(b => b.addEventListener("click", () => {
   const k = b.dataset.f; F[k] = !F[k]; b.setAttribute("aria-pressed", String(F[k])); render();
 }));
@@ -1565,19 +754,16 @@ $("odooBoard").addEventListener("click", e => {
 $("pcClose").addEventListener("click", closeDrawer);
 $("pcScrim").addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
-$("odooRefresh").addEventListener("click", load);
 $("odooAuto").addEventListener("change", schedule);
-document.addEventListener("visibilitychange", () => { if (!document.hidden && data && !$("paneOdoo").hidden) load(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && data) load(); });
 
 /* ---------- Mulai ---------- */
-(async () => {
-  if (!cfg.url || !cfg.publishableKey) { gate(false); showError("", "Konfigurasi Supabase (tools/garansi/cloud-config.js) tidak ditemukan."); return; }
-  if (!window.supabase) { gate(false); showError("", "Library Supabase gagal dimuat. Periksa internet lalu muat ulang."); return; }
-  sb = window.supabase.createClient(cfg.url, cfg.publishableKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
-  const { data: s } = await sb.auth.getSession();
-  if (s.session) { gate(false); load(); } else gate(true);
+if (!cfg.url) { gate(false); showError("", "Konfigurasi Supabase (tools/garansi/cloud-config.js) tidak ditemukan."); }
+else {
+  try { pass = localStorage.getItem(LS.pass) || sessionStorage.getItem(LS.pass) || ""; } catch (e) {}
+  if (pass) { gate(false); load(); } else gate(true);
   schedule();
-})();
+}
 })();
 </script>
 

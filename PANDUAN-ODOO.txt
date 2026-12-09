@@ -1,7 +1,8 @@
 STARPRINT — LAPORAN TASK ODOO (starprint.click) DI /laporans.html
 =================================================================
 Cara kerja singkat
-- Halaman Laporan (tab "Task Odoo") login memakai akun staf Supabase yang SAMA dengan modul garansi.
+- Halaman Laporan dibuka dengan SATU password bersama (secret LAPORAN_PASSWORD). Cukup bagikan password
+  itu ke tim. Password dicek di server Supabase, tidak tertulis di website/GitHub.
 - Data diambil oleh fungsi server Supabase "odoo-tasks". Cookie / API key Odoo disimpan sebagai SECRET
   di Supabase, tidak pernah ada di GitHub dan tidak pernah terkirim ke browser.
 - Fungsi hanya MEMBACA data (tahap & task Project 4 "ORDERAN UMUM"). Tidak mengubah apa pun di Odoo.
@@ -24,6 +25,8 @@ LANGKAH 3 — Isi secret (Edge Functions → Secrets / "Manage secrets")
    ODOO_URL         = https://starprint.click
    ODOO_PROJECT_ID  = 4
    ODOO_SESSION     = (nilai cookie session_id — cara ambil di bawah)
+   LAPORAN_PASSWORD = password untuk membuka halaman Laporan (contoh: password yang dibagikan ke tim)
+   Mengganti password: ubah value LAPORAN_PASSWORD → semua orang perlu memasukkan password baru.
 
    Cara mengambil cookie session_id:
    a. Buka https://starprint.click di Chrome dan pastikan sudah login.
@@ -47,19 +50,20 @@ LANGKAH 3 — Isi secret (Edge Functions → Secrets / "Manage secrets")
    - Isi secret:  ODOO_DB = nama database Odoo,  ODOO_LOGIN = email login,  ODOO_API_KEY = key tadi.
    - Jika ketiganya terisi, fungsi otomatis memakai API key dan ODOO_SESSION diabaikan.
 
-LANGKAH 4 — Akses staf
-- Akun yang sudah boleh membuka garansi (tabel warranty_staff) otomatis bisa membuka Task Odoo.
-- Menambah/mencabut staf: lihat PANDUAN-DATABASE.txt langkah 4.
+LANGKAH 4 — Akses
+- Siapa pun yang tahu password LAPORAN_PASSWORD bisa membuka papan (hanya baca).
+- Password salah diperlambat otomatis agar sulit ditebak. Gunakan password yang tidak mudah ditebak.
 
 LANGKAH 5 — Coba
-- Buka https://advertisingtarakan.github.io/laporans.html → tab "Task Odoo" → login staf.
-- Jika sudah login di halaman garansi di browser yang sama, biasanya langsung masuk.
+- Buka https://advertisingtarakan.github.io/laporans.html → masukkan password → Buka laporan.
+- Centang "Ingat di perangkat ini" agar tidak perlu mengetik ulang.
 
 PESAN ERROR & ARTINYA
 - "Fungsi odoo-tasks belum di-deploy"        → ulangi langkah 1 (cek nama fungsi persis odoo-tasks).
 - "Secret ODOO_URL / ODOO_SESSION belum diisi" → langkah 3.
 - "Cookie Odoo sudah tidak berlaku"           → ambil cookie baru, ganti ODOO_SESSION.
-- "Akun ini belum terdaftar sebagai staf"     → tambahkan ke warranty_staff.
+- "Password salah"                           → cek secret LAPORAN_PASSWORD (huruf besar/kecil berpengaruh).
+- "Secret LAPORAN_PASSWORD belum diisi"       → langkah 3.
 - "Server Odoo tidak bisa dihubungi"          → starprint.click sedang down / diblokir; coba lagi.
 - Tidak muncul apa-apa / error jaringan       → pastikan langkah 2 (Verify JWT dimatikan).
 - Kalau website dibuka dari domain lain selain advertisingtarakan.github.io, tambahkan secret

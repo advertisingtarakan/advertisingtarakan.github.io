@@ -10,9 +10,11 @@
 //   --- pilih SALAH SATU cara login ---
 //   ODOO_SESSION     isi cookie session_id dari DevTools (cara cookie)
 //   ODOO_DB + ODOO_LOGIN + ODOO_API_KEY   (cara API key, lebih awet)
+//   LAPORAN_PASSWORD wajib   password bersama untuk membuka halaman Laporan
 //   ALLOWED_ORIGINS  opsional, dipisah koma (default github pages + localhost)
 //
-// Hanya akun staf yang ada di tabel public.warranty_staff yang boleh membaca.
+// Akses: header x-access-password harus sama dengan secret LAPORAN_PASSWORD
+// (atau login staf Supabase yang terdaftar di public.warranty_staff).
 // =====================================================================
 
 const ODOO_URL = (Deno.env.get("ODOO_URL") || "").replace(/\/+$/, "");
@@ -21,6 +23,7 @@ const SESSION = (Deno.env.get("ODOO_SESSION") || "").replace(/^session_id=/, "")
 const DB = Deno.env.get("ODOO_DB") || "";
 const LOGIN = Deno.env.get("ODOO_LOGIN") || "";
 const API_KEY = Deno.env.get("ODOO_API_KEY") || "";
+const PASSWORD = Deno.env.get("LAPORAN_PASSWORD") || "";
 const SB_URL = Deno.env.get("SUPABASE_URL") || "";
 const SB_KEY = Deno.env.get("SUPABASE_ANON_KEY") || Deno.env.get("STARPRINT_PUBLISHABLE_KEY") ||
   "sb_publishable_casvb12cqDwmWUcs-jpfxw_xEhmPUA4"; // kunci publik (sama dengan cloud-config.js)
@@ -36,10 +39,32 @@ function cors(origin: string | null): Record<string, string> {
   const allow = origin && ORIGINS.includes(origin) ? origin : ORIGINS[0];
   return {
     "Access-Control-Allow-Origin": allow,
-    "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
+    "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-access-password",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Vary": "Origin",
   };
+}
+
+/* ---------- Akses: password bersama (secret LAPORAN_PASSWORD) atau login staf ---------- */
+async function sha(s: string) {
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+}
+async function sameText(a: string, b: string) {
+  const [x, y] = await Promise.all([sha(a), sha(b)]);
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
+  return diff === 0;
+}
+async function requireAccess(req: Request) {
+  const pw = req.headers.get("x-access-password");
+  if (pw) {
+    if (!PASSWORD) throw new HttpError(500, "Secret LAPORAN_PASSWORD belum diisi di Supabase.", "config");
+    if (await sameText(pw, PASSWORD)) return;
+    await new Promise((r) => setTimeout(r, 800)); // perlambat tebak-tebakan password
+    throw new HttpError(401, "Password salah.", "password");
+  }
+  if (/^Bearer\s+ey/i.test(req.headers.get("authorization") || "")) return requireStaff(req);
+  throw new HttpError(401, "Masukkan password untuk membuka laporan.", "password");
 }
 
 /* ---------- Cek login staf Supabase ---------- */
@@ -240,7 +265,7 @@ Deno.serve(async (req) => {
   const headers = { ...cors(req.headers.get("origin")), "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
   if (req.method === "OPTIONS") return new Response("ok", { headers });
   try {
-    await requireStaff(req);
+    await requireAccess(req);
     const taskId = Number(new URL(req.url).searchParams.get("task") || 0);
     const body = taskId > 0 ? await loadTask(Math.floor(taskId)) : await loadBoard();
     return new Response(JSON.stringify(body), { headers });
