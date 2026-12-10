@@ -815,3 +815,22 @@ body.modal-open{overflow:hidden}
 .partner-card.soft{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
 @media (max-width:900px){.partner-grid{grid-template-columns:1fr}}
 @media (max-width:520px){.partner-cards{grid-template-columns:1fr}}
+
+/* ===== Album galeri (beberapa foto per item) ===== */
+.gcount{position:absolute;left:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 8px;border-radius:999px;background:rgba(12,12,13,.68);color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16)}
+.gcount svg{width:14px;height:14px}
+.gcard.is-album{box-shadow:6px -6px 0 -1px var(--surface-2),6px -6px 0 0 var(--line)}
+.gcard.is-album:hover{box-shadow:9px -9px 0 -1px var(--surface-2),9px -9px 0 0 var(--line-2),var(--shadow)}
+.album-strip{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);z-index:5;display:flex;gap:8px;padding:6px;border-radius:16px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);max-width:calc(100vw - 32px);overflow-x:auto;scrollbar-width:none;transition:opacity .25s ease}
+.album-strip::-webkit-scrollbar{display:none}
+.album-strip[hidden]{display:none}
+.album-strip button{position:relative;flex:0 0 auto;width:64px;height:64px;padding:0;border-radius:11px;overflow:hidden;border:2px solid transparent;background:#1b1b1d;cursor:pointer;opacity:.55;transition:opacity .2s ease,border-color .2s ease,transform .25s var(--ease)}
+.album-strip button:hover{opacity:.9;transform:translateY(-2px)}
+.album-strip button[aria-current="true"]{opacity:1;border-color:var(--accent)}
+.album-strip img{width:100%;height:100%;object-fit:cover;display:block}
+.album-strip span{position:absolute;left:0;right:0;bottom:0;padding:10px 3px 3px;font-size:9.5px;font-weight:700;line-height:1.1;color:#fff;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.85));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal.zoomed .album-strip{opacity:.15;pointer-events:none}
+@media (max-width:640px){
+  .album-strip{gap:6px;padding:5px}
+  .album-strip button{width:52px;height:52px}
+}

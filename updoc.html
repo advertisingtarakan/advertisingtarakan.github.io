@@ -103,6 +103,28 @@ pre{
   white-space:pre-wrap
 }
 
+/* ===== Album (maks. 5 foto per item) ===== */
+.drop-sub{font-size:13px;font-weight:500;color:var(--muted,#888);max-width:340px;line-height:1.5}
+.sp-upload .album-head{display:grid;gap:6px;margin-bottom:14px}
+.sp-upload .album-head>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sp-upload .album-head b{font-size:15px}
+.sp-upload .album-count{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text-2)}
+.sp-upload .album-count.full{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.sp-upload .album-note{margin:0 0 12px;padding:10px 12px;border-radius:12px;font-size:13px;color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);background:color-mix(in srgb,var(--warn) 8%,transparent)}
+.sp-upload .album-list{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px!important;margin:0!important}
+.sp-upload .album-list:empty{display:block!important}
+.sp-upload .album-tile{position:relative;display:flex!important;flex-direction:column;gap:8px;padding:8px!important;grid-template-columns:none!important;border:1px solid var(--line)!important;border-radius:16px!important;background:var(--surface-2)}
+.sp-upload .album-tile.cover{border-color:var(--accent)!important;box-shadow:0 0 0 1px var(--accent)}
+.sp-upload .album-tile .ph{position:relative;aspect-ratio:4/5;border-radius:11px;overflow:hidden;background:var(--surface-3)}
+.sp-upload .album-tile .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-upload .album-tile .no{position:absolute;left:8px;top:8px;min-width:24px;height:24px;padding:0 8px;border-radius:999px;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(12,12,13,.7);color:#fff}
+.sp-upload .album-tile.cover .no{background:var(--accent);color:var(--accent-ink)}
+.sp-upload .album-tile input{margin:0!important;padding:8px 10px!important;font-size:13px;border-radius:10px!important}
+.sp-upload .album-tile .acts{display:flex;gap:6px}
+.sp-upload .album-tile .acts button{flex:1;min-width:0;min-height:34px;display:grid;place-items:center;padding:0!important;font-size:14px;line-height:1;border-radius:10px!important}
+.sp-upload .album-tile .fname{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){.sp-upload .album-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.sp-upload .album-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
   body{padding:14px}
   .auth-actions,.token-actions{grid-template-columns:1fr}
@@ -145,9 +167,10 @@ pre{
 </div>
 
 <div class="card drop" id="drop">
-  🖼️ Drop / Paste gambar di sini
+  🖼️ Drop / Paste foto di sini
+  <span class="drop-sub">1 item orderan = 1 album · maksimal <b>5 foto</b> (mis. depan, samping, belakang, nyala malam)</span>
   <input id="filePicker" type="file" accept="image/*" multiple hidden>
-  <button id="btnPick" type="button">📁 Pilih File</button>
+  <button id="btnPick" type="button">📁 Pilih Foto</button>
 </div>
 
 <div class="card">
@@ -160,8 +183,21 @@ pre{
 <button id="uploadBtn" type="button" disabled>🚀 Upload ke GitHub</button>
 </div>
 
-<div class="card">
-<div id="fileList" class="list"></div>
+<div class="card album-card">
+  <div class="album-head">
+    <div>
+      <b>Foto dalam item ini</b>
+      <span id="albumCount" class="album-count">0 / 5 foto</span>
+    </div>
+    <p>Foto <b>pertama</b> jadi <b>cover</b> di galeri. Saat diklik pengunjung, semua foto tampil sebagai album. Geser urutan dengan ◀ ▶ atau ★ untuk jadikan cover.</p>
+  </div>
+  <div id="albumNote" class="album-note" hidden></div>
+  <div id="fileList" class="list album-list"></div>
+  <datalist id="labelHints">
+    <option value="Tampak depan"></option><option value="Tampak samping"></option><option value="Tampak belakang"></option>
+    <option value="Nyala malam"></option><option value="Siang hari"></option><option value="Detail"></option>
+    <option value="Proses pengerjaan"></option><option value="Pemasangan"></option><option value="Sebelum"></option><option value="Sesudah"></option>
+  </datalist>
 </div>
 
 <div class="card">
@@ -508,46 +544,103 @@ async function ghGet(path){
   return text ? JSON.parse(text) : null;
 }
 
-/* ================= FILE HANDLING ================= */
+/* ================= FILE HANDLING (album, maks. 5 foto) ================= */
+const MAX_PHOTOS = 5;
+
+function albumNote(msg){
+  const n = $("albumNote");
+  n.textContent = msg || "";
+  n.hidden = !msg;
+}
+
 function addFiles(files){
-  [...files].forEach(f=>{
-    if(f && f.type && f.type.startsWith("image/")) state.files.push(f);
-  });
+  const imgs = [...(files || [])].filter(f => f && f.type && f.type.startsWith("image/"));
+  if(!imgs.length) return;
+  const room = Math.max(0, MAX_PHOTOS - state.files.length);
+  const take = imgs.slice(0, room);
+  take.forEach(f => state.files.push({ file:f, label:"", url:URL.createObjectURL(f) }));
+  const skipped = imgs.length - take.length;
+  if(skipped > 0){
+    const msg = `Maksimal ${MAX_PHOTOS} foto per item orderan. ${skipped} foto tidak ditambahkan — upload sebagai item terpisah bila perlu.`;
+    albumNote(msg); log("⚠️ " + msg);
+  }else{
+    albumNote("");
+  }
+  renderFiles();
+}
+
+function moveFile(from, to){
+  if(to < 0 || to >= state.files.length || state.uploading) return;
+  const [it] = state.files.splice(from, 1);
+  state.files.splice(to, 0, it);
   renderFiles();
 }
 
 function renderFiles(){
   const list = $("fileList");
   list.innerHTML = "";
+  const n = state.files.length;
+  const cnt = $("albumCount");
+  cnt.textContent = `${n} / ${MAX_PHOTOS} foto`;
+  cnt.classList.toggle("full", n >= MAX_PHOTOS);
 
-  state.files.forEach((f,i)=>{
+  state.files.forEach((it,i)=>{
     const d = document.createElement("div");
-    d.className = "item";
+    d.className = "item album-tile" + (i === 0 ? " cover" : "");
 
+    const ph = document.createElement("div");
+    ph.className = "ph";
     const img = document.createElement("img");
-    img.className = "thumb";
-    img.src = URL.createObjectURL(f);
+    img.src = it.url;
     img.alt = "";
-    img.onload = () => URL.revokeObjectURL(img.src);
+    const no = document.createElement("span");
+    no.className = "no";
+    no.textContent = i === 0 ? "★ Cover" : String(i + 1);
+    ph.append(img, no);
 
-    const name = document.createElement("div");
-    name.textContent = f.name;
+    const label = document.createElement("input");
+    label.type = "text";
+    label.value = it.label;
+    label.maxLength = 40;
+    label.placeholder = "Keterangan (opsional)";
+    label.setAttribute("list", "labelHints");
+    label.setAttribute("aria-label", `Keterangan foto ${i + 1}`);
+    label.disabled = state.uploading;
+    label.addEventListener("input", () => { it.label = label.value; });
 
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.textContent = "🗑️";
-    remove.disabled = state.uploading;
-    remove.addEventListener("click", ()=>removeFile(i));
+    const fname = document.createElement("div");
+    fname.className = "fname";
+    fname.textContent = it.file.name || `foto-${i + 1}`;
+    fname.title = fname.textContent;
 
-    d.append(img, name, remove);
+    const acts = document.createElement("div");
+    acts.className = "acts";
+    const mk = (txt, title, fn, dis) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = txt; b.title = title; b.setAttribute("aria-label", title);
+      b.disabled = state.uploading || dis;
+      b.addEventListener("click", fn);
+      return b;
+    };
+    acts.append(
+      mk("◀", "Geser ke kiri", () => moveFile(i, i - 1), i === 0),
+      mk("★", "Jadikan cover", () => moveFile(i, 0), i === 0),
+      mk("▶", "Geser ke kanan", () => moveFile(i, i + 1), i === n - 1),
+      mk("🗑️", "Hapus foto", () => removeFile(i), false)
+    );
+
+    d.append(ph, label, fname, acts);
     list.appendChild(d);
   });
 
+  $("uploadBtn").textContent = n > 1 ? `🚀 Upload album (${n} foto)` : "🚀 Upload ke GitHub";
   validate();
 }
 
 function removeFile(i){
-  state.files.splice(i,1);
+  const [it] = state.files.splice(i,1);
+  if(it && it.url) URL.revokeObjectURL(it.url);
+  albumNote("");
   renderFiles();
 }
 
@@ -627,30 +720,49 @@ $("uploadBtn").onclick = async ()=>{
       if(!Array.isArray(manifest.items)) manifest.items = [];
     }
 
-    let i = 0;
-    for(const f of state.files){
-      const ext = (f.name.split(".").pop() || "png").toLowerCase();
-      const filename = `${date}__${slug(title)}__${Date.now()+i}.${ext}`;
+    const base = Date.now();
+    const albumId = `${date}__${slug(title)}__${base}`;
+    const photos = [];
+    const failed = [];
+
+    for(let i = 0; i < state.files.length; i++){
+      const { file:f, label } = state.files[i];
+      const ext = (f.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+      const filename = `${date}__${slug(title)}__${base + i}.${ext}`;
       const path = `${cat}/${filename}`;
 
-      log("Upload: " + path);
-
-      await ghPut(path, {
-        message:"upload via updoc",
-        content:await b64(f),
-        branch:GITHUB.branch
-      });
-
-      manifest.items.push({
-        category:cat,
-        title,
-        date,
-        file:path
-      });
-
-      i++;
+      log(`Upload ${i + 1}/${state.files.length}: ${path}`);
+      try{
+        await ghPut(path, {
+          message:"upload via updoc",
+          content:await b64(f),
+          branch:GITHUB.branch
+        });
+        const p = { file:path };
+        if(String(label || "").trim()) p.label = String(label).trim();
+        photos.push(p);
+      }catch(err){
+        console.error(err);
+        failed.push(f.name);
+        log(`❌ Gagal upload ${f.name}: ${err.message || err}`);
+      }
     }
 
+    if(!photos.length) throw new Error("Tidak ada foto yang berhasil di-upload.");
+
+    // Satu item orderan = satu entri manifest (album). "file" = cover, untuk kompatibilitas.
+    manifest.items.push({
+      category:cat,
+      title,
+      date,
+      file:photos[0].file,
+      album:albumId,
+      photos
+    });
+
+    if(failed.length) log(`⚠️ ${failed.length} foto gagal: ${failed.join(", ")} — item tetap disimpan dengan ${photos.length} foto.`);
+
+    log("Menyimpan gallery-manifest.json...");
     await ghPut("gallery-manifest.json", {
       message:"update gallery manifest",
       content:textToBase64(JSON.stringify(manifest, null, 2)),
@@ -659,8 +771,9 @@ $("uploadBtn").onclick = async ()=>{
     });
 
     log("✅ Upload + manifest update selesai");
-    alert("Upload & manifest berhasil");
+    alert(photos.length > 1 ? `Album berhasil di-upload (${photos.length} foto)` : "Upload & manifest berhasil");
 
+    state.files.forEach(it => it.url && URL.revokeObjectURL(it.url));
     state.files = [];
     $("filePicker").value = "";
     renderFiles();

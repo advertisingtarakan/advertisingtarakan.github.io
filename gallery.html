@@ -8,11 +8,12 @@
 <meta name="theme-color" content="#0f0f10">
 <link rel="icon" href="/assets/starprint-mark.png">
 <script src="/assets/theme.js?v=20261209b"></script>
+<script src="/assets/gallery-albums.js?v=20261210"></script>
 <script src="/assets/wa-source.js?v=20261210c" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/landing.css?v=20261210">
+<link rel="stylesheet" href="/assets/landing.css?v=20261210b">
 <script>document.documentElement.classList.add('js')</script>
 <style>
   /* ===== Khusus halaman galeri (di atas landing.css) ===== */
@@ -280,10 +281,13 @@
   const MAX_ZOOM = 5;
   const ZOOM_STEP = 0.25;
 
-  let items = [];
+  let items = [];          // entri mentah dari manifest
+  let albums = [];         // entri yang sudah dikelompokkan jadi album
   let categories = [];
   let visibleItems = [];
   let currentIndex = -1;
+  let photoIndex = 0;      // foto ke-berapa di dalam album yang sedang dibuka
+  const curPhoto = () => { const a = visibleItems[currentIndex]; return a ? (a.photos[photoIndex] || a.photos[0]) : null; };
   let zoomScale = 1;
   let panX = 0;
   let panY = 0;
@@ -454,7 +458,7 @@
   }
 
   function showDownloadContextMenu(clientX, clientY){
-    const item = visibleItems[currentIndex];
+    const item = curPhoto();
     if(!item || /^https?:\/\//i.test(String(item.file || ""))) return;
     downloadContextMenu.classList.add("open");
     downloadContextMenu.setAttribute("aria-hidden", "false");
@@ -470,9 +474,9 @@
 
   function openDeleteDialog(){
     hideDownloadContextMenu();
-    const item = visibleItems[currentIndex];
-    if(!item) return;
-    deleteTarget.textContent = `${item.title || "Untitled"} — ${item.file}`;
+    const album = visibleItems[currentIndex], item = curPhoto();
+    if(!album || !item) return;
+    deleteTarget.textContent = `${album.title || "Untitled"}${album.count > 1 ? ` (foto ${photoIndex + 1} dari ${album.count}${item.label ? " · " + item.label : ""} — foto lain di album tetap ada)` : ""} — ${item.file}`;
     deletePassword.value = "";
     deleteToken.value = "";
     setDeleteStatus(
@@ -520,7 +524,7 @@
   }
 
   async function deleteCurrentMedia(){
-    const item = visibleItems[currentIndex];
+    const item = curPhoto();
     if(!item || deleting) return;
     const filePath = String(item.file || "").replace(/^\/+/, "");
     if(!filePath || /^https?:\/\//i.test(filePath) || filePath.includes("..")){
@@ -548,9 +552,9 @@
       const manifest = JSON.parse(originalManifestText);
       if(!Array.isArray(manifest.items)) throw new Error("Format manifest tidak valid");
 
-      const before = manifest.items.length;
-      manifest.items = manifest.items.filter(entry => String(entry.file || "").replace(/^\/+/, "") !== filePath);
-      if(manifest.items.length === before) throw new Error("Entri media tidak ditemukan di manifest terbaru");
+      const removed = SPAlbums.removePhoto(manifest.items, filePath);
+      if(!removed.found) throw new Error("Entri media tidak ditemukan di manifest terbaru");
+      manifest.items = removed.list;
 
       setDeleteStatus("Menghapus entri galeri...", "busy");
       const manifestUpdate = await ghPut(token, MANIFEST_URL, {
@@ -582,7 +586,9 @@
         throw deleteError;
       }
 
-      items = items.filter(entry => String(entry.file || "").replace(/^\/+/, "") !== filePath);
+      items = SPAlbums.removePhoto(items, filePath).list;
+      albums = SPAlbums.group(items);
+      buildCategories();
       setDeleteStatus("Media berhasil dihapus.", "ok");
       closeDeleteDialog(true);
       closeModal();
@@ -629,16 +635,16 @@
 
   function buildCategories() {
     const counts = {};
-    items.forEach(i => { counts[i.category] = (counts[i.category] || 0) + 1; });
+    albums.forEach(i => { counts[i.category] = (counts[i.category] || 0) + 1; });
     // tampilkan kategori yang punya foto dulu, kategori kosong tetap ada di dropdown
     const all = categories.slice();
     Object.keys(counts).forEach(c => { if (!all.includes(c)) all.push(c); });
     categories = all;
     categorySelect.innerHTML =
-      `<option value="all">Semua kategori (${items.length})</option>` +
+      `<option value="all">Semua kategori (${albums.length})</option>` +
       all.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(catLabel(c))} (${counts[c] || 0})</option>`).join("");
     chipsEl.innerHTML =
-      `<button type="button" class="chip" data-cat="all">Semua <small>${items.length}</small></button>` +
+      `<button type="button" class="chip" data-cat="all">Semua <small>${albums.length}</small></button>` +
       all.filter(c => counts[c]).map(c =>
         `<button type="button" class="chip" data-cat="${escapeHtml(c)}">${escapeHtml(catLabel(c))} <small>${counts[c]}</small></button>`
       ).join("");
@@ -666,18 +672,19 @@
     const q = searchInput.value.trim().toLowerCase();
     const c = categorySelect.value;
 
-    return items
+    return albums
       .filter(i =>
         (c === "all" || i.category === c) &&
-        (!q || (i.title || "").toLowerCase().includes(q) || catLabel(i.category).toLowerCase().includes(q))
+        (!q || (i.title || "").toLowerCase().includes(q) || catLabel(i.category).toLowerCase().includes(q) ||
+          i.photos.some(p => String(p.label || "").toLowerCase().includes(q)))
       )
       .sort((a, b) => {
         const da = (a.date || "").trim();
         const db = (b.date || "").trim();
         if (da && db && da !== db) return db.localeCompare(da);
 
-        const ta = Number((a.file || "").match(/__(\d+)\.[a-z0-9]+$/i)?.[1] || 0);
-        const tb = Number((b.file || "").match(/__(\d+)\.[a-z0-9]+$/i)?.[1] || 0);
+        const ta = a.stamp || 0;
+        const tb = b.stamp || 0;
         if (ta !== tb) return tb - ta;
 
         return (b.file || "").localeCompare(a.file || "");
@@ -685,8 +692,8 @@
   }
 
   function cardHtml(item, index){
-    return `<button type="button" class="gcard" data-idx="${index}" aria-label="Lihat foto ${escapeHtml(item.title || "dokumentasi")}">
-        <div class="gthumb"><img src="${escapeHtml(mediaUrl(item.file))}" loading="lazy" decoding="async" alt="${escapeHtml(item.title || "Dokumentasi")}"></div>
+    return `<button type="button" class="gcard${item.count > 1 ? " is-album" : ""}" data-idx="${index}" aria-label="Lihat ${item.count > 1 ? item.count + " foto" : "foto"} ${escapeHtml(item.title || "dokumentasi")}">
+        <div class="gthumb">${SPAlbums.badge(item)}<img src="${escapeHtml(mediaUrl(item.file))}" loading="lazy" decoding="async" alt="${escapeHtml(item.title || "Dokumentasi")}"></div>
         <div class="gmeta">
           <span class="tag">${escapeHtml(catLabel(item.category))}</span>
           <h3>${escapeHtml(item.title || "Tanpa judul")}</h3>
@@ -713,7 +720,7 @@
   function updateCountAndMore(){
     const total = visibleItems.length;
     const shown = Math.min(shownCount, total);
-    countEl.textContent = total ? `${shown} dari ${total} foto` : "0 foto";
+    countEl.textContent = total ? `${shown} dari ${total} proyek` : "0 proyek";
     loadMoreBtn.hidden = shown >= total;
     loadMoreBtn.textContent = `Muat lebih banyak (${total - shown} lagi)`;
   }
@@ -812,28 +819,28 @@
   function updateModal(){
     hideDownloadContextMenu();
     if(currentIndex < 0 || !visibleItems[currentIndex]) return;
-    const item = visibleItems[currentIndex];
+    const item = visibleItems[currentIndex], photo = curPhoto();
     resetZoom();
-    modalImg.src = mediaUrl(item.file);
-    modalImg.alt = item.title || "Preview dokumentasi";
-    modalCaption.innerHTML = `${escapeHtml(item.title || "Tanpa judul")}<small>${currentIndex + 1} / ${visibleItems.length} · ${escapeHtml(catLabel(item.category))}${item.date ? " · " + escapeHtml(fmtDate(item.date)) : ""}</small>`;
+    modalImg.src = mediaUrl(photo.file);
+    modalImg.alt = (item.title || "Preview dokumentasi") + (photo.label ? " — " + photo.label : "");
+    modalCaption.innerHTML = SPAlbums.caption(item, photoIndex, currentIndex, visibleItems.length, catLabel, fmtDate);
+    SPAlbums.strip(modal, item, photoIndex, p => { photoIndex = p; updateModal(); }, modalCaption);
 
-    const onlyOne = visibleItems.length <= 1;
+    const onlyOne = visibleItems.length <= 1 && item.photos.length <= 1;
     prevBtn.disabled = onlyOne;
     nextBtn.disabled = onlyOne;
 
     if(!onlyOne){
-      const prev = visibleItems[(currentIndex - 1 + visibleItems.length) % visibleItems.length];
-      const next = visibleItems[(currentIndex + 1) % visibleItems.length];
-      [prev, next].forEach(entry => {
-        const preload = new Image();
-        preload.src = mediaUrl(entry.file);
+      [-1, 1].forEach(step => {
+        const entry = item.photos[photoIndex + step] || visibleItems[(currentIndex + step + visibleItems.length) % visibleItems.length] || {};
+        if(entry.file){ const preload = new Image(); preload.src = mediaUrl(entry.file); }
       });
     }
   }
 
   function openModal(index) {
     currentIndex = index;
+    photoIndex = 0;
     updateModal();
     modal.classList.add("open");
     document.body.classList.add("modal-open");
@@ -852,13 +859,18 @@
   }
 
   function showRelative(step){
-    if(visibleItems.length <= 1 || currentIndex < 0) return;
+    const item = visibleItems[currentIndex];
+    if(!item) return;
+    const p = photoIndex + step, n = item.photos.length;
+    if(p >= 0 && p < n){ photoIndex = p; updateModal(); return; }
+    if(visibleItems.length <= 1){ if(n > 1){ photoIndex = (p + n) % n; updateModal(); } return; }
     currentIndex = (currentIndex + step + visibleItems.length) % visibleItems.length;
+    photoIndex = step > 0 ? 0 : visibleItems[currentIndex].photos.length - 1;
     updateModal();
   }
 
   async function downloadCurrent(){
-    const item = visibleItems[currentIndex];
+    const item = curPhoto();
     if(!item) return;
     const url = mediaUrl(item.file);
     const filename = decodeURIComponent(String(item.file).split("/").pop().split("?")[0]) || "dokumentasi";
@@ -930,6 +942,7 @@
 
       categories = cfg.categories || [];
       items = manifest.items || [];
+      albums = SPAlbums.group(items);
       buildCategories();
 
       const params = new URLSearchParams(location.search);
@@ -1173,7 +1186,7 @@
   /* total foto besar di header */
   const total = $("#gTotal");
   fetch("/gallery-manifest.json?v=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(m => {
-    const n = (m.items || []).filter(i => i && i.file).length;
+    const n = SPAlbums.group(m.items || []).reduce((t, a) => t + a.count, 0);
     if (!n) return;
     if (RM) { total.innerHTML = n + "<sup>+</sup>"; return; }
     const t0 = performance.now();

@@ -410,7 +410,7 @@ const stamp = f => Number(((f || "").match(/__(\d+)\.[a-z0-9]+$/i) || [])[1] || 
 function byNewest(a, b){
   const da = (a.date || "").trim(), db = (b.date || "").trim();
   if (da && db && da !== db) return db.localeCompare(da);
-  const t = stamp(b.file) - stamp(a.file);
+  const t = (b.stamp || stamp(b.file)) - (a.stamp || stamp(a.file));
   return t || String(b.file || "").localeCompare(String(a.file || ""));
 }
 
@@ -434,12 +434,13 @@ function render(){
   const q = searchEl.value.trim().toLowerCase();
   const filtered = DATA.filter(i =>
     (activeCat === "all" || i.category === activeCat) &&
-    (!q || String(i.title || "").toLowerCase().includes(q) || catLabel(i.category).toLowerCase().includes(q))
+    (!q || String(i.title || "").toLowerCase().includes(q) || catLabel(i.category).toLowerCase().includes(q) ||
+      (i.photos || []).some(p => String(p.label || "").toLowerCase().includes(q)))
   ).sort(byNewest);
   const shown = filtered.slice(0, DISPLAY_LIMIT);
   currentGalleryItems = shown;
   countEl.textContent = filtered.length
-    ? `Menampilkan ${shown.length} dari ${filtered.length} foto${activeCat !== "all" ? " · " + catLabel(activeCat) : ""}`
+    ? `Menampilkan ${shown.length} dari ${filtered.length} proyek${activeCat !== "all" ? " · " + catLabel(activeCat) : ""}`
     : "Tidak ada foto yang cocok.";
 
   grid.classList.remove("animate"); void grid.offsetWidth; grid.classList.add("animate");
@@ -447,8 +448,8 @@ function render(){
     grid.innerHTML = `<div class="empty"><b>Belum ketemu 🙂</b>Coba kata kunci lain atau pilih kategori “Semua”.</div>`;
   } else {
     grid.innerHTML = shown.map((i, idx) => `
-      <button type="button" class="gcard" data-idx="${idx}" style="--i:${idx}" aria-label="Lihat foto ${escapeHtml(i.title || "dokumentasi")}">
-        <div class="gthumb"><img loading="lazy" decoding="async" src="${escapeHtml(mediaUrl(i.file))}" alt="${escapeHtml(i.title || "Dokumentasi")}"></div>
+      <button type="button" class="gcard${i.count > 1 ? " is-album" : ""}" data-idx="${idx}" style="--i:${idx}" aria-label="Lihat ${i.count > 1 ? i.count + " foto" : "foto"} ${escapeHtml(i.title || "dokumentasi")}">
+        <div class="gthumb">${SPAlbums.badge(i)}<img loading="lazy" decoding="async" src="${escapeHtml(mediaUrl(i.file))}" alt="${escapeHtml(i.title || "Dokumentasi")}"></div>
         <div class="gmeta">
           <span class="tag">${escapeHtml(catLabel(i.category))}</span>
           <h3>${escapeHtml(i.title || "Tanpa judul")}</h3>
@@ -478,14 +479,15 @@ function fillStats(){
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   const dates = DATA.map(x => x.date).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort();
   const latest = dates.length ? dates[dates.length - 1] : "";
-  setCount("stMedia", DATA.length);
+  const photoTotal = DATA.reduce((n, x) => n + (x.count || 1), 0);
+  setCount("stMedia", photoTotal);
   setCount("stCats", new Set(DATA.map(x => x.category).filter(Boolean)).size);
-  set("fcCount", DATA.length.toLocaleString("id-ID"));
+  set("fcCount", photoTotal.toLocaleString("id-ID"));
   set("stLatest", latest ? fmtDate(latest) : "—");
 
   const counts = {}, newest = {};
   DATA.slice().sort(byNewest).forEach(i => {
-    counts[i.category] = (counts[i.category] || 0) + 1;
+    counts[i.category] = (counts[i.category] || 0) + (i.count || 1);
     if (!newest[i.category]) newest[i.category] = i;
   });
   $$("#services .service[data-cat]").forEach(s => {
@@ -505,7 +507,7 @@ function fillStats(){
 async function initGallery(){
   try {
     const [cfg, manifest] = await Promise.all([fetchJSON("/gallery-config.json"), fetchJSON("/gallery-manifest.json")]);
-    DATA = Array.isArray(manifest.items) ? manifest.items.filter(i => i && i.file) : [];
+    DATA = SPAlbums.group(Array.isArray(manifest.items) ? manifest.items : []);
     buildChips(Array.isArray(cfg.categories) ? cfg.categories : []);
     fillStats();
     render();
@@ -524,7 +526,7 @@ const modal = $("#modal"), stage = $("#modalInner"), layer = $("#modalZoomLayer"
 const zOut = $("#modalZoomOut"), zIn = $("#modalZoomIn"), zReset = $("#modalZoomReset"), zVal = $("#modalZoomValue");
 const dlBtn = $("#modalDownload"), prevBtn = $("#modalPrev"), nextBtn = $("#modalNext"), caption = $("#modalCaption");
 const MIN_Z = .5, MAX_Z = 5, STEP_Z = .25;
-let idx = -1, scale = 1, panX = 0, panY = 0, lastFocus = null;
+let idx = -1, pIdx = 0, scale = 1, panX = 0, panY = 0, lastFocus = null;
 let swipeX = 0, swipeY = 0, moved = false, lastTap = 0, lastTapX = 0, lastTapY = 0;
 let dragId = null, pinchDist = 0, pinchScale = 1;
 const pointers = new Map();
@@ -562,23 +564,25 @@ function setZoom(next, cx = null, cy = null){
 function resetZoom(){ scale = 1; panX = 0; panY = 0; applyZoom(); }
 const toggleZoom = (x, y) => setZoom(scale > 1.001 ? 1 : 2.5, x, y);
 
+const curPhoto = () => { const a = currentGalleryItems[idx]; return a ? a.photos[pIdx] || a.photos[0] : null; };
 function updateModal(){
-  const item = currentGalleryItems[idx];
-  if (!item) return;
+  const item = currentGalleryItems[idx], photo = curPhoto();
+  if (!item || !photo) return;
   resetZoom();
-  mImg.src = mediaUrl(item.file);
-  mImg.alt = item.title || "Preview dokumentasi";
-  caption.innerHTML = `${escapeHtml(item.title || "Tanpa judul")}<small>${idx + 1} / ${currentGalleryItems.length} · ${escapeHtml(catLabel(item.category))}${item.date ? " · " + escapeHtml(fmtDate(item.date)) : ""}</small>`;
-  const single = currentGalleryItems.length <= 1;
+  mImg.src = mediaUrl(photo.file);
+  mImg.alt = (item.title || "Preview dokumentasi") + (photo.label ? " — " + photo.label : "");
+  caption.innerHTML = SPAlbums.caption(item, pIdx, idx, currentGalleryItems.length, catLabel, fmtDate);
+  SPAlbums.strip(modal, item, pIdx, p => { pIdx = p; updateModal(); }, caption);
+  const single = currentGalleryItems.length <= 1 && item.photos.length <= 1;
   prevBtn.disabled = single; nextBtn.disabled = single;
   if (!single) [-1, 1].forEach(s => {
-    const n = currentGalleryItems[(idx + s + currentGalleryItems.length) % currentGalleryItems.length];
-    new Image().src = mediaUrl(n.file);
+    const n = item.photos[pIdx + s] || (currentGalleryItems[(idx + s + currentGalleryItems.length) % currentGalleryItems.length] || {});
+    if (n.file) new Image().src = mediaUrl(n.file);
   });
 }
 function openModal(i){
   lastFocus = document.activeElement;
-  idx = i; updateModal();
+  idx = i; pIdx = 0; updateModal();
   modal.classList.add("open");
   document.body.classList.add("modal-open");
   $("#modalClose").focus();
@@ -592,12 +596,17 @@ function closeModal(){
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 function go(step){
-  if (currentGalleryItems.length <= 1 || idx < 0) return;
+  const item = currentGalleryItems[idx];
+  if (!item) return;
+  const p = pIdx + step, n = item.photos.length;
+  if (p >= 0 && p < n) { pIdx = p; return updateModal(); }
+  if (currentGalleryItems.length <= 1) { if (n > 1) { pIdx = (p + n) % n; updateModal(); } return; }
   idx = (idx + step + currentGalleryItems.length) % currentGalleryItems.length;
+  pIdx = step > 0 ? 0 : currentGalleryItems[idx].photos.length - 1;
   updateModal();
 }
 async function download(){
-  const item = currentGalleryItems[idx];
+  const item = curPhoto();
   if (!item) return;
   const url = mediaUrl(item.file);
   const name = decodeURIComponent(String(item.file).split("/").pop().split("?")[0]) || "dokumentasi";
