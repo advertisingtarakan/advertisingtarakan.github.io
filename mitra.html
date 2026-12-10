@@ -10,7 +10,7 @@
 <meta property="og:description" content="Freelance, tim pemasangan, workshop & vendor advertising se-Kaltara. Daftar gratis.">
 <link rel="icon" href="/assets/starprint-mark.png">
 <script src="/assets/theme.js?v=20261209b"></script>
-<script src="/assets/wa-source.js?v=20261210" defer></script>
+<script src="/assets/wa-source.js?v=20261210c" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -194,7 +194,7 @@
       <p>Terima kasih, <b id="mtDoneName">calon partner</b>. Data Anda sudah kami terima dan akan diverifikasi oleh tim STARPRINT. Kami akan menghubungi lewat WhatsApp saat ada proyek di wilayah Anda.</p>
       <p class="mt-small">Nomor pendaftaran: <code id="mtDoneId">—</code></p>
       <div class="mt-done-act">
-        <a class="btn btn-wa" id="mtDoneWa" href="https://wa.me/6281240428118" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Konfirmasi via WhatsApp</a>
+        <a class="btn btn-wa" id="mtDoneWa" data-wa-raw href="https://wa.me/6281240428118" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Konfirmasi via WhatsApp</a>
         <a class="btn" href="/">Kembali ke beranda</a>
       </div>
     </div>
@@ -448,22 +448,28 @@ function waSummary(nm, id){
     return v || ""; };
   const short = (s, n) => { const p = String(s || "").split(", ").filter(Boolean); return p.length > n ? p.slice(0, n).join(", ") + ` (+${p.length - n} lainnya)` : p.join(", "); };
   const wil = get(/wilayah domisili/i), kec = get(/kecamatan/i), kel = get(/kelurahan|desa/i);
+  const usaha = get(/nama usaha|workshop/i), wa = get(/whatsapp aktif/i), alamat = get(/alamat domisili|alamat/i);
+  const jenis = get(/jenis kemitraan/i), jml = get(/estimasi jumlah tenaga/i), kap = get(/kapasitas tenaga/i);
+  const skill = get(/pekerjaan yang dikuasai|keahlian/i), exp = get(/pengalaman kerja/i);
+  const mob = get(/mobilisasi/i), jangkau = get(/dapat dijangkau|jangkau/i), car = get(/kendaraan/i);
+  const row = (label, v) => v ? `▫️ ${label} : ${v}` : null;
+  const block = (title, rows) => { rows = rows.filter(Boolean); return rows.length ? [title, ...rows, "§"] : []; };
   const lines = [
-    `Halo STARPRINT, saya *${nm || "-"}* sudah mendaftar sebagai partner proyek Kaltara.`,
+    "Halo admin STARPRINT 👋",
     "§",
-    `*No. pendaftaran:* ${id || "-"}`,
-    `*Nama:* ${nm || "-"}`,
-    get(/nama usaha|workshop/i) && `*Usaha / tim:* ${get(/nama usaha|workshop/i)}`,
-    get(/whatsapp aktif/i) && `*WhatsApp:* ${normPhone(get(/whatsapp aktif/i))}`,
-    (wil || kec || kel) && `*Domisili:* ${[wil, kec && "Kec. " + kec, kel && "Kel. " + kel].filter(Boolean).join(", ")}`,
-    get(/alamat domisili|alamat/i) && `*Alamat:* ${get(/alamat domisili|alamat/i)}`,
-    get(/dapat dijangkau|jangkau/i) && `*Jangkauan:* ${get(/dapat dijangkau|jangkau/i)}`,
-    get(/jenis kemitraan/i) && `*Jenis kemitraan:* ${get(/jenis kemitraan/i)}${get(/estimasi jumlah tenaga/i) ? ` (${get(/estimasi jumlah tenaga/i)} orang)` : ""}`,
-    get(/pekerjaan yang dikuasai|keahlian/i) && `*Keahlian:* ${short(get(/pekerjaan yang dikuasai|keahlian/i), 4)}`,
-    get(/pengalaman kerja/i) && `*Pengalaman:* ${get(/pengalaman kerja/i)}`,
-    get(/kendaraan/i) && `*Kendaraan:* ${get(/kendaraan/i)}`
+    `Saya *${nm || "-"}*, baru saja mendaftar sebagai *Partner Proyek Kaltara* lewat website STARPRINT Advertising 🤝✨`,
+    "§",
+    `🧾 *No. pendaftaran:* ${id || "-"}`,
+    "§",
+    ...block("👤 *Data diri*", [row("Nama", nm), row("Usaha / tim", usaha), row("WhatsApp", wa && normPhone(wa))]),
+    ...block("🏠 *Domisili*", [row("Wilayah", wil), row("Kecamatan", kec), row("Kelurahan", kel), row("Alamat", alamat)]),
+    ...block("👷 *Kemitraan*", [row("Jenis", jenis), row("Tenaga kerja", jml ? jml + " orang" : kap), row("Mobilisasi", mob), row("Kendaraan", car)]),
+    jangkau && `🗺️ *Area yang bisa dijangkau:*\n${jangkau.split(", ").map(x => "• " + x).join("\n")}`, jangkau && "§",
+    skill && `🛠️ *Keahlian:* ${short(skill, 5)}`, skill && "§",
+    exp && `📈 *Pengalaman:* ${exp}`, exp && "§",
+    "Saya siap dihubungi untuk proyek di area saya. Mohon info tahap verifikasi selanjutnya ya 🙏"
   ].filter(Boolean).map(x => x === "§" ? "" : x);
-  return lines.join("\n");
+  return lines.join("\n") + (window.spWa ? window.spWa.footer("Pendaftaran berhasil") : "\n\n> 🔗 " + location.href);
 }
 
 /* ---------- Kirim ---------- */
