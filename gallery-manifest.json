@@ -1386,6 +1386,21 @@
           "file": "jasa-pasang-sticker/2026-12-10__sticker-meja-makmur__1796900183134.png"
         }
       ]
+    },
+    {
+      "category": "billboard",
+      "title": "INFORMA 2 SISI",
+      "date": "2026-12-10",
+      "file": "billboard/2026-12-10__informa-2-sisi__1796900241429.png",
+      "album": "2026-12-10__informa-2-sisi__1796900241429",
+      "photos": [
+        {
+          "file": "billboard/2026-12-10__informa-2-sisi__1796900241429.png"
+        },
+        {
+          "file": "billboard/2026-12-10__informa-2-sisi__1796900241430.png"
+        }
+      ]
     }
   ]
 }
