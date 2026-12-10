@@ -21,7 +21,7 @@
 // Otomatis tersedia: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY / SUPABASE_SECRET_KEYS
 // =====================================================================
 
-const VERSION = "2026-12-10a";
+const VERSION = "2026-12-10b";
 const FORM_ID = Deno.env.get("GOOGLE_FORM_ID") || "1FAIpQLSd6T8QV3m8w0OvsVXv3hUaD8GrThB2ecPMmeYr16oMwPS1FRA";
 const FORM_BASE = Deno.env.get("GOOGLE_FORM_BASE") || `https://docs.google.com/forms/d/e/${FORM_ID}`;
 const SITE_URL = (Deno.env.get("SITE_URL") || "https://advertisingtarakan.github.io").replace(/\/+$/, "");
@@ -85,7 +85,12 @@ async function loadSchema(force = false): Promise<Schema> {
   }
   const html = await r.text();
   const m = /FB_PUBLIC_LOAD_DATA_\s*=\s*([\s\S]*?);\s*<\/script>/.exec(html);
-  if (!m) throw new HttpError(502, "Struktur Google Form tidak terbaca (form ditutup / tidak menerima tanggapan?).", "form_bad");
+  if (!m) {
+    if (/accounts\.google\.com|ServiceLogin|signin|Sign in|Masuk ke/i.test(html)) {
+      throw new HttpError(503, "Google Form meminta login Google karena pertanyaan KTP masih bertipe 'Upload file' (atau setelan email/1 tanggapan aktif). Ubah pertanyaan KTP jadi 'Jawaban singkat' — lihat PANDUAN-MITRA.txt.", "form_login");
+    }
+    throw new HttpError(502, "Struktur Google Form tidak terbaca (form ditutup / tidak menerima tanggapan?).", "form_bad");
+  }
   const data = JSON.parse(m[1]);
   const fbzx = (/name="fbzx"\s+value="(-?\d+)"/.exec(html) || [])[1] || String(data[1]?.[23] ?? "");
   const rawItems: any[] = data[1]?.[1] || [];

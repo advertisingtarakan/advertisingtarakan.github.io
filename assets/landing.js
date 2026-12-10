@@ -701,8 +701,11 @@ form.addEventListener("submit", e => {
     return;
   }
   const lokasi = $("#lokasi").value.trim();
-  const text = `Halo STARPRINT, saya ${nama.value.trim()}.\n\nKebutuhan: ${$("#layanan").value}` +
-    (lokasi ? `\nLokasi: ${lokasi}` : "") + `\n\n${pesan.value.trim()}`;
+  const text = `Halo STARPRINT, saya *${nama.value.trim()}*.\n\n` +
+    `*Kebutuhan:* ${$("#kebutuhan").value}` +
+    (lokasi ? `\n*Lokasi pemasangan:* ${lokasi}` : "") +
+    `\n*Pesan:*\n${pesan.value.trim()}` +
+    (window.spWaFooter ? window.spWaFooter("Form kontak", form) : "\n\nDikirim dari " + location.href);
   const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
   Object.assign(document.createElement("a"), { href: url, target: "_blank", rel: "noopener" }).click();
   note.className = "form-note ok";

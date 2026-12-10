@@ -10,6 +10,7 @@
 <meta property="og:description" content="Freelance, tim pemasangan, workshop & vendor advertising se-Kaltara. Daftar gratis.">
 <link rel="icon" href="/assets/starprint-mark.png">
 <script src="/assets/theme.js?v=20261209b"></script>
+<script src="/assets/wa-source.js?v=20261210" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -198,7 +199,7 @@
       </div>
     </div>
   </div>
-  <p class="mt-foot">Kesulitan mengisi? Hubungi <a href="https://wa.me/6281240428118" target="_blank" rel="noopener">WhatsApp 0812-4042-8118</a>.</p>
+  <p class="mt-foot">Kesulitan mengisi? Hubungi <a href="https://wa.me/6281240428118?text=Halo%20STARPRINT%2C%20saya%20mau%20tanya%20soal%20pendaftaran%20partner%20proyek%20Kaltara." target="_blank" rel="noopener">WhatsApp 0812-4042-8118</a>.</p>
 </section>
 </main>
 
@@ -439,6 +440,32 @@ $("mtNext").addEventListener("click", () => { if (validateStep()) { show(cur + 1
 $("mtPrev").addEventListener("click", () => { collect(); show(cur - 1); $("mtCard").scrollIntoView({ behavior: "smooth", block: "start" }); });
 $("mtSteps").addEventListener("click", e => { const b = e.target.closest(".mt-step"); if (b && !b.disabled) { collect(); show(Number(b.dataset.i)); } });
 
+/* ---------- Ringkasan untuk chat WhatsApp ---------- */
+function waSummary(nm, id){
+  const all = steps.flatMap(s => s.items);
+  const get = re => { const it = all.find(i => re.test(i.title)); if (!it) return ""; const v = answers[it.entry];
+    if (v && typeof v === "object") { const vals = (v.values || []).map(x => x === OTHER ? (v.other || "Lainnya") : x); return vals.join(", "); }
+    return v || ""; };
+  const short = (s, n) => { const p = String(s || "").split(", ").filter(Boolean); return p.length > n ? p.slice(0, n).join(", ") + ` (+${p.length - n} lainnya)` : p.join(", "); };
+  const wil = get(/wilayah domisili/i), kec = get(/kecamatan/i), kel = get(/kelurahan|desa/i);
+  const lines = [
+    `Halo STARPRINT, saya *${nm || "-"}* sudah mendaftar sebagai partner proyek Kaltara.`,
+    "§",
+    `*No. pendaftaran:* ${id || "-"}`,
+    `*Nama:* ${nm || "-"}`,
+    get(/nama usaha|workshop/i) && `*Usaha / tim:* ${get(/nama usaha|workshop/i)}`,
+    get(/whatsapp aktif/i) && `*WhatsApp:* ${normPhone(get(/whatsapp aktif/i))}`,
+    (wil || kec || kel) && `*Domisili:* ${[wil, kec && "Kec. " + kec, kel && "Kel. " + kel].filter(Boolean).join(", ")}`,
+    get(/alamat domisili|alamat/i) && `*Alamat:* ${get(/alamat domisili|alamat/i)}`,
+    get(/dapat dijangkau|jangkau/i) && `*Jangkauan:* ${get(/dapat dijangkau|jangkau/i)}`,
+    get(/jenis kemitraan/i) && `*Jenis kemitraan:* ${get(/jenis kemitraan/i)}${get(/estimasi jumlah tenaga/i) ? ` (${get(/estimasi jumlah tenaga/i)} orang)` : ""}`,
+    get(/pekerjaan yang dikuasai|keahlian/i) && `*Keahlian:* ${short(get(/pekerjaan yang dikuasai|keahlian/i), 4)}`,
+    get(/pengalaman kerja/i) && `*Pengalaman:* ${get(/pengalaman kerja/i)}`,
+    get(/kendaraan/i) && `*Kendaraan:* ${get(/kendaraan/i)}`
+  ].filter(Boolean).map(x => x === "§" ? "" : x);
+  return lines.join("\n");
+}
+
 /* ---------- Kirim ---------- */
 $("mtForm").addEventListener("submit", async e => {
   e.preventDefault();
@@ -467,7 +494,7 @@ $("mtForm").addEventListener("submit", async e => {
     const nm = nameItem ? answers[nameItem.entry] : "";
     $("mtDoneName").textContent = nm || "calon partner";
     $("mtDoneId").textContent = b.id || "-";
-    $("mtDoneWa").href = "https://wa.me/6281240428118?text=" + encodeURIComponent(`Halo STARPRINT, saya ${nm || ""} sudah mendaftar sebagai partner proyek Kaltara (No. ${b.id || "-"}).`);
+    $("mtDoneWa").href = "https://wa.me/6281240428118?text=" + encodeURIComponent(waSummary(nm, b.id));
     $("mtForm").hidden = true; $("mtSteps").hidden = true; $("mtBar").parentElement.hidden = true; $("mtDone").hidden = false;
     $("mtCard").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (err) {
