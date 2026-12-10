@@ -1416,6 +1416,23 @@
           "file": "jasa-pasang-sticker/2026-12-10__miniso-cutting__1796900265939.png"
         }
       ]
+    },
+    {
+      "category": "lainnya",
+      "title": "PEMBONGKARAN NEONBOX",
+      "date": "2026-12-10",
+      "file": "lainnya/2026-12-10__pembongkaran-neonbox__1796900332661.png",
+      "album": "2026-12-10__pembongkaran-neonbox__1796900332661",
+      "photos": [
+        {
+          "file": "lainnya/2026-12-10__pembongkaran-neonbox__1796900332661.png",
+          "label": "AFTER"
+        },
+        {
+          "file": "lainnya/2026-12-10__pembongkaran-neonbox__1796900332662.png",
+          "label": "BEFORE"
+        }
+      ]
     }
   ]
 }
