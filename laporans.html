@@ -353,6 +353,7 @@
       <div class="pc-seg" role="group" aria-label="Tampilan papan">
         <button type="button" data-view="deadline" aria-pressed="true">Per deadline</button>
         <button type="button" data-view="stage" aria-pressed="false">Per tahap</button>
+        <button type="button" data-view="calendar" aria-pressed="false">Kalender</button>
       </div>
       <div class="pc-dates" role="group" aria-label="Filter tanggal deadline">
         <span class="pc-lbl">Deadline</span>
@@ -406,12 +407,15 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const cfg = window.STARPRINT_CLOUD || {};
 const FN_URL = (cfg.url || "").replace(/\/+$/, "") + "/functions/v1/odoo-tasks";
 const TZ = "Asia/Makassar";
-const LS = { view: "starprint.pc.view", horizon: "starprint.pc.horizon", pass: "starprint.pc.pass" };
+const LS = { view: "starprint.pc.view", horizon: "starprint.pc.horizon", pass: "starprint.pc.pass", cal: "starprint.pc.calmode" };
 const lsGet = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
 let pass = "", data = null, timer = null, loading = false, fetchedAt = 0;
 let view = lsGet(LS.view, "deadline");
+let calMode = lsGet(LS.cal, "month");          // "month" | "week"
+let calCursor = "";                            // tanggal acuan (YYYY-MM-DD), kosong = hari ini
+const calOpen = new Set();                     // hari yang ditampilkan lengkap (+N lagi)
 let horizon = Number(lsGet(LS.horizon, 7));
 const F = { q: "", user: "", stage: "", star: false, done: false, sub: false, from: "", to: "", bucket: "" };
 
@@ -524,6 +528,7 @@ function render(){
 
   // papan
   const shown = tasks.filter(t => passes(t)).sort(byUrgency);
+  if (view === "calendar") { renderCalendar(shown); return; }
   let cols;
   if (view === "deadline") {
     cols = BUCKETS.filter(b => b.k !== "done" || F.done).map(b => ({
@@ -544,6 +549,91 @@ function render(){
     </div>`).join("") || `<div class="rp-empty" style="grid-column:1/-1">Tidak ada task yang cocok dengan filter.</div>`;
   const hs = $("pcHorizon"); if (hs) hs.addEventListener("change", e => { horizon = Number(e.target.value); lsSet(LS.horizon, horizon); render(); });
 }
+/* ---------- Tampilan kalender (seperti kalender Odoo) ---------- */
+const HARI = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+const BULAN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const BULAN_PANJANG = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const isoUTC = d => d.toISOString().slice(0, 10);
+const addDays = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return isoUTC(d); };
+const dow = iso => new Date(iso + "T00:00:00Z").getUTCDay();
+function calRange(){
+  const anchor = calCursor || ymd(new Date());
+  if (calMode === "week") { const start = addDays(anchor, -dow(anchor)); return { start, days: 7, anchor }; }
+  const first = anchor.slice(0, 8) + "01";
+  const start = addDays(first, -dow(first));
+  const [y, m] = anchor.split("-").map(Number);
+  const last = isoUTC(new Date(Date.UTC(y, m, 0)));
+  const end = addDays(last, 6 - dow(last));
+  return { start, days: dayDiff(end, start) + 1, anchor };
+}
+function calTitle(r){
+  const [y, m] = r.anchor.split("-").map(Number);
+  if (calMode === "month") return BULAN_PANJANG[m - 1] + " " + y;
+  const a = r.start, z = addDays(r.start, 6);
+  const f = iso => { const [yy, mm, dd] = iso.split("-").map(Number); return dd + " " + BULAN[mm - 1] + (yy !== y ? " " + yy : ""); };
+  return f(a) + " – " + f(z) + " " + Number(z.slice(0, 4));
+}
+function chip(t){
+  const time = t.dl && t.dl.time && calMode === "week" ? `<small>${esc(t.dl.time)}</small>` : "";
+  return `<button type="button" class="pc-chip b-${t.bucket}" data-id="${t.id}" title="${esc(t.name)}${t.dl ? " — " + esc(t.dl.cd) : ""}">${t.priority !== "0" ? "★ " : ""}${esc(t.name)}${time}</button>`;
+}
+function renderCalendar(shown){
+  const r = calRange(), today = ymd(new Date()), month = r.anchor.slice(0, 7);
+  const byDay = new Map();
+  shown.forEach(t => { if (!t.dl) return; const k = t.dl.date; if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(t); });
+  const noDate = shown.filter(t => !t.dl).length;
+  const inView = shown.filter(t => t.dl && t.dl.date >= r.start && t.dl.date <= addDays(r.start, r.days - 1)).length;
+  const mobile = innerWidth < 700;
+  let body = "";
+  if (mobile) {
+    // HP: daftar agenda per tanggal
+    const rows = [];
+    for (let i = 0; i < r.days; i++) {
+      const d = addDays(r.start, i);
+      if (calMode === "month" && d.slice(0, 7) !== month) continue;
+      const list = byDay.get(d); if (!list) continue;
+      rows.push(`<div class="pc-agenda-day${d === today ? " today" : ""}"><div class="pc-agenda-date"><b>${Number(d.slice(8))}</b><span>${HARI[dow(d)]}</span></div><div class="pc-agenda-list">${list.map(chip).join("")}</div></div>`);
+    }
+    body = `<div class="pc-agenda">${rows.join("") || '<div class="rp-empty">Tidak ada deadline di periode ini.</div>'}</div>`;
+  } else {
+    const LIMIT = calMode === "week" ? 99 : 4;
+    let cells = "";
+    for (let i = 0; i < r.days; i++) {
+      const d = addDays(r.start, i), list = byDay.get(d) || [];
+      const out = calMode === "month" && d.slice(0, 7) !== month;
+      const full = calOpen.has(d) || list.length <= LIMIT;
+      const showList = full ? list : list.slice(0, LIMIT - 1);
+      cells += `<div class="pc-day${out ? " out" : ""}${d === today ? " today" : ""}${dow(d) === 0 || dow(d) === 6 ? " we" : ""}">
+        <div class="pc-day-n"><span>${Number(d.slice(8))}</span>${list.length > 1 ? `<em>${list.length}</em>` : ""}</div>
+        <div class="pc-day-list">${showList.map(chip).join("")}${!full ? `<button type="button" class="pc-more" data-day="${d}">+${list.length - showList.length} lagi</button>` : ""}${calOpen.has(d) && list.length > LIMIT ? `<button type="button" class="pc-more" data-day="${d}">Ringkas</button>` : ""}</div>
+      </div>`;
+    }
+    body = `<div class="pc-cal-grid m-${calMode}">${HARI.map((h, i) => `<div class="pc-dow${i === 0 || i === 6 ? " we" : ""}">${h}</div>`).join("")}${cells}</div>`;
+  }
+  $("odooBoard").className = "pc-cal v-calendar";
+  $("odooBoard").innerHTML = `
+    <div class="pc-cal-bar">
+      <div class="pc-cal-nav">
+        <button type="button" class="pc-nav" data-cal="prev" aria-label="Sebelumnya">←</button>
+        <button type="button" class="pc-nav" data-cal="next" aria-label="Berikutnya">→</button>
+        <button type="button" class="pc-nav txt" data-cal="today">Hari ini</button>
+        <h3>${esc(calTitle(r))}</h3>
+      </div>
+      <div class="pc-cal-right">
+        <span class="pc-cal-info">${inView} task${noDate ? ` · ${noDate} tanpa deadline (lihat di Per deadline)` : ""}</span>
+        <div class="pc-seg sm"><button type="button" data-calmode="month" aria-pressed="${calMode === "month"}">Bulan</button><button type="button" data-calmode="week" aria-pressed="${calMode === "week"}">Minggu</button></div>
+      </div>
+    </div>
+    <div class="pc-legend"><span class="b-late">Terlambat</span><span class="b-today">Hari ini</span><span class="b-tomorrow">Besok</span><span class="b-soon">2 hari+</span><span class="b-later">Lebih jauh</span>${F.done ? '<span class="b-done">Selesai</span>' : ""}</div>
+    ${body}`;
+}
+function calMove(step){
+  const a = calCursor || ymd(new Date());
+  if (calMode === "week") calCursor = addDays(a, 7 * step);
+  else { const [y, m] = a.split("-").map(Number); calCursor = isoUTC(new Date(Date.UTC(y, m - 1 + step, 1))); }
+  calOpen.clear(); render();
+}
+
 function fillSelect(sel, allLabel, opts, cur){
   const html = `<option value="">${allLabel}</option>` + opts.map(([v, l]) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(l)}</option>`).join("");
   if (sel.innerHTML !== html) sel.innerHTML = html;
@@ -816,8 +906,15 @@ $("odooStats").addEventListener("click", e => {
   render();
 });
 $("odooBoard").addEventListener("click", e => {
-  const c = e.target.closest(".rp-card[data-id]"); if (c) openDrawer(Number(c.dataset.id));
+  const c = e.target.closest(".rp-card[data-id],.pc-chip[data-id]"); if (c) { openDrawer(Number(c.dataset.id)); return; }
+  const nav = e.target.closest("[data-cal]");
+  if (nav) { const k = nav.dataset.cal; if (k === "today") { calCursor = ""; calOpen.clear(); render(); } else calMove(k === "next" ? 1 : -1); return; }
+  const md = e.target.closest("[data-calmode]");
+  if (md) { calMode = md.dataset.calmode; lsSet(LS.cal, calMode); calOpen.clear(); render(); return; }
+  const more = e.target.closest(".pc-more[data-day]");
+  if (more) { const d = more.dataset.day; calOpen.has(d) ? calOpen.delete(d) : calOpen.add(d); render(); }
 });
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (view === "calendar") render(); }, 200); });
 $("pcClose").addEventListener("click", closeDrawer);
 $("pcScrim").addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });

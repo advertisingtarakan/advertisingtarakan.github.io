@@ -604,3 +604,54 @@ body.pc-open{overflow:hidden}
 .sp-warranty .odoo-note button{justify-self:start;padding:5px 12px!important;font-size:12px}
 .sp-warranty .panel .needs{border-color:var(--warn)!important;box-shadow:0 0 0 3px var(--warn-soft)!important}
 }
+
+/* ---------- Laporan → tampilan Kalender ---------- */
+@media screen{
+.pc-cal{display:block;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;overflow:hidden}
+.pc-cal-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pc-cal-nav{display:flex;align-items:center;gap:6px}
+.pc-cal-nav h3{margin:0 0 0 8px;font-family:var(--display);font-size:22px;letter-spacing:-.02em}
+.pc-nav{min-width:38px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:800 14px var(--font);cursor:pointer}
+.pc-nav:hover{border-color:var(--text)}
+.pc-nav.txt{font-size:13px}
+.pc-cal-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pc-cal-info{font-size:12.5px;color:var(--muted);font-weight:600}
+.pc-seg.sm{padding:3px}.pc-seg.sm button{padding:6px 12px;font-size:12.5px}
+.pc-legend{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 10px;font-size:11.5px;font-weight:700;color:var(--text-2)}
+.pc-legend span{display:inline-flex;align-items:center;gap:6px}
+.pc-legend span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.pc-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pc-dow{padding:8px;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);border-bottom:1px solid var(--line)}
+.pc-day{min-height:118px;padding:6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}
+.pc-day:nth-child(7n){border-right:0}
+.pc-day.we{background:color-mix(in srgb,var(--surface-2) 55%,transparent)}
+.pc-day.out{opacity:.42}
+.m-week .pc-day{min-height:420px}
+.pc-day-n{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:var(--text-2)}
+.pc-day-n span{min-width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
+.pc-day.today .pc-day-n span{background:#e8364c;color:#fff}
+.pc-day-n em{font-style:normal;font-size:10.5px;color:var(--muted)}
+.pc-day-list{display:grid;gap:3px;min-width:0}
+.pc-chip{display:block;width:100%;text-align:left;padding:4px 7px;border-radius:6px;border:0;border-left:3px solid var(--c);
+  background:color-mix(in srgb,var(--c) 20%,var(--surface));color:var(--text);font:600 11.5px/1.35 var(--font);cursor:pointer;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:filter .2s,transform .2s}
+.pc-chip:hover{filter:brightness(1.15);transform:translateX(2px)}
+.pc-chip small{display:block;font-size:10.5px;color:var(--text-2);font-weight:700}
+.m-week .pc-chip{white-space:normal;padding:7px 8px;font-size:12px}
+.pc-chip.b-done{opacity:.65;text-decoration:line-through}
+.pc-more{border:0;background:none;color:var(--accent);font:800 11.5px var(--font);text-align:left;padding:2px 4px;cursor:pointer}
+.pc-cal .b-late,.pc-legend .b-late{--c:#e8364c}.pc-cal .b-today,.pc-legend .b-today{--c:#f5c518}
+.pc-cal .b-tomorrow,.pc-legend .b-tomorrow{--c:#2f8cf0}.pc-cal .b-soon,.pc-legend .b-soon{--c:#7b5cf0}
+.pc-cal .b-later,.pc-legend .b-later{--c:#8a8a92}.pc-cal .b-done,.pc-legend .b-done{--c:#26b36a}
+/* HP: agenda */
+.pc-agenda{display:grid;gap:8px}
+.pc-agenda-day{display:grid;grid-template-columns:50px 1fr;gap:10px;padding:10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.pc-agenda-day.today{border-color:#e8364c}
+.pc-agenda-date{text-align:center}
+.pc-agenda-date b{display:block;font-family:var(--display);font-size:24px;line-height:1}
+.pc-agenda-date span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.pc-agenda-day.today .pc-agenda-date b{color:#e8364c}
+.pc-agenda-list{display:grid;gap:4px;min-width:0}
+.pc-agenda .pc-chip{white-space:normal;font-size:12.5px;padding:7px 9px}
+@media(max-width:700px){.pc-cal{padding:10px}.pc-cal-nav h3{font-size:18px;width:100%;margin:6px 0 0}.pc-cal-nav{flex-wrap:wrap}}
+}
