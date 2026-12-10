@@ -1,0 +1,58 @@
+STARPRINT — FORM "GABUNG PARTNER PROYEK" (Kaltara)
+==================================================
+Link yang dibagikan ke orang:  https://advertisingtarakan.github.io/mitra.html
+(Pendaftar mengisi di website STARPRINT. Jawaban otomatis masuk ke Google Form Anda:
+ https://forms.gle/3m8a2goJKTeZ28Af6 — termasuk Spreadsheet tanggapannya.)
+
+Cara kerja
+- Pertanyaan di website DIBACA LANGSUNG dari Google Form. Kalau Anda menambah/mengubah pertanyaan
+  di Google Form, website ikut berubah otomatis (paling lama ±5 menit).
+- Foto KTP TIDAK bisa dikirim ke Google Form dari luar (pertanyaan Upload File di Google Form selalu
+  mewajibkan pendaftar login akun Google). Karena itu foto KTP disimpan PRIVAT di Supabase
+  (bucket "mitra-ktp"), dan kolom KTP di Google Form berisi LINK khusus staf.
+- Link KTP hanya bisa dibuka dengan password laporan (secret LAPORAN_PASSWORD) dan fotonya hanya
+  tampil 5 menit. Orang lain yang mendapat link tetap tidak bisa melihat KTP tanpa password.
+- Salinan jawaban tiap pendaftar juga disimpan di bucket yang sama (file ..._data.json) sebagai cadangan.
+
+LANGKAH 1 — Ubah 2 hal di Google Form (sekali saja)
+1. Buka Google Form (mode edit) → pertanyaan "Upload Foto KTP":
+   - Ubah jenis pertanyaan dari "Upload file" menjadi "Jawaban singkat".
+   - Ganti judulnya menjadi:  Foto KTP (link dari website)
+   - Biarkan tetap "Wajib".
+2. Tab "Setelan" → bagian "Tanggapan":
+   - "Kumpulkan alamat email" → Jangan kumpulkan.
+   - "Batasi ke 1 tanggapan" → MATI.
+   (Dua setelan itu membuat Google meminta login, sehingga kiriman dari website ditolak.)
+3. Pastikan form dalam status "Menerima tanggapan".
+4. (Disarankan) Tab "Tanggapan" → "Tautkan ke Spreadsheet" supaya data rapi di Google Sheet.
+
+LANGKAH 2 — Buat fungsi "mitra" di Supabase (sama seperti odoo-tasks)
+1. Supabase → Edge Functions → "Deploy a new function" → "Via Editor".
+2. Nama fungsi: mitra
+3. Tempel SELURUH isi file database/edge-functions/mitra/index.ts → Deploy.
+4. Tab "Details" → matikan "Verify JWT" → Save.
+5. Secret: tidak perlu menambah apa pun. Fungsi memakai LAPORAN_PASSWORD yang sudah ada
+   (untuk membuka foto KTP). Bucket penyimpanan "mitra-ktp" dibuat otomatis & PRIVAT.
+
+LANGKAH 3 — Cek
+- Buka: https://dlewdzceavvnhfiadiel.supabase.co/functions/v1/mitra?ping=1
+  Yang benar kira-kira:  "storage":true, "password":true, "form":{"ok":true, ... "ktpIssue":null}
+  * "ktpIssue" berisi pesan → pertanyaan KTP masih "Upload file" (langkah 1.1).
+  * "form":{"ok":false,"error":"Google Form meminta login..."} → cek langkah 1.2.
+  * "storage":false → kunci penyimpanan Supabase tidak tersedia; kabari admin website.
+- Jalankan Update-fixed.bat, lalu buka https://advertisingtarakan.github.io/mitra.html
+- Coba isi 1x dengan data uji, lalu cek tanggapan di Google Form / Sheet. Hapus tanggapan uji itu.
+
+MELIHAT FOTO KTP
+- Di Google Sheet / tab Tanggapan, kolom "Foto KTP (link dari website)" berisi link
+  https://advertisingtarakan.github.io/tools/mitra/?f=...
+- Klik link → masukkan password laporan → foto tampil.
+
+MENGHAPUS DATA PENDAFTAR (mis. ada permintaan hapus data)
+- Hapus barisnya di Google Form/Sheet, lalu Supabase → Storage → bucket "mitra-ktp" → folder bulan →
+  hapus file ..._ktp.jpg dan ..._data.json dengan nomor pendaftaran yang sama.
+
+Catatan
+- Anti-spam sederhana: kiriman yang diisi kurang dari 15 detik atau oleh bot akan diabaikan.
+- Draf isian pendaftar tersimpan otomatis di HP/laptop mereka sampai terkirim (tanpa foto KTP).
+- Jika website gagal memuat form, pendaftar diberi tombol cadangan ke Google Form asli.

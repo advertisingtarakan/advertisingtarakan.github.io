@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="id" data-theme="dark" data-theme-default="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gabung Partner Proyek Kaltara · STARPRINT</title>
+<meta name="description" content="Daftar jadi partner proyek STARPRINT: freelance, tim pemasangan, workshop dan vendor advertising di Kalimantan Utara (Tarakan, Bulungan, Nunukan, Malinau, Tana Tidung).">
+<meta name="theme-color" content="#0f0f10">
+<meta property="og:title" content="Gabung Partner Proyek STARPRINT – Kalimantan Utara">
+<meta property="og:description" content="Freelance, tim pemasangan, workshop & vendor advertising se-Kaltara. Daftar gratis.">
+<link rel="icon" href="/assets/starprint-mark.png">
+<script src="/assets/theme.js?v=20261209b"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/landing.css?v=20261210">
+<style>
+  /* ===== Halaman Partner Proyek (di atas landing.css) ===== */
+  .mt-hero{position:relative;padding:calc(var(--nav-h) + 60px) 0 30px;overflow:hidden}
+  .mt-hero .hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+  .mt-hero .gridlines{position:absolute;inset:0;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 90% at 25% 10%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 90% at 25% 10%,#000 20%,transparent 75%)}
+  .mt-hero .glow{position:absolute;width:640px;height:640px;left:-140px;top:-260px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 62%);opacity:.28;filter:blur(20px)}
+  .mt-hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+  .mt-hero h1{font-family:var(--display);font-weight:800;letter-spacing:-.045em;line-height:.95;font-size:clamp(40px,6.4vw,92px);margin:18px 0 0}
+  .mt-lead{color:var(--text-2);font-size:clamp(16px,1.4vw,19px);max-width:620px;margin-top:20px}
+  .mt-areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .mt-areas span{padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);font-weight:700;font-size:13.5px}
+  .mt-areas span::before{content:"📍 "}
+  .mt-points{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .mt-points li{padding:16px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+  .mt-points b{display:block;font-size:15.5px}
+  .mt-points span{color:var(--text-2);font-size:14px}
+
+  .mt-wrap{padding:20px 0 80px}
+  .mt-card{max-width:880px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3.5vw,40px);box-shadow:var(--shadow)}
+  .mt-steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .mt-steps::-webkit-scrollbar{display:none}
+  .mt-step{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 7px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:700 12.5px var(--font);cursor:pointer}
+  .mt-step i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--surface-3);color:var(--text-2);font-size:12px}
+  .mt-step.on{border-color:var(--accent);color:var(--text)}
+  .mt-step.on i{background:var(--accent);color:var(--accent-ink)}
+  .mt-step.done i{background:var(--wa);color:#fff}
+  .mt-step:disabled{cursor:default;opacity:.55}
+  .mt-bar{height:4px;border-radius:9px;background:var(--surface-3);overflow:hidden;margin:12px 0 26px}
+  .mt-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--hot));transition:width .5s var(--ease)}
+  .mt-shead{margin-bottom:22px}
+  .mt-kicker{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .mt-shead h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.2vw,38px);letter-spacing:-.03em;line-height:1.05;margin-top:8px}
+  .mt-shead p{color:var(--text-2);margin-top:10px;font-size:15px}
+  .mt-qs{display:grid;gap:20px}
+  .mt-q{display:grid;gap:8px;scroll-margin-top:110px}
+  .mt-label{font-weight:700;font-size:15px;color:var(--text)}
+  .mt-label small{font-weight:500;color:var(--muted);font-size:12.5px}
+  .mt-req{color:#ff5a6e;font-style:normal}
+  .mt-desc{color:var(--muted);font-size:13px;margin-top:-4px}
+  .mt-in{width:100%;min-height:50px;padding:12px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:inherit;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s}
+  textarea.mt-in{min-height:96px;resize:vertical}
+  .mt-in:focus{border-color:var(--accent);box-shadow:var(--ring);background:var(--surface)}
+  .mt-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+  .mt-opts.single{grid-template-columns:1fr}
+  .mt-opt{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line-2);background:var(--surface-2);cursor:pointer;font-size:14px;line-height:1.4;transition:border-color .2s,background-color .2s}
+  .mt-opt:hover{border-color:var(--text-2)}
+  .mt-opt input[type=radio],.mt-opt input[type=checkbox]{width:18px;height:18px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--accent)}
+  .mt-opt:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface-2))}
+  .mt-opt.other{flex-wrap:wrap;align-items:center}
+  .mt-other{flex:1 1 140px;min-width:0;border:0;border-bottom:1px solid var(--line-2);background:transparent;color:var(--text);font:inherit;padding:4px 2px;outline:none}
+  .mt-other:focus{border-color:var(--accent)}
+  .mt-info{padding:16px 18px;border-radius:16px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+  .mt-info b{display:block;margin-bottom:4px}.mt-info p{color:var(--text-2);font-size:14px}
+  .mt-drop{display:grid;place-items:center;gap:6px;text-align:center;min-height:190px;padding:20px;border-radius:18px;border:2px dashed var(--line-2);background:var(--surface-2);cursor:pointer;transition:border-color .2s,background-color .2s}
+  .mt-drop:hover,.mt-drop.over{border-color:var(--accent);background:var(--accent-soft)}
+  .mt-drop.has{border-style:solid;border-color:var(--wa)}
+  .mt-drop img{max-height:220px;max-width:100%;border-radius:10px;box-shadow:var(--shadow)}
+  .mt-drop-ic{font-size:40px}
+  .mt-drop-t{font-weight:800;font-size:15px}
+  .mt-drop-s,.mt-lock{font-size:12.5px;color:var(--muted)}
+  .mt-pdf{font-weight:700}
+  .mt-qerr{min-height:0;font-size:13px;font-weight:600;color:#ff5a6e}
+  .mt-qerr:empty{display:none}
+  .mt-q.bad .mt-in,.mt-q.bad .mt-opt,.mt-q.bad .mt-drop{border-color:#ff5a6e}
+  .mt-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .mt-err{min-height:22px;margin:18px 0 0;font-weight:600;color:#ff5a6e;font-size:14px}
+  .mt-err a{color:var(--accent)}
+  .mt-nav{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:18px;border-top:1px solid var(--line)}
+  .mt-nav .btn[hidden]{display:none}
+  .mt-draft{margin:0 auto;font-size:12px;color:var(--muted);text-align:center}
+  .mt-nav .btn-accent,.mt-nav .btn-wa{margin-left:auto}
+  .mt-loading,.mt-fallback{padding:40px 10px;text-align:center;color:var(--text-2)}
+  .mt-fallback b{display:block;font-size:18px;color:var(--text);margin-bottom:6px}
+  .mt-fallback .btn{margin-top:12px}
+  .mt-spin{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:mtSpin .8s linear infinite;vertical-align:-3px}
+  @keyframes mtSpin{to{transform:rotate(360deg)}}
+  .mt-done{text-align:center;padding:30px 10px}
+  .mt-done-ic{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#fff;font-size:38px;font-weight:800;animation:mtPop .6s var(--ease)}
+  @keyframes mtPop{from{transform:scale(.4);opacity:0}}
+  .mt-done h2{font-family:var(--display);font-size:clamp(28px,4vw,44px);letter-spacing:-.03em}
+  .mt-done p{color:var(--text-2);max-width:560px;margin:12px auto 0}
+  .mt-small{font-size:13px}
+  .mt-done code{background:var(--surface-3);padding:3px 8px;border-radius:6px}
+  .mt-done-act{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .mt-foot{text-align:center;color:var(--muted);font-size:13.5px;margin-top:18px}
+  .mt-foot a{color:var(--accent);font-weight:700}
+  @media(max-width:900px){.mt-hero-grid{grid-template-columns:1fr}}
+  @media(max-width:640px){
+    .mt-card{border-radius:20px;padding:18px}
+    .mt-opts{grid-template-columns:1fr}
+    .mt-nav{flex-wrap:wrap}.mt-draft{order:3;width:100%}
+    .mt-nav .btn{flex:1}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 15 7-7 7 7"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></g></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></symbol>
+</defs></svg>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav scrolled" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/" aria-label="STARPRINT — ke beranda"><img class="logo" src="/assets/starprint-logo-clear.png" alt="STARPRINT" width="146" height="26"></a>
+    <nav class="nav-links" aria-label="Menu utama">
+      <a href="/">Beranda</a>
+      <a href="/#layanan">Layanan</a>
+      <a href="/gallery.html">Galeri</a>
+      <a href="/mitra.html" class="active" aria-current="page">Partner</a>
+      <a href="/#kontak">Kontak</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Ganti tema">
+        <svg class="theme-ico ti-auto"><use href="#i-auto"/></svg>
+        <svg class="theme-ico ti-sun"><use href="#i-sun"/></svg>
+        <svg class="theme-ico ti-moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="icon-btn menu-btn" href="/" aria-label="Kembali ke beranda"><svg><use href="#i-left"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="mt-hero">
+  <div class="hero-bg" aria-hidden="true"><div class="gridlines"></div><div class="glow"></div></div>
+  <div class="container mt-hero-grid">
+    <div>
+      <span class="eyebrow"><span class="num">✦</span> Partner proyek · Kalimantan Utara</span>
+      <h1>Gabung jadi <span class="neon">partner proyek</span> STARPRINT.</h1>
+      <p class="mt-lead">Kami mencari freelancer, tim pemasangan, workshop dan vendor advertising di seluruh Kaltara. Saat ada pekerjaan di daerah Anda, partner terdekat yang kami hubungi lebih dulu.</p>
+      <div class="mt-areas" aria-label="Wilayah yang dibuka">
+        <span>Tarakan</span><span>Bulungan · Tanjung Selor</span><span>Nunukan</span><span>Malinau</span><span>Tana Tidung</span>
+      </div>
+    </div>
+    <ul class="mt-points">
+      <li><b>Proyek sesuai wilayah</b><span>Pekerjaan di luar Tarakan diarahkan ke partner di daerah terkait.</span></li>
+      <li><b>Fleksibel per proyek</b><span>Bukan karyawan tetap. Kerja sama disepakati di tiap proyek.</span></li>
+      <li><b>Gratis & data aman</b><span>Foto KTP disimpan privat, hanya petugas STARPRINT yang bisa melihat.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="container mt-wrap">
+  <div class="mt-card" id="mtCard">
+    <div class="mt-steps" id="mtSteps" aria-label="Langkah pendaftaran"></div>
+    <div class="mt-bar"><i id="mtBar"></i></div>
+
+    <form id="mtForm" novalidate autocomplete="on">
+      <div id="mtBody" aria-live="polite">
+        <div class="mt-loading"><span class="mt-spin"></span> Memuat formulir…</div>
+      </div>
+      <!-- jebakan bot (jangan diisi) -->
+      <label class="mt-hp" aria-hidden="true">Website <input type="text" name="website" id="mtHp" tabindex="-1" autocomplete="off"></label>
+      <p class="mt-err" id="mtErr" role="alert"></p>
+      <div class="mt-nav" id="mtNav" hidden>
+        <button type="button" class="btn btn-ghost" id="mtPrev"><svg><use href="#i-left"/></svg> Kembali</button>
+        <span class="mt-draft" id="mtDraft"></span>
+        <button type="button" class="btn btn-accent" id="mtNext">Lanjut <svg class="arr"><use href="#i-arrow"/></svg></button>
+        <button type="submit" class="btn btn-wa" id="mtSubmit" hidden>Kirim pendaftaran <svg class="arr"><use href="#i-arrow"/></svg></button>
+      </div>
+    </form>
+
+    <div class="mt-done" id="mtDone" hidden>
+      <div class="mt-done-ic">✓</div>
+      <h2>Pendaftaran terkirim!</h2>
+      <p>Terima kasih, <b id="mtDoneName">calon partner</b>. Data Anda sudah kami terima dan akan diverifikasi oleh tim STARPRINT. Kami akan menghubungi lewat WhatsApp saat ada proyek di wilayah Anda.</p>
+      <p class="mt-small">Nomor pendaftaran: <code id="mtDoneId">—</code></p>
+      <div class="mt-done-act">
+        <a class="btn btn-wa" id="mtDoneWa" href="https://wa.me/6281240428118" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Konfirmasi via WhatsApp</a>
+        <a class="btn" href="/">Kembali ke beranda</a>
+      </div>
+    </div>
+  </div>
+  <p class="mt-foot">Kesulitan mengisi? Hubungi <a href="https://wa.me/6281240428118" target="_blank" rel="noopener">WhatsApp 0812-4042-8118</a>.</p>
+</section>
+</main>
+
+<footer class="footer" style="padding-top:30px">
+  <div class="container">
+    <div class="copy"><span>© <span id="mtYear">2026</span> STARPRINT · Tarakan, Kalimantan Utara</span><a href="/">← Kembali ke beranda</a></div>
+  </div>
+</footer>
+<script src="/tools/garansi/cloud-config.js"></script>
+<script>
+/* =========================================================
+   Pendaftaran Partner Proyek — form di website, terkirim ke Google Form asli
+   lewat Supabase Edge Function "mitra". Pertanyaan dibaca dari Google Form,
+   jadi perubahan di Google Form otomatis ikut tampil di sini.
+   ========================================================= */
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const cfg = window.STARPRINT_CLOUD || {};
+const FN = (cfg.url || "").replace(/\/+$/, "") + "/functions/v1/mitra";
+const GOOGLE_FORM = "https://forms.gle/3m8a2goJKTeZ28Af6";
+const DRAFT = "starprint.mitra.draft";
+const OTHER = "__other_option__";
+const startedAt = Date.now();
+let schema = null, steps = [], cur = 0, ktpFile = null, ktpPreview = "";
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(DRAFT) || "{}") || {}; } catch (e) { answers = {}; }
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+const txt = s => esc(s).replace(/\n/g, "<br>");
+const isPhone = it => /whatsapp|wa\b|hp\b|telepon|ponsel/i.test(it.title);
+const normPhone = v => v.replace(/[^\d+]/g, "");
+const phoneOk = v => /^(\+?62|0)8\d{7,12}$/.test(normPhone(v));
+const yr = $("mtYear"); if (yr) yr.textContent = new Date().getFullYear();
+
+/* ---------- Muat skema ---------- */
+async function init(){
+  try {
+    const r = await fetch(FN + "?schema=1");
+    const b = await r.json();
+    if (!r.ok || !b.ok) throw new Error(b.error || "HTTP " + r.status);
+    if (b.ktpIssue) throw new Error("Form sedang disiapkan oleh admin.");
+    schema = b;
+    steps = b.sections.filter(s => s.items.some(i => i.entry != null || i.type === 6));
+    // bagian pembuka (deskripsi form + persetujuan) jadi langkah pertama
+    if (steps[0] && !steps[0].title) steps[0] = { ...steps[0], title: "Persetujuan", intro: true };
+    renderSteps(); show(0);
+  } catch (e) {
+    $("mtBody").innerHTML = `<div class="mt-fallback"><b>Formulir belum bisa dimuat.</b><p>${esc(e.message || e)}</p>
+      <p>Anda tetap bisa mendaftar lewat Google Form:</p><a class="btn btn-accent" href="${GOOGLE_FORM}" target="_blank" rel="noopener">Buka formulir pendaftaran</a></div>`;
+  }
+}
+
+function stepLabel(s){ return String(s.title || "").replace(/^\d+\.\s*/, "") || "Langkah"; }
+function renderSteps(){
+  $("mtSteps").innerHTML = steps.map((s, i) => `<button type="button" class="mt-step" data-i="${i}" aria-label="Langkah ${i + 1}: ${esc(stepLabel(s))}"><i>${i + 1}</i><span>${esc(stepLabel(s))}</span></button>`).join("");
+  $("mtNav").hidden = false;
+}
+
+/* ---------- Render satu langkah ---------- */
+function field(it){
+  const id = "q" + (it.entry ?? Math.random().toString(36).slice(2));
+  const req = it.required ? '<em class="mt-req" title="Wajib">*</em>' : "";
+  const desc = it.description ? `<p class="mt-desc">${txt(it.description)}</p>` : "";
+  const v = answers[it.entry];
+  if (it.type === 6) return `<div class="mt-info"><b>${esc(it.title)}</b>${it.description ? `<p>${txt(it.description)}</p>` : ""}</div>`;
+  if (it.entry == null) return "";
+  let control = "";
+  if (it.isKtp) {
+    control = `<label class="mt-drop${ktpFile ? " has" : ""}" id="ktpDrop">
+        <input type="file" id="ktpInput" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf" hidden>
+        ${ktpPreview ? `<img src="${ktpPreview}" alt="Pratinjau KTP">` : ktpFile ? `<span class="mt-pdf">📄 ${esc(ktpFile.name)}</span>` : `<span class="mt-drop-ic">🪪</span>`}
+        <span class="mt-drop-t">${ktpFile ? "Ganti foto KTP" : "Ketuk untuk foto / pilih file KTP"}</span>
+        <span class="mt-drop-s">JPG, PNG, WEBP atau PDF · maks. 6 MB · pastikan tulisan terbaca jelas</span>
+      </label>
+      <p class="mt-lock">🔒 Foto KTP disimpan privat & hanya dibuka petugas STARPRINT untuk verifikasi.</p>`;
+    return `<div class="mt-q" data-entry="${it.entry}"><label class="mt-label">Foto KTP ${req}</label>${desc}${control}<p class="mt-qerr"></p></div>`;
+  }
+  if (it.type === 0) {
+    const type = it.validation?.kind === "email" ? "email" : isPhone(it) ? "tel" : (it.validation?.pattern === "^[1-9][0-9]*$" || it.validation?.kind === "number") ? "number" : "text";
+    const extra = type === "number" ? ' min="1" inputmode="numeric"' : type === "tel" ? ' inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"' : type === "email" ? ' autocomplete="email" placeholder="nama@email.com"' : /nama lengkap/i.test(it.title) ? ' autocomplete="name"' : "";
+    control = `<input class="mt-in" id="${id}" name="${it.entry}" type="${type}" value="${esc(typeof v === "string" ? v : "")}"${extra}>`;
+  } else if (it.type === 1) {
+    control = `<textarea class="mt-in" id="${id}" name="${it.entry}" rows="3">${esc(typeof v === "string" ? v : "")}</textarea>`;
+  } else if (it.type === 3) {
+    const sel = typeof v === "string" ? v : "";
+    control = `<select class="mt-in" id="${id}" name="${it.entry}"><option value="">Pilih…</option>${it.options.map(o => `<option${o === sel ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+  } else if (it.type === 2 || it.type === 4) {
+    const multi = it.type === 4;
+    const vals = Array.isArray(v?.values) ? v.values : Array.isArray(v) ? v : typeof v === "string" ? [v] : [];
+    const other = v?.other || "";
+    const single = it.options.length === 1 && multi;
+    control = `<div class="mt-opts${single ? " single" : ""}${it.options.length > 6 ? " many" : ""}">` + it.options.map(o =>
+      `<label class="mt-opt"><input type="${multi ? "checkbox" : "radio"}" name="${it.entry}" value="${esc(o)}"${vals.includes(o) ? " checked" : ""}><span>${esc(o)}</span></label>`).join("") +
+      (it.hasOther ? `<label class="mt-opt other"><input type="${multi ? "checkbox" : "radio"}" name="${it.entry}" value="${OTHER}"${vals.includes(OTHER) ? " checked" : ""}><span>Lainnya:</span><input type="text" class="mt-other" data-other="${it.entry}" value="${esc(other)}" placeholder="tulis di sini"></label>` : "") + `</div>`;
+  } else {
+    control = `<input class="mt-in" id="${id}" name="${it.entry}" type="text" value="${esc(typeof v === "string" ? v : "")}">`;
+  }
+  const lbl = [2, 4].includes(it.type) ? `<span class="mt-label">${esc(it.title)} ${req}${it.type === 4 && it.options.length > 1 ? ' <small>(boleh pilih lebih dari satu)</small>' : ""}</span>` : `<label class="mt-label" for="${id}">${esc(it.title)} ${req}</label>`;
+  return `<div class="mt-q" data-entry="${it.entry}">${lbl}${desc}${control}<p class="mt-qerr"></p></div>`;
+}
+
+function show(i){
+  cur = Math.max(0, Math.min(steps.length - 1, i));
+  const s = steps[cur];
+  const head = s.intro
+    ? `<div class="mt-shead"><span class="mt-kicker">Langkah ${cur + 1} dari ${steps.length}</span><h2>${esc(schema.title.replace(/^STARPRINT\s*\|\s*/i, ""))}</h2>${schema.description ? `<p>${txt(schema.description)}</p>` : ""}</div>`
+    : `<div class="mt-shead"><span class="mt-kicker">Langkah ${cur + 1} dari ${steps.length}</span><h2>${esc(stepLabel(s))}</h2>${s.description ? `<p>${txt(s.description)}</p>` : ""}</div>`;
+  $("mtBody").innerHTML = head + `<div class="mt-qs">${s.items.map(field).join("")}</div>`;
+  document.querySelectorAll(".mt-step").forEach((b, k) => { b.classList.toggle("on", k === cur); b.classList.toggle("done", k < cur); b.disabled = k > cur; });
+  const onStep = document.querySelector(".mt-step.on"); if (onStep) onStep.parentElement.scrollTo({ left: onStep.offsetLeft - 20, behavior: "smooth" });
+  $("mtBar").style.width = ((cur + 1) / steps.length * 100) + "%";
+  $("mtPrev").hidden = cur === 0;
+  const last = cur === steps.length - 1;
+  $("mtNext").hidden = last; $("mtSubmit").hidden = !last;
+  $("mtErr").textContent = "";
+  bindKtp(); smart();
+  draftNote();
+}
+
+/* ---------- Simpan jawaban ---------- */
+function collect(){
+  document.querySelectorAll("#mtBody .mt-q[data-entry]").forEach(q => {
+    const e = q.dataset.entry;
+    const it = itemByEntry(e); if (!it || it.isKtp) return;
+    if ([2, 4].includes(it.type)) {
+      const vals = [...q.querySelectorAll(`input[name="${e}"]:checked`)].map(x => x.value);
+      const other = (q.querySelector(`[data-other="${e}"]`) || {}).value || "";
+      answers[e] = { values: vals, other: other.trim() };
+    } else {
+      const el = q.querySelector(".mt-in"); if (el) answers[e] = el.value.trim();
+    }
+  });
+  try { localStorage.setItem(DRAFT, JSON.stringify(answers)); } catch (e) {}
+}
+const itemByEntry = e => { for (const s of steps) for (const it of s.items) if (String(it.entry) === String(e)) return it; return null; };
+function draftNote(){ $("mtDraft").textContent = Object.keys(answers).length ? "Draf tersimpan otomatis di perangkat ini" : ""; }
+
+/* ---------- Validasi ---------- */
+function validateStep(){
+  collect();
+  let firstBad = null;
+  document.querySelectorAll("#mtBody .mt-q[data-entry]").forEach(q => {
+    const it = itemByEntry(q.dataset.entry); if (!it) return;
+    let msg = "";
+    const v = answers[it.entry];
+    if (it.isKtp) { if (!ktpFile) msg = "Foto KTP wajib diunggah."; }
+    else if ([2, 4].includes(it.type)) {
+      const vals = v?.values || [];
+      if (it.required && !vals.length) msg = it.type === 4 && it.options.length === 1 ? "Centang untuk melanjutkan." : "Pilih salah satu.";
+      else if (vals.includes(OTHER) && !v.other) msg = "Isi kolom \"Lainnya\".";
+    } else {
+      const s = typeof v === "string" ? v : "";
+      if (it.required && !s) msg = "Wajib diisi.";
+      else if (s && it.validation?.kind === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) msg = "Format email belum benar.";
+      else if (s && it.validation?.kind === "regex") { try { if (!new RegExp(it.validation.pattern).test(s)) msg = it.validation.message || "Format belum sesuai."; } catch (e) {} }
+      else if (s && isPhone(it) && !phoneOk(s)) msg = "Nomor WhatsApp belum benar. Contoh: 081234567890";
+    }
+    q.classList.toggle("bad", !!msg);
+    q.querySelector(".mt-qerr").textContent = msg;
+    if (msg && !firstBad) firstBad = q;
+  });
+  if (firstBad) {
+    $("mtErr").textContent = "Masih ada yang perlu dilengkapi di langkah ini.";
+    firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+    const f = firstBad.querySelector("input,textarea,select"); if (f && f.type !== "file") setTimeout(() => f.focus({ preventScroll: true }), 300);
+    return false;
+  }
+  return true;
+}
+
+/* ---------- Bantuan pintar ---------- */
+function smart(){
+  const find = re => { for (const s of steps) for (const it of s.items) if (re.test(it.title)) return it; return null; };
+  const jenis = find(/jenis kemitraan/i), kap = find(/kapasitas tenaga/i), jml = find(/estimasi jumlah tenaga/i);
+  const body = $("mtBody");
+  body.oninput = body.onchange = e => {
+    const n = e.target.name;
+    if (jenis && n === String(jenis.entry) && /perorangan/i.test(e.target.value) && kap) {
+      const one = kap.options.find(o => /^1\s*orang/i.test(o));
+      const r = body.querySelector(`input[name="${kap.entry}"][value="${CSS.escape(one || "")}"]`);
+      if (r) r.checked = true; else if (one) answers[kap.entry] = { values: [one], other: "" };
+      if (jml) { const x = body.querySelector(`[name="${jml.entry}"]`); if (x) x.value = "1"; else answers[jml.entry] = "1"; }
+    }
+    if (kap && n === String(kap.entry) && jml) {
+      const x = body.querySelector(`[name="${jml.entry}"]`);
+      const m = /^(\d+)/.exec(e.target.value);
+      if (x && m && (!x.value || Number(x.value) < Number(m[1]))) x.value = /^1\s*orang/i.test(e.target.value) ? "1" : m[1];
+    }
+    if (e.target.classList.contains("mt-other") && e.target.value) {
+      const box = e.target.closest(".mt-opt").querySelector("input[type=radio],input[type=checkbox]"); if (box) box.checked = true;
+    }
+    const q = e.target.closest(".mt-q"); if (q && q.classList.contains("bad")) { q.classList.remove("bad"); q.querySelector(".mt-qerr").textContent = ""; }
+    clearTimeout(body._t); body._t = setTimeout(() => { collect(); draftNote(); }, 400);
+  };
+}
+
+/* ---------- KTP: pilih, kompres, pratinjau ---------- */
+function bindKtp(){
+  const inp = $("ktpInput"); if (!inp) return;
+  const drop = $("ktpDrop");
+  inp.addEventListener("change", () => inp.files[0] && takeKtp(inp.files[0]));
+  ["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if (f) takeKtp(f); });
+}
+async function takeKtp(f){
+  const q = document.querySelector(".mt-q .mt-drop").closest(".mt-q");
+  const err = m => { q.classList.add("bad"); q.querySelector(".mt-qerr").textContent = m; };
+  if (!/^(image\/(jpeg|png|webp|heic|heif)|application\/pdf)$/i.test(f.type || "")) return err("Format harus JPG, PNG, WEBP, HEIC atau PDF.");
+  let out = f;
+  if (/^image\/(jpeg|png|webp)$/i.test(f.type)) {
+    try { out = await shrink(f); } catch (e) { out = f; }
+  }
+  if (out.size > 6 * 1024 * 1024) return err("Ukuran file terlalu besar (maks. 6 MB).");
+  ktpFile = out;
+  if (ktpPreview) URL.revokeObjectURL(ktpPreview);
+  ktpPreview = /^image\/(jpeg|png|webp)$/i.test(out.type) ? URL.createObjectURL(out) : "";
+  collect(); show(cur);
+}
+function shrink(f){
+  return new Promise((ok, no) => {
+    const img = new Image(), u = URL.createObjectURL(f);
+    img.onload = () => {
+      const max = 1800, k = Math.min(1, max / Math.max(img.width, img.height));
+      if (k === 1 && f.size < 900 * 1024) { URL.revokeObjectURL(u); return ok(f); }
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => { URL.revokeObjectURL(u); b ? ok(new File([b], "ktp.jpg", { type: "image/jpeg" })) : no(); }, "image/jpeg", 0.86);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); no(); };
+    img.src = u;
+  });
+}
+
+/* ---------- Navigasi ---------- */
+$("mtNext").addEventListener("click", () => { if (validateStep()) { show(cur + 1); $("mtCard").scrollIntoView({ behavior: "smooth", block: "start" }); } });
+$("mtPrev").addEventListener("click", () => { collect(); show(cur - 1); $("mtCard").scrollIntoView({ behavior: "smooth", block: "start" }); });
+$("mtSteps").addEventListener("click", e => { const b = e.target.closest(".mt-step"); if (b && !b.disabled) { collect(); show(Number(b.dataset.i)); } });
+
+/* ---------- Kirim ---------- */
+$("mtForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!validateStep()) return;
+  // pastikan semua langkah wajib terisi
+  for (let i = 0; i < steps.length; i++) {
+    const miss = steps[i].items.find(it => it.required && it.entry != null && (it.isKtp ? !ktpFile : (() => { const v = answers[it.entry]; return [2, 4].includes(it.type) ? !(v?.values || []).length : !v; })()));
+    if (miss) { show(i); validateStep(); return; }
+  }
+  const btn = $("mtSubmit"); btn.disabled = true; btn.innerHTML = '<span class="mt-spin"></span> Mengirim…';
+  $("mtErr").textContent = "";
+  try {
+    const payload = { answers: {}, hp: $("mtHp").value, t: Date.now() - startedAt };
+    for (const [k, v] of Object.entries(answers)) {
+      if (v && typeof v === "object") payload.answers[k] = { values: v.values || [], other: v.other || "" };
+      else if (typeof v === "string") payload.answers[k] = isPhone(itemByEntry(k) || { title: "" }) ? normPhone(v) : v;
+    }
+    const fd = new FormData();
+    fd.append("data", JSON.stringify(payload));
+    fd.append("ktp", ktpFile, ktpFile.name || "ktp.jpg");
+    const r = await fetch(FN, { method: "POST", body: fd });
+    const b = await r.json().catch(() => ({}));
+    if (!r.ok || !b.ok) throw new Error(b.error || "Gagal mengirim (HTTP " + r.status + ").");
+    try { localStorage.removeItem(DRAFT); } catch (e) {}
+    const nameItem = steps.flatMap(s => s.items).find(it => /nama lengkap/i.test(it.title));
+    const nm = nameItem ? answers[nameItem.entry] : "";
+    $("mtDoneName").textContent = nm || "calon partner";
+    $("mtDoneId").textContent = b.id || "-";
+    $("mtDoneWa").href = "https://wa.me/6281240428118?text=" + encodeURIComponent(`Halo STARPRINT, saya ${nm || ""} sudah mendaftar sebagai partner proyek Kaltara (No. ${b.id || "-"}).`);
+    $("mtForm").hidden = true; $("mtSteps").hidden = true; $("mtBar").parentElement.hidden = true; $("mtDone").hidden = false;
+    $("mtCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (err) {
+    $("mtErr").innerHTML = `${esc(err.message || err)} <br><small>Jika terus gagal, daftar lewat <a href="${GOOGLE_FORM}" target="_blank" rel="noopener">Google Form</a> atau hubungi WhatsApp kami.</small>`;
+  } finally {
+    btn.disabled = false; btn.innerHTML = 'Kirim pendaftaran <svg class="arr"><use href="#i-arrow"/></svg>';
+  }
+});
+
+init();
+})();
+</script>
+</body>
+</html>
