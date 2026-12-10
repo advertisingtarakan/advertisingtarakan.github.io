@@ -123,6 +123,11 @@ pre{
 .sp-upload .album-tile .acts{display:flex;gap:6px}
 .sp-upload .album-tile .acts button{flex:1;min-width:0;min-height:34px;display:grid;place-items:center;padding:0!important;font-size:14px;line-height:1;border-radius:10px!important}
 .sp-upload .album-tile .fname{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-upload .publish-status{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:13.5px;line-height:1.5;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2)}
+.sp-upload .publish-status small{display:block;color:var(--muted);font-size:12px}
+.sp-upload .publish-status.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.sp-upload .publish-status.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.sp-upload .publish-status a{color:inherit;font-weight:800}
 @media(max-width:900px){.sp-upload .album-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.sp-upload .album-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
@@ -181,6 +186,7 @@ pre{
 <input id="title" placeholder="Contoh: RS UKT">
 
 <button id="uploadBtn" type="button" disabled>🚀 Upload ke GitHub</button>
+<div id="publishStatus" class="publish-status" hidden></div>
 </div>
 
 <div class="card album-card">
@@ -697,7 +703,73 @@ $("adminPassword").addEventListener("keydown", e=>{
   if(e.key === "Enter" && !$("unlockBtn").disabled) $("unlockBtn").click();
 });
 
-/* ================= UPLOAD + MANIFEST ================= */
+/* ================= UPLOAD + MANIFEST (1 album = 1 commit) ================= */
+// Semua foto + manifest dikirim dalam SATU commit (Git Data API), supaya GitHub Pages
+// hanya membangun ulang situs sekali dan build tidak saling membatalkan.
+async function ghApi(method, path, body){
+  const token = requireToken();
+  const res = await fetch(`https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/${path}`, {
+    method,
+    headers:{
+      "Authorization":`Bearer ${token}`,
+      "Accept":"application/vnd.github+json",
+      "X-GitHub-Api-Version":"2022-11-28",
+      ...(body ? { "Content-Type":"application/json" } : {})
+    },
+    body: body ? JSON.stringify(body) : undefined,
+    cache:"no-store"
+  });
+  const text = await res.text();
+  if(!res.ok){
+    const err = new Error(`GitHub ${method} ${path.split("?")[0]} gagal (${res.status}): ${text.slice(0,200)}`);
+    err.status = res.status;
+    throw err;
+  }
+  return text ? JSON.parse(text) : null;
+}
+
+async function readManifestAt(commitSha){
+  const mf = await ghApi("GET", `contents/gallery-manifest.json?ref=${commitSha}`);
+  if(!mf || !mf.content) return { items:[] };
+  const m = JSON.parse(base64ToText(mf.content));
+  if(!Array.isArray(m.items)) m.items = [];
+  return m;
+}
+
+/* Pantau situs publik sampai album baru tampil */
+async function watchPublish(file, title){
+  const box = $("publishStatus");
+  box.hidden = false;
+  box.className = "publish-status busy";
+  const t0 = Date.now();
+  const tick = () => {
+    const s = Math.round((Date.now() - t0) / 1000);
+    box.innerHTML = `⏳ <b>${escapeText(title)}</b> sudah tersimpan di GitHub. Menunggu GitHub Pages memperbarui situs… <small>${s} detik · biasanya 1–3 menit</small>`;
+  };
+  tick();
+  const timer = setInterval(tick, 1000);
+  try{
+    for(let k = 0; k < 60; k++){            // maks ±10 menit
+      await new Promise(r => setTimeout(r, k ? 10000 : 4000));
+      try{
+        const m = await fetch(`/gallery-manifest.json?v=${Date.now()}`, { cache:"no-store" }).then(r => r.json());
+        const ok = (m.items || []).some(it => it.file === file || (it.photos || []).some(p => (p.file || p) === file));
+        if(ok){
+          box.className = "publish-status ok";
+          box.innerHTML = `✅ <b>${escapeText(title)}</b> sudah tampil di galeri. <a href="/gallery.html" target="_blank" rel="noopener">Buka galeri ↗</a>`;
+          log("✅ Sudah tampil di situs publik.");
+          return;
+        }
+      }catch(e){}
+    }
+    box.className = "publish-status warn";
+    box.innerHTML = `⚠️ Data sudah tersimpan di GitHub, tapi situs belum ter-update setelah 10 menit. Cek tab <b>Actions</b> di repository GitHub (pages build and deployment).`;
+  }finally{
+    clearInterval(timer);
+  }
+}
+function escapeText(s){ const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
 $("uploadBtn").onclick = async ()=>{
   state.uploading = true;
   updateAuthUI();
@@ -709,74 +781,74 @@ $("uploadBtn").onclick = async ()=>{
     const cat = $("category").value;
     const title = $("title").value.trim();
     const date = today();
-
-    let manifest = {items:[]};
-    let manifestSha = null;
-
-    const mf = await ghGet("gallery-manifest.json");
-    if(mf && mf.content){
-      manifestSha = mf.sha;
-      manifest = JSON.parse(base64ToText(mf.content));
-      if(!Array.isArray(manifest.items)) manifest.items = [];
-    }
-
     const base = Date.now();
     const albumId = `${date}__${slug(title)}__${base}`;
-    const photos = [];
-    const failed = [];
 
+    // 1) kirim tiap foto sebagai blob (belum jadi commit)
+    const blobs = [];
+    const failed = [];
     for(let i = 0; i < state.files.length; i++){
       const { file:f, label } = state.files[i];
       const ext = (f.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
-      const filename = `${date}__${slug(title)}__${base + i}.${ext}`;
-      const path = `${cat}/${filename}`;
-
-      log(`Upload ${i + 1}/${state.files.length}: ${path}`);
+      const path = `${cat}/${date}__${slug(title)}__${base + i}.${ext}`;
+      log(`Kirim foto ${i + 1}/${state.files.length}: ${path}`);
       try{
-        await ghPut(path, {
-          message:"upload via updoc",
-          content:await b64(f),
-          branch:GITHUB.branch
-        });
-        const p = { file:path };
-        if(String(label || "").trim()) p.label = String(label).trim();
-        photos.push(p);
+        const blob = await ghApi("POST", "git/blobs", { content: await b64(f), encoding:"base64" });
+        blobs.push({ path, sha: blob.sha, label: String(label || "").trim() });
       }catch(err){
         console.error(err);
         failed.push(f.name);
-        log(`❌ Gagal upload ${f.name}: ${err.message || err}`);
+        log(`❌ Gagal kirim ${f.name}: ${err.message || err}`);
+      }
+    }
+    if(!blobs.length) throw new Error("Tidak ada foto yang berhasil dikirim.");
+    if(failed.length) log(`⚠️ ${failed.length} foto gagal: ${failed.join(", ")} — album tetap disimpan dengan ${blobs.length} foto.`);
+
+    const photos = blobs.map(b => b.label ? { file:b.path, label:b.label } : { file:b.path });
+    const entry = { category:cat, title, date, file:photos[0].file, album:albumId, photos };
+
+    // 2) satu commit: foto + manifest. Ulangi bila ada commit lain di saat yang sama.
+    let done = false;
+    for(let attempt = 1; attempt <= 4 && !done; attempt++){
+      const ref = await ghApi("GET", `git/ref/heads/${GITHUB.branch}`);
+      const headSha = ref.object.sha;
+      const head = await ghApi("GET", `git/commits/${headSha}`);
+      const manifest = await readManifestAt(headSha);
+      manifest.items.push(entry);
+      const tree = await ghApi("POST", "git/trees", {
+        base_tree: head.tree.sha,
+        tree: [
+          ...blobs.map(b => ({ path:b.path, mode:"100644", type:"blob", sha:b.sha })),
+          { path:"gallery-manifest.json", mode:"100644", type:"blob", content: JSON.stringify(manifest, null, 2) }
+        ]
+      });
+      const commit = await ghApi("POST", "git/commits", {
+        message: `galeri: ${title} (${blobs.length} foto)`,
+        tree: tree.sha,
+        parents: [headSha]
+      });
+      try{
+        await ghApi("PATCH", `git/refs/heads/${GITHUB.branch}`, { sha: commit.sha, force:false });
+        done = true;
+        log(`✅ Tersimpan dalam 1 commit (${commit.sha.slice(0,7)}): ${blobs.length} foto + manifest`);
+      }catch(err){
+        if(err.status === 422 && attempt < 4){
+          log("↻ Ada perubahan lain di repository, mengulang commit...");
+          await new Promise(r => setTimeout(r, 1200));
+        }else{
+          throw err;
+        }
       }
     }
 
-    if(!photos.length) throw new Error("Tidak ada foto yang berhasil di-upload.");
-
-    // Satu item orderan = satu entri manifest (album). "file" = cover, untuk kompatibilitas.
-    manifest.items.push({
-      category:cat,
-      title,
-      date,
-      file:photos[0].file,
-      album:albumId,
-      photos
-    });
-
-    if(failed.length) log(`⚠️ ${failed.length} foto gagal: ${failed.join(", ")} — item tetap disimpan dengan ${photos.length} foto.`);
-
-    log("Menyimpan gallery-manifest.json...");
-    await ghPut("gallery-manifest.json", {
-      message:"update gallery manifest",
-      content:textToBase64(JSON.stringify(manifest, null, 2)),
-      sha:manifestSha,
-      branch:GITHUB.branch
-    });
-
-    log("✅ Upload + manifest update selesai");
-    alert(photos.length > 1 ? `Album berhasil di-upload (${photos.length} foto)` : "Upload & manifest berhasil");
+    alert(photos.length > 1 ? `Album berhasil di-upload (${photos.length} foto). Akan tampil di galeri ±1–3 menit.` : "Upload berhasil. Akan tampil di galeri ±1–3 menit.");
 
     state.files.forEach(it => it.url && URL.revokeObjectURL(it.url));
     state.files = [];
     $("filePicker").value = "";
+    $("title").value = "";
     renderFiles();
+    watchPublish(photos[0].file, title);
   }catch(err){
     console.error(err);
     log("❌ " + (err.message || String(err)));

@@ -28,7 +28,8 @@
       var photos = photosOf(e);
       if (!photos.length) return;
       var isAlbum = Array.isArray(e.photos) && e.photos.length;
-      var key = isAlbum && e.album ? "a:" + e.album : [e.category, norm(e.title), e.date].join("|");
+      // item dengan kategori + judul + tanggal yang sama dianggap satu orderan → satu album
+      var key = [e.category, norm(e.title), e.date].join("|");
       var a = map.get(key);
       if (!a) {
         a = { key: key, category: e.category, title: e.title, date: e.date, photos: [], loose: [] };
