@@ -309,7 +309,16 @@
       table{ min-width: 720px; }
     }
   </style>
-<script src="/assets/theme.js?v=20261209b"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="/assets/starprint.css?v=20261209b"></head>
+<script src="/assets/theme.js?v=20261209b"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="/assets/starprint.css?v=20261209b"><style>
+/* gambar dari deskripsi / catatan Odoo */
+.pc-desc img.pc-img,.pc-note img.pc-img{display:block;max-width:100%;height:auto;margin:10px 0;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:zoom-in;transition:transform .2s ease,box-shadow .2s ease}
+.pc-desc img.pc-img:hover,.pc-note img.pc-img:hover{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pc-img-miss{margin:10px 0;padding:12px 14px;border-radius:12px;border:1px dashed var(--line-2);color:var(--muted);font-size:13px}
+.pc-lightbox{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:24px;background:rgba(8,8,9,.88);backdrop-filter:blur(6px);cursor:zoom-out;animation:pcFade .2s ease}
+.pc-lightbox img{max-width:min(1400px,100%);max-height:100%;object-fit:contain;border-radius:10px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pc-lightbox button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer}
+@keyframes pcFade{from{opacity:0}to{opacity:1}}
+</style></head>
 
 <body class="sp-reports sp-app"><header class="sp-nav sp-appbar screenonly"><div class="sp-appbar-in"><a class="sp-brand" href="/tools/" aria-label="STARPRINT Workspace"><img src="/assets/starprint-logo-clear.png" alt="STARPRINT" width="124" height="22" class="sp-logo"><span class="sp-tag">Workspace</span></a><nav class="sp-links" aria-label="Menu workspace"><a href="/tools/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Dashboard</a><a href="/tools/garansi/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15h6"/></svg>Buat Garansi</a><a href="/tools/garansi/cari/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Arsip</a><a href="/tools/garansi/settings/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Pengaturan</a><a href="/tools/kalkulator/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg>Kalkulator</a><a href="/laporans.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3h8v4H8z"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2M8 12h8M8 16h5"/></svg>Laporan</a><a href="/updoc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-5 5m5-5 5 5M5 20h14"/></svg>Upload</a></nav><div class="sp-actions"><a class="sp-site" href="/">Lihat situs ↗</a><button class="sp-icon" type="button" data-theme-toggle aria-label="Ganti tema"><svg class="theme-ico ti-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></svg><svg class="theme-ico ti-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="theme-ico ti-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button></div></div></header>
 <header>
@@ -662,16 +671,28 @@ function card(t, i){
 }
 
 /* ---------- Panel rincian (tanpa membuka Odoo) ---------- */
-const ALLOWED = new Set(["P","BR","B","STRONG","I","EM","U","S","UL","OL","LI","A","SPAN","DIV","H1","H2","H3","H4","H5","H6","BLOCKQUOTE","PRE","CODE","TABLE","THEAD","TBODY","TR","TD","TH","HR","SMALL","SUP","SUB"]);
-const DROP = new Set(["SCRIPT","STYLE","IFRAME","OBJECT","EMBED","FORM","INPUT","BUTTON","TEXTAREA","SELECT","LINK","META","SVG","MATH","IMG","VIDEO","AUDIO"]);
+const ALLOWED = new Set(["P","BR","B","STRONG","I","EM","U","S","UL","OL","LI","A","SPAN","DIV","H1","H2","H3","H4","H5","H6","BLOCKQUOTE","PRE","CODE","TABLE","THEAD","TBODY","TR","TD","TH","HR","SMALL","SUP","SUB","IMG"]);
+const DROP = new Set(["SCRIPT","STYLE","IFRAME","OBJECT","EMBED","FORM","INPUT","BUTTON","TEXTAREA","SELECT","LINK","META","SVG","MATH","VIDEO","AUDIO"]);
 function sanitize(html){
   const doc = new DOMParser().parseFromString(`<div>${html || ""}</div>`, "text/html");
   const walk = node => {
     [...node.children].forEach(el => {
       if (DROP.has(el.tagName)) { el.remove(); return; }
+      if (el.tagName === "IMG") {
+        const src = el.getAttribute("src") || "", alt = el.getAttribute("alt") || "";
+        if (el.hasAttribute("data-odoo-missing") || !/^(data:image\/|https:)/i.test(src)) {
+          const ph = doc.createElement("div"); ph.className = "pc-img-miss";
+          ph.textContent = "🖼️ Gambar dari Odoo tidak bisa dimuat" + (/^\/web\//.test(src) ? " — perbarui function odoo-tasks di Supabase" : "");
+          el.replaceWith(ph); return;
+        }
+        [...el.attributes].forEach(a => el.removeAttribute(a.name));
+        el.setAttribute("src", src); el.setAttribute("alt", alt || "Gambar dari Odoo");
+        el.setAttribute("loading", "lazy"); el.className = "pc-img";
+        return;
+      }
       walk(el);
       if (!ALLOWED.has(el.tagName)) { el.replaceWith(...el.childNodes); return; }
-      [...el.attributes].forEach(a => { if (!(el.tagName === "A" && a.name === "href")) el.removeAttribute(a.name); });
+      [...el.attributes].forEach(a => { if (!(el.tagName === "A" && a.name === "href") && !(el.className === "pc-img-miss")) el.removeAttribute(a.name); });
       if (el.tagName === "A") {
         const h = el.getAttribute("href") || "";
         if (/^(https?:|mailto:|tel:)/i.test(h)) { el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener noreferrer"); }
@@ -917,7 +938,18 @@ $("odooBoard").addEventListener("click", e => {
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (view === "calendar") render(); }, 200); });
 $("pcClose").addEventListener("click", closeDrawer);
 $("pcScrim").addEventListener("click", closeDrawer);
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+/* klik gambar Odoo → tampil besar */
+function closeLightbox(){ const lb = document.querySelector(".pc-lightbox"); if (lb) { lb.remove(); return true; } return false; }
+$("pcDBody").addEventListener("click", e => {
+  const img = e.target.closest("img.pc-img"); if (!img) return;
+  const lb = document.createElement("div");
+  lb.className = "pc-lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Gambar dari Odoo");
+  lb.innerHTML = `<img alt=""><button type="button" aria-label="Tutup">✕</button>`;
+  lb.querySelector("img").src = img.src;
+  lb.addEventListener("click", closeLightbox);
+  document.body.appendChild(lb);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !closeLightbox()) closeDrawer(); });
 $("odooAuto").addEventListener("change", schedule);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && data) load(); });
 

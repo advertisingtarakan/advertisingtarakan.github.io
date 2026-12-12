@@ -23,7 +23,7 @@ const SESSION = (Deno.env.get("ODOO_SESSION") || "").replace(/^session_id=/, "")
 const DB = Deno.env.get("ODOO_DB") || "";
 const LOGIN = Deno.env.get("ODOO_LOGIN") || "";
 const API_KEY = Deno.env.get("ODOO_API_KEY") || "";
-const VERSION = "2026-12-09d";
+const VERSION = "2026-12-12a";
 const PASSWORD = Deno.env.get("LAPORAN_PASSWORD") || "";
 const SB_URL = Deno.env.get("SUPABASE_URL") || "";
 const SB_KEY = Deno.env.get("SUPABASE_ANON_KEY") || Deno.env.get("STARPRINT_PUBLISHABLE_KEY") ||
@@ -222,6 +222,58 @@ async function loadBoard() {
   return body;
 }
 
+
+/* ---------- Gambar di deskripsi / catatan Odoo ----------
+   Gambar Odoo (/web/image/...) hanya bisa dibuka oleh user yang login Odoo, jadi di sini
+   diambil memakai cookie/API key lalu disisipkan langsung ke HTML sebagai data:image. */
+const IMG_MAX = 10, IMG_BYTES = 2_500_000, IMG_TOTAL = 9_000_000;
+function toBase64(buf: Uint8Array) {
+  let s = "";
+  for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+async function fetchOdooImage(src: string): Promise<string | null> {
+  const odooHost = new URL(ODOO_URL).host;
+  let u: URL;
+  try { u = new URL(src.replace(/&amp;/g, "&"), ODOO_URL + "/"); } catch { return null; }
+  if (u.host !== odooHost) return null;                  // gambar luar dibiarkan apa adanya
+  if (/^\/web\/image\//.test(u.pathname) && !u.searchParams.has("width")) u.searchParams.set("width", "1280");
+  if (SESSION) {
+    try {
+      const r = await fetch(u.toString(), { headers: { Cookie: `session_id=${SESSION}` }, redirect: "manual" });
+      const type = r.headers.get("content-type") || "";
+      if (r.ok && type.startsWith("image/")) {
+        const buf = new Uint8Array(await r.arrayBuffer());
+        if (buf.length <= IMG_BYTES) return `data:${type.split(";")[0]};base64,${toBase64(buf)}`;
+        return null;
+      }
+    } catch { /* coba lewat RPC */ }
+  }
+  const id = Number((/\/web\/(?:image|content)\/(\d+)/.exec(u.pathname) || [])[1] || u.searchParams.get("id") || 0);
+  if (!id) return null;
+  try {
+    const [att] = await call("ir.attachment", "read", [[id], ["datas", "mimetype", "file_size"]]);
+    if (att?.datas && String(att.mimetype || "").startsWith("image/") && (att.file_size || 0) <= IMG_BYTES) {
+      return `data:${att.mimetype};base64,${att.datas}`;
+    }
+  } catch { /* tidak ada akses */ }
+  return null;
+}
+async function inlineImages(htmls: string[]) {
+  const srcs = new Set<string>();
+  for (const h of htmls) for (const m of (h || "").matchAll(/<img\b[^>]*?\ssrc\s*=\s*["']([^"']+)["']/gi)) {
+    if (!/^data:/i.test(m[1])) srcs.add(m[1]);
+  }
+  const map = new Map<string, string>();
+  let total = 0;
+  for (const src of [...srcs].slice(0, IMG_MAX)) {
+    const data = await fetchOdooImage(src);
+    if (data && total + data.length <= IMG_TOTAL) { map.set(src, data); total += data.length; }
+  }
+  return (h: string) => (h || "").replace(/(<img\b[^>]*?\ssrc\s*=\s*["'])([^"']+)(["'])/gi,
+    (all, a, src, b) => map.has(src) ? a + map.get(src) + b : (/^data:/i.test(src) ? all : a + "about:blank" + b + ' data-odoo-missing="1"'));
+}
+
 /* ---------- Rincian satu task (deskripsi, sub-task, catatan) ---------- */
 async function loadTask(id: number) {
   const rows = await searchRead("project.task", [["id", "=", id], ["project_id", "=", PROJECT_ID]], [
@@ -243,7 +295,7 @@ async function loadTask(id: number) {
   try {
     const msgs = await searchRead("mail.message", [["model", "=", "project.task"], ["res_id", "=", id], ["message_type", "in", ["comment", "email"]]],
       ["body", "author_id", "date", "subtype_id"], { order: "date desc", limit: 8 });
-    notes = msgs.filter((m: any) => m.body && String(m.body).replace(/<[^>]*>/g, "").trim())
+    notes = msgs.filter((m: any) => m.body && (String(m.body).replace(/<[^>]*>/g, "").trim() || /<img\b/i.test(m.body)))
       .map((m: any) => ({ author: m2o(m.author_id)?.name || "-", date: m.date, body: m.body }));
   } catch { /* hak akses pesan bisa berbeda; abaikan */ }
   // data Sales Order & pelanggan (untuk isi otomatis surat garansi)
@@ -270,10 +322,12 @@ async function loadTask(id: number) {
       partnerInfo = pt || null;
     } catch { /* abaikan */ }
   }
+  const fix = await inlineImages([t.description || "", ...notes.map((n: any) => n.body)]);
+  notes = notes.map((n: any) => ({ ...n, body: fix(n.body) }));
   return {
     ok: true,
     task: {
-      id: t.id, name: t.name, description: t.description || "",
+      id: t.id, name: t.name, description: fix(t.description || ""),
       order, partnerPhone: t.partner_phone || partnerInfo?.mobile || partnerInfo?.phone || null,
       partnerFull: partnerInfo?.display_name || order?.partner || null,
       stage: m2o(t.stage_id)?.name || null, deadline: t.date_deadline || null,
